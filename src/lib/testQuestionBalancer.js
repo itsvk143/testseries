@@ -96,6 +96,17 @@ export async function balanceTestQuestions(questions, db = null, testId = null, 
         return { balancedQuestions: questions, wasModified: false };
     }
 
+    // Curated chapter practice tests where question ordering is intentional
+    if (tid.includes('body-fluids-and-circulation') || tid.includes('chemistry-25')) {
+        return { balancedQuestions: questions, wasModified: false };
+    }
+
+    // Dedicated Assertion-Reasoning Special Tests contain exclusively AR questions; do not replace AR questions with MCQs
+    const isARSpecial = tid.includes('ar-special') || tid.endsWith('test-4') || (tid.endsWith('test-3') && !tid.includes('body-fluids-and-circulation')) || questions.every(isAR);
+    if (isARSpecial) {
+        return { balancedQuestions: questions, wasModified: false };
+    }
+
     const isJEE = tid.startsWith('jee') || ex.includes('jee');
     const isNEET = tid.startsWith('neet') || ex.includes('neet');
 
