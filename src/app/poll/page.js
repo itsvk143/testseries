@@ -1,15 +1,53 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback, Suspense } from 'react';
 import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import styles from './page.module.css';
 
-export default function PollPage() {
+function applyProgressPatchToSubjectData(subjectData, patch) {
+    if (!subjectData?.chapters || !patch?.pollId) return subjectData;
+    const p = patch.progress;
+    if (!p) return subjectData;
+
+    let changed = false;
+    const updatedChapters = subjectData.chapters.map(ch => {
+        let chChanged = false;
+        const updatedPolls = ch.polls.map(poll => {
+            if (poll.pollId === patch.pollId || (
+                p.subject?.toLowerCase() === subjectData.subject?.toLowerCase() &&
+                p.chapter?.toLowerCase() === ch.chapter?.toLowerCase() &&
+                Number(p.pollNumber) === Number(poll.pollNumber)
+            )) {
+                chChanged = true;
+                changed = true;
+                return {
+                    ...poll,
+                    completed: true,
+                    isCompleted: true,
+                    latestScore: p.latestScore,
+                    totalMarks: p.totalMarks || 80,
+                    percentage: p.percentage,
+                    scoreUnavailable: Boolean(p.scoreUnavailable),
+                    attemptCount: p.attemptCount ?? poll.attemptCount ?? 1,
+                    latestAttemptAt: p.latestAttemptAt || p.completedAt || new Date().toISOString()
+                };
+            }
+            return poll;
+        });
+        return chChanged ? { ...ch, polls: updatedPolls } : ch;
+    });
+
+    return changed ? { ...subjectData, chapters: updatedChapters, fetchedAt: patch.updatedAt || subjectData.fetchedAt } : subjectData;
+}
+
+function PollPageContent() {
     const { data: session, status } = useSession();
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const initialSubjectParam = searchParams.get('subject');
 
     const [loading, setLoading] = useState(true);
     const [meta, setMeta] = useState(null);
@@ -18,45 +56,51 @@ export default function PollPage() {
     const [loadingChapters, setLoadingChapters] = useState(false);
     const [chaptersCache, setChaptersCache] = useState({});
 
-    // SWR / Instant initial render: read from sessionStorage immediately
-    useEffect(() => {
+    const lastMetaFetchedAtRef = useRef(0);
+    const lastSubjectFetchedAtRef = useRef({});
+    const selectedSubjectRef = useRef(null);
+    const chaptersCacheRef = useRef({});
+    const appliedUrlSubjectRef = useRef(null);
+    selectedSubjectRef.current = selectedSubject;
+    chaptersCacheRef.current = chaptersCache;
+
+    const getMetaCacheKey = useCallback((email) => {
+        const em = (email || session?.user?.email || '').trim().toLowerCase();
+        return em ? `poll_meta_cache_${em}` : 'poll_meta_cache';
+    }, [session?.user?.email]);
+
+    const readPendingProgressPatch = () => {
         try {
-            const cached = sessionStorage.getItem('poll_meta_cache');
-            if (cached) {
-                const parsed = JSON.parse(cached);
-                setMeta(parsed);
-                setLoading(false);
+            const raw = sessionStorage.getItem('poll_latest_progress_patch');
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            // Ignore patches older than 10 minutes
+            if (parsed?.updatedAt && Date.now() - parsed.updatedAt > 10 * 60 * 1000) {
+                sessionStorage.removeItem('poll_latest_progress_patch');
+                return null;
             }
-        } catch (e) {}
-
-        fetchMeta();
-    }, []);
-
-    // Redirect unauthenticated users
-    useEffect(() => {
-        if (status === 'unauthenticated') {
-            router.push('/auth/signin?callbackUrl=/poll');
+            return parsed;
+        } catch {
+            return null;
         }
-    }, [status]);
+    };
 
-    const fetchMeta = async () => {
+    const fetchMeta = useCallback(async () => {
         try {
-            const res = await fetch('/api/poll/meta');
+            const res = await fetch('/api/poll/meta', { cache: 'no-store' });
             if (res.status === 401) {
                 router.push('/auth/signin?callbackUrl=/poll');
                 return;
             }
             const data = await res.json();
             if (res.ok) {
-                setMeta(data);
-                try {
-                    sessionStorage.setItem('poll_meta_cache', JSON.stringify(data));
-                } catch (e) {}
-                // Background preload subject chapter data so clicks are instantaneous
-                if (data?.subjects?.length) {
-                    data.subjects.forEach((sub, idx) => {
-                        setTimeout(() => handlePreloadSubject(sub.name), (idx + 1) * 300);
-                    });
+                const serverTs = Number(data?.fetchedAt || Date.now());
+                if (serverTs >= lastMetaFetchedAtRef.current) {
+                    lastMetaFetchedAtRef.current = serverTs;
+                    setMeta(data);
+                    try {
+                        sessionStorage.setItem(getMetaCacheKey(), JSON.stringify(data));
+                    } catch {}
                 }
             }
         } catch (err) {
@@ -64,46 +108,132 @@ export default function PollPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [getMetaCacheKey, router]);
 
-    const handleSelectSubject = async (subjectName) => {
-        setSelectedSubject(subjectName);
-
-        // Instant render if in memory cache!
-        if (chaptersCache[subjectName]) {
-            setChaptersData(chaptersCache[subjectName]);
-            return;
-        }
-
-        setLoadingChapters(true);
+    const fetchSubjectChapters = useCallback(async (subjectName, { showSpinner = false } = {}) => {
+        if (!subjectName) return;
+        if (showSpinner) setLoadingChapters(true);
         try {
-            const res = await fetch(`/api/poll/meta?subject=${encodeURIComponent(subjectName)}`);
+            const res = await fetch(`/api/poll/meta?subject=${encodeURIComponent(subjectName)}`, { cache: 'no-store' });
             const data = await res.json();
-            setChaptersData(data);
-            setChaptersCache(prev => ({ ...prev, [subjectName]: data }));
+            if (res.ok && data?.chapters) {
+                const serverTs = Number(data?.fetchedAt || Date.now());
+                const prevTs = lastSubjectFetchedAtRef.current[subjectName] || 0;
+                if (serverTs >= prevTs) {
+                    lastSubjectFetchedAtRef.current[subjectName] = serverTs;
+                    const patch = readPendingProgressPatch();
+                    const finalData = patch && patch.updatedAt > serverTs
+                        ? applyProgressPatchToSubjectData(data, patch)
+                        : data;
+
+                    setChaptersCache(prev => ({ ...prev, [subjectName]: finalData }));
+                    if (selectedSubjectRef.current === subjectName) {
+                        setChaptersData(finalData);
+                    }
+                }
+            }
         } catch (err) {
             console.error('Failed to load subject chapters:', err);
         } finally {
-            setLoadingChapters(false);
+            if (showSpinner) setLoadingChapters(false);
         }
+    }, []);
+
+    // Load fresh poll meta on mount (read scoped sessionStorage first, then live no-store fetch)
+    useEffect(() => {
+        if (status !== 'authenticated') return;
+
+        try {
+            // Clear legacy unscoped key so different users never share cached progress
+            sessionStorage.removeItem('poll_meta_cache');
+            const cached = sessionStorage.getItem(getMetaCacheKey(session?.user?.email));
+            if (cached) {
+                const parsed = JSON.parse(cached);
+                setMeta(parsed);
+                setLoading(false);
+            }
+        } catch {}
+
+        fetchMeta();
+    }, [status, session?.user?.email, fetchMeta, getMetaCacheKey]);
+
+    // Automatically open subject if ?subject= is present in URL (e.g., returning after poll submission)
+    useEffect(() => {
+        if (status === 'authenticated' && initialSubjectParam) {
+            const target = initialSubjectParam.trim();
+            if (target && appliedUrlSubjectRef.current !== target) {
+                appliedUrlSubjectRef.current = target;
+                setSelectedSubject(target);
+                fetchSubjectChapters(target, { showSpinner: !chaptersCacheRef.current[target] });
+            }
+        }
+    }, [status, initialSubjectParam, fetchSubjectChapters]);
+
+    // Auto-refresh live scores when tab regains focus, visibility, or bfcache pageshow
+    useEffect(() => {
+        if (status !== 'authenticated') return;
+
+        const refreshActiveView = () => {
+            fetchMeta();
+            if (selectedSubjectRef.current) {
+                fetchSubjectChapters(selectedSubjectRef.current, { showSpinner: false });
+            }
+        };
+
+        const handleVisibility = () => {
+            if (document.visibilityState === 'visible') refreshActiveView();
+        };
+
+        window.addEventListener('focus', refreshActiveView);
+        window.addEventListener('pageshow', refreshActiveView);
+        document.addEventListener('visibilitychange', handleVisibility);
+
+        return () => {
+            window.removeEventListener('focus', refreshActiveView);
+            window.removeEventListener('pageshow', refreshActiveView);
+            document.removeEventListener('visibilitychange', handleVisibility);
+        };
+    }, [status, fetchMeta, fetchSubjectChapters]);
+
+    // Redirect unauthenticated users
+    useEffect(() => {
+        if (status === 'unauthenticated') {
+            router.push('/auth/signin?callbackUrl=/poll');
+        }
+    }, [status, router]);
+
+    const handleSelectSubject = async (subjectName) => {
+        setSelectedSubject(subjectName);
+        if (typeof window !== 'undefined') {
+            const nextUrl = `/poll?subject=${encodeURIComponent(subjectName)}`;
+            window.history.replaceState(null, '', nextUrl);
+        }
+
+        // Instant optimistic render if in memory cache, then always revalidate fresh scores in background
+        const cached = chaptersCache[subjectName];
+        if (cached) {
+            const patch = readPendingProgressPatch();
+            const patched = patch ? applyProgressPatchToSubjectData(cached, patch) : cached;
+            setChaptersData(patched);
+            fetchSubjectChapters(subjectName, { showSpinner: false });
+            return;
+        }
+
+        await fetchSubjectChapters(subjectName, { showSpinner: true });
     };
 
     const handlePreloadSubject = (subjectName) => {
         if (chaptersCache[subjectName]) return;
-        fetch(`/api/poll/meta?subject=${encodeURIComponent(subjectName)}`)
-            .then(res => res.json())
-            .then(data => {
-                if (data?.chapters) {
-                    setChaptersCache(prev => ({ ...prev, [subjectName]: data }));
-                }
-            })
-            .catch(() => {});
+        fetchSubjectChapters(subjectName, { showSpinner: false });
     };
 
     const handleBackToSubjects = () => {
         setSelectedSubject(null);
         setChaptersData(null);
-        fetchMeta(); // Refresh counts in background
+        if (typeof window !== 'undefined') {
+            window.history.replaceState(null, '', '/poll');
+        }
+        fetchMeta();
     };
 
     if ((status === 'loading' || loading) && !meta) {
@@ -243,25 +373,49 @@ export default function PollPage() {
                                                 <div className={styles.pollsGrid}>
                                                     {ch.polls.map(p => {
                                                         let colorClass = '';
-                                                        let pollTitle = `Poll ${p.pollNumber}`;
+                                                        let typeDescriptor = '';
                                                         if (p.colorType === 'yellow') {
                                                             colorClass = styles.pollBtnYellow;
-                                                            pollTitle = `Poll ${p.pollNumber} • 20 Assertion–Reasoning Questions`;
+                                                            typeDescriptor = '20 Assertion–Reasoning Questions';
                                                         } else if (p.colorType === 'orange') {
                                                             colorClass = styles.pollBtnOrange;
-                                                            pollTitle = `Poll ${p.pollNumber} • 20 Difficult-Level Questions`;
+                                                            typeDescriptor = '20 Difficult-Level Questions';
+                                                        }
+
+                                                        const isDone = Boolean(p.isCompleted || p.completed);
+                                                        const hasValidScore = isDone && !p.scoreUnavailable && typeof p.latestScore === 'number';
+                                                        const maxMarks = p.totalMarks || 80;
+
+                                                        const titleParts = [`Poll ${p.pollNumber}`];
+                                                        if (typeDescriptor) titleParts.push(typeDescriptor);
+                                                        if (hasValidScore) {
+                                                            titleParts.push(`Latest Score: ${p.latestScore}/${maxMarks}`);
+                                                            if (p.attemptCount > 0) titleParts.push(`${p.attemptCount} ${p.attemptCount === 1 ? 'attempt' : 'attempts'}`);
+                                                        } else if (isDone) {
+                                                            titleParts.push('Completed (Score Unavailable)');
                                                         }
 
                                                         return (
                                                             <Link
                                                                 key={p.pollNumber}
                                                                 href={`/poll/take?subject=${encodeURIComponent(selectedSubject)}&chapter=${encodeURIComponent(ch.chapter)}&poll=${p.pollNumber}`}
-                                                                className={`${styles.pollBtn} ${p.completed ? styles.pollBtnCompleted : ''} ${colorClass}`}
-                                                                title={pollTitle}
+                                                                className={`${styles.pollBtn} ${isDone ? styles.pollBtnCompleted : ''} ${colorClass}`}
+                                                                title={titleParts.join(' • ')}
                                                             >
-                                                                <span>Poll {p.pollNumber}</span>
-                                                                {p.completed && (
-                                                                    <span className={styles.completedCheck}>✓ Completed</span>
+                                                                <span className={styles.pollLabel}>Poll {p.pollNumber}</span>
+                                                                {isDone && (
+                                                                    <>
+                                                                        <span className={styles.completedCheck} aria-label="Completed">✓</span>
+                                                                        {hasValidScore ? (
+                                                                            <span className={styles.scoreBadge}>
+                                                                                {p.latestScore}/{maxMarks}
+                                                                            </span>
+                                                                        ) : (
+                                                                            <span className={styles.scoreUnavailableBadge}>
+                                                                                Score Unavailable
+                                                                            </span>
+                                                                        )}
+                                                                    </>
                                                                 )}
                                                             </Link>
                                                         );
@@ -269,7 +423,7 @@ export default function PollPage() {
                                                 </div>
                                             ) : (
                                                 <div className={styles.incompleteNotice}>
-                                                    {ch.totalQuestions === 0 
+                                                    {ch.totalQuestions === 0
                                                         ? 'No Poll is currently available for this chapter.'
                                                         : 'Poll will be available once 20 questions are available for this chapter.'}
                                                 </div>
@@ -283,5 +437,21 @@ export default function PollPage() {
                 )}
             </div>
         </div>
+    );
+}
+
+export default function PollPage() {
+    return (
+        <Suspense fallback={
+            <div className={styles.container}>
+                <Navbar />
+                <div className={styles.loadingContainer}>
+                    <div className={styles.spinner} />
+                    <p>Loading Poll Practice...</p>
+                </div>
+            </div>
+        }>
+            <PollPageContent />
+        </Suspense>
     );
 }

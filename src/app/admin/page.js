@@ -20,6 +20,7 @@ import QuestionMappingModal, { normalizeDifficulty } from './QuestionMappingModa
 import { normalizeQuestion } from '../../lib/questionFormatter';
 import AdminReportedQuestions from '../../components/AdminReportedQuestions';
 import AdminTestAudit from '../../components/AdminTestAudit';
+import AdminPollPerformance from '../../components/AdminPollPerformance';
 
 export const LEGACY_UMBRELLAS = new Set([
     'diversity in living world',
@@ -1893,6 +1894,13 @@ export default function AdminPanel() {
                     >
                         <span>🗂️</span> Chapter Mapping Audit
                     </button>
+                    <button 
+                        className={`${styles.tab} ${activeTab === 'poll-performance' ? styles.activeTab : ''}`}
+                        onClick={() => setActiveTab('poll-performance')}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                    >
+                        <span>🗳️</span> Poll Performance
+                    </button>
                 </div>
  
                 {activeTab === 'tests' && (
@@ -1913,6 +1921,10 @@ export default function AdminPanel() {
 
                 {activeTab === 'audit' ? (
                     <AdminTestAudit />
+                ) : activeTab === 'poll-performance' ? (
+                    <div style={{ marginTop: '20px' }}>
+                        <AdminPollPerformance />
+                    </div>
                 ) : activeTab === 'chapter-mapping-audit' ? (
                     <div style={{ marginTop: '20px' }}>
                         <iframe

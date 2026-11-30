@@ -14,6 +14,7 @@ import {
     CANONICAL_EXAMS
 } from '@/lib/authorization';
 import AnalyticsDashboard from '@/components/analytics/AnalyticsDashboard';
+import AdminPollPerformance from '@/components/AdminPollPerformance';
 
 export default function AdminUserDetail({ params }) {
     const { data: session, status } = useSession();
@@ -1203,6 +1204,9 @@ export default function AdminUserDetail({ params }) {
                         isAdmin={true}
                     />
                 )}
+
+                {/* Student Poll Test Performance (Subject -> Chapter -> Poll Marks & Attempt History) */}
+                <AdminPollPerformance studentId={userId} embedded={true} />
             </div>
 
             {/* Controlled Admin [Change Exam] Modal */}

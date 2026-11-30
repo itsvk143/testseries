@@ -1,7 +1,7 @@
 import clientPromise from '@/lib/mongodb';
 import { auth } from '@/lib/auth';
 import { normalizeToCanonicalExam } from '@/lib/authorization';
-import { isPaidStudent, getAuthorizedSubjects, buildQuestionQuery } from '@/lib/pollService';
+import { isAdminUser, isPaidStudent, getAuthorizedSubjects, buildQuestionQuery, resolveExamForPoll } from '@/lib/pollService';
 import { canonicalizeLatex } from '@/lib/questionFormatter';
 
 export async function GET(request) {
@@ -19,9 +19,7 @@ export async function GET(request) {
             return Response.json({ error: 'User not found' }, { status: 404 });
         }
 
-        const adminEmails = (process.env.ADMIN_EMAILS || 'itsvikash143@gmail.com,cvksir07@gmail.com').split(',').map(e => e.trim().toLowerCase()).filter(Boolean);
-        const userEmail = (user.email || session.user.email || '').toLowerCase();
-        const isAdmin = session.user?.isAdmin || user.role === 'admin' || user.isAdmin || adminEmails.includes(userEmail);
+        const isAdmin = isAdminUser(user, session);
         if (!isPaidStudent(user, session) && !isAdmin) {
             return Response.json({
                 error: 'Poll Practice is available only for students enrolled in a paid test series.'
@@ -48,11 +46,7 @@ export async function GET(request) {
             return Response.json({ error: `Subject ${subject} is not authorized for your enrolled exam (${canonicalExam}).` }, { status: 403 });
         }
 
-        let examForQuery = canonicalExam;
-        if (isAdmin) {
-            if (/mathematics/i.test(matchedSubject)) examForQuery = 'JEE_MAIN';
-            else if (/botany|zoology/i.test(matchedSubject)) examForQuery = 'NEET';
-        }
+        const examForQuery = resolveExamForPoll(canonicalExam, matchedSubject, isAdmin);
 
         const query = buildQuestionQuery(examForQuery, matchedSubject);
         const fullQuery = {

@@ -23,6 +23,10 @@ const AdminTestAudit = dynamic(() => import('../../components/AdminTestAudit'), 
     ssr: false,
     loading: () => <div style={{ textAlign: 'center', padding: '4rem', color: '#94a3b8' }}>Loading test audit...</div>
 });
+const AdminPollPerformance = dynamic(() => import('../../components/AdminPollPerformance'), {
+    ssr: false,
+    loading: () => <div style={{ textAlign: 'center', padding: '4rem', color: '#94a3b8' }}>Loading poll performance...</div>
+});
 import {
     LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
     BarChart, Bar, Legend, Cell
@@ -136,6 +140,7 @@ export default function Dashboard() {
             else if (v === 'payments') setAdminView('payments');
             else if (v === 'reports') setAdminView('reports');
             else if (v === 'test-audit' || v === 'audit') setAdminView('test-audit');
+            else if (v === 'poll-performance' || v === 'polls') setAdminView('poll-performance');
         }
     }, []);
 
@@ -531,6 +536,26 @@ export default function Dashboard() {
                                 >
                                     <span>📋 Test Audit</span>
                                 </button>
+                                <button
+                                    onClick={() => setAdminView('poll-performance')}
+                                    style={{
+                                        padding: '7px 16px',
+                                        borderRadius: '8px',
+                                        border: 'none',
+                                        background: adminView === 'poll-performance' ? 'linear-gradient(135deg, #7c3aed, #4f46e5)' : 'transparent',
+                                        color: 'white',
+                                        fontSize: '0.85rem',
+                                        fontWeight: '700',
+                                        cursor: 'pointer',
+                                        transition: 'all 0.2s',
+                                        boxShadow: adminView === 'poll-performance' ? '0 2px 8px rgba(124, 58, 237, 0.4)' : 'none',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '6px'
+                                    }}
+                                >
+                                    <span>🗳️ Poll Performance</span>
+                                </button>
                             </div>
                         </div>
 
@@ -584,6 +609,10 @@ export default function Dashboard() {
             ) : session?.user?.isAdmin && adminView === 'test-audit' ? (
                 <div className={styles.fullWrapper} style={{ padding: '16px 0' }}>
                     <AdminTestAudit />
+                </div>
+            ) : session?.user?.isAdmin && adminView === 'poll-performance' ? (
+                <div className={styles.fullWrapper} style={{ padding: '16px 0' }}>
+                    <AdminPollPerformance />
                 </div>
             ) : (
                 <>

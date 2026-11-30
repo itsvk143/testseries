@@ -143,10 +143,14 @@ export async function DELETE(request, { params }) {
                 $or: paymentFilters
             }).catch(e => console.warn('payments cleanup error:', e)),
 
-            // Poll completions
+            // Poll completions & attempt history
             db.collection('pollCompletions').deleteMany({
-                $or: orUserFilters
+                $or: [...orUserFilters, { studentId: objectId.toString() }]
             }).catch(e => console.warn('pollCompletions cleanup error:', e)),
+
+            db.collection('pollSubmissions').deleteMany({
+                $or: [...orUserFilters, { studentId: objectId.toString() }]
+            }).catch(e => console.warn('pollSubmissions cleanup error:', e)),
 
             // Question issue reports submitted by this student
             db.collection('questionReports').deleteMany({

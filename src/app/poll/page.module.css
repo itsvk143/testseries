@@ -281,10 +281,11 @@
 }
 
 .pollBtn {
-    background: rgba(168, 85, 247, 0.12);
-    border: 1px solid rgba(168, 85, 247, 0.35);
+    background: rgba(168, 85, 247, 0.14);
+    border: 1px solid rgba(168, 85, 247, 0.38);
     color: #e9d5ff;
-    padding: 9px 16px;
+    padding: 8px 14px;
+    min-height: 40px;
     border-radius: 10px;
     font-size: 0.88rem;
     font-weight: 700;
@@ -292,12 +293,15 @@
     text-decoration: none;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: all 0.2s ease;
 }
 
 .pollBtn:hover {
-    background: rgba(168, 85, 247, 0.25);
+    background: rgba(168, 85, 247, 0.28);
     border-color: #c084fc;
     color: #ffffff;
     transform: translateY(-2px);
@@ -305,56 +309,76 @@
 }
 
 .pollBtnCompleted {
-    background: rgba(16, 185, 129, 0.12);
-    border-color: rgba(16, 185, 129, 0.35);
-    color: #a7f3d0;
+    background: rgba(124, 58, 237, 0.18);
+    border-color: rgba(168, 85, 247, 0.55);
+    color: #f3e8ff;
 }
 
 .pollBtnCompleted:hover {
-    background: rgba(16, 185, 129, 0.25);
-    border-color: #34d399;
+    background: rgba(124, 58, 237, 0.3);
+    border-color: #c084fc;
+    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);
 }
 
-/* Dynamic Question-Type Color Coding: Text Color Only */
-.pollBtnYellow {
-    color: #facc15 !important;
+.pollLabel {
+    line-height: 1.2;
 }
 
-.pollBtnYellow span {
+/* Dynamic Question-Type Color Coding: Poll Label Color Only */
+.pollBtnYellow .pollLabel {
     color: #facc15 !important;
 }
 
 .pollBtnYellow:hover {
-    color: #fef08a !important;
     border-color: rgba(250, 204, 21, 0.6) !important;
     box-shadow: 0 4px 14px rgba(250, 204, 21, 0.25) !important;
 }
 
-.pollBtnYellow:hover span {
+.pollBtnYellow:hover .pollLabel {
     color: #fef08a !important;
 }
 
-.pollBtnOrange {
-    color: #fb923c !important;
-}
-
-.pollBtnOrange span {
+.pollBtnOrange .pollLabel {
     color: #fb923c !important;
 }
 
 .pollBtnOrange:hover {
-    color: #fed7aa !important;
     border-color: rgba(251, 146, 60, 0.6) !important;
     box-shadow: 0 4px 14px rgba(251, 146, 60, 0.25) !important;
 }
 
-.pollBtnOrange:hover span {
+.pollBtnOrange:hover .pollLabel {
     color: #fed7aa !important;
 }
 
 .completedCheck {
-    color: #34d399;
-    font-size: 0.8rem;
+    color: #34d399 !important;
+    font-size: 0.9rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.scoreBadge {
+    color: #ecfdf5 !important;
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+}
+
+.scoreUnavailableBadge {
+    color: #cbd5e1 !important;
+    background: rgba(148, 163, 184, 0.14);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.25;
 }
 
 .incompleteNotice {

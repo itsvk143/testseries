@@ -150,6 +150,7 @@ function PollTestContent() {
     const [resultData, setResultData] = useState(null);
 
     const timerRef = useRef(null);
+    const submittingRef = useRef(false);
 
     useEffect(() => {
         if (status === 'unauthenticated') {
@@ -223,20 +224,27 @@ function PollTestContent() {
     };
 
     const handleAutoSubmit = async () => {
-        if (submitting || resultData) return;
+        if (submitting || submittingRef.current || resultData) return;
         submitPoll(true);
     };
 
-    const submitPoll = async (isAuto = false) => {
+    const submitPoll = async (isAuto = false, { throwOnError = false } = {}) => {
+        if (submittingRef.current || resultData) return false;
+        submittingRef.current = true;
         setSubmitting(true);
         clearInterval(timerRef.current);
 
         const timeTakenSeconds = 1800 - timeLeft;
 
         try {
+            const headers = { 'Content-Type': 'application/json' };
+            if (testAttemptId) {
+                headers['Idempotency-Key'] = testAttemptId;
+            }
+
             const res = await fetch('/api/poll/submit', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers,
                 body: JSON.stringify({
                     subject,
                     chapter,
@@ -255,15 +263,36 @@ function PollTestContent() {
                 setShowSubmitModal(false);
                 try {
                     sessionStorage.removeItem(`poll_attempt_${subject}_${chapter}_${pollNumber}`);
+                    // Invalidate cached poll metadata and persist latest progress patch for instant sync
+                    const keysToRemove = [];
+                    for (let i = 0; i < sessionStorage.length; i++) {
+                        const k = sessionStorage.key(i);
+                        if (k && k.startsWith('poll_meta_cache')) keysToRemove.push(k);
+                    }
+                    keysToRemove.forEach(k => sessionStorage.removeItem(k));
+                    if (data.progress) {
+                        sessionStorage.setItem('poll_latest_progress_patch', JSON.stringify({
+                            pollId: data.progress.pollId,
+                            progress: data.progress,
+                            updatedAt: Date.now()
+                        }));
+                    }
                 } catch (e) {}
                 window.scrollTo({ top: 0, behavior: 'smooth' });
+                return true;
             } else {
-                alert(data.error || 'Submission failed. Please try again.');
+                const errMsg = data.error || 'Submission failed. Please try again.';
+                if (throwOnError) throw new Error(errMsg);
+                alert(errMsg);
+                return false;
             }
         } catch (err) {
             console.error('Error submitting poll:', err);
+            if (throwOnError) throw err;
             alert('An unexpected error occurred while submitting.');
+            return false;
         } finally {
+            submittingRef.current = false;
             setSubmitting(false);
         }
     };
@@ -306,9 +335,9 @@ function PollTestContent() {
         setIsLeaveSubmitting(true);
         setLeaveErrorMessage('');
         try {
-            await submitPoll(false);
+            await submitPoll(false, { throwOnError: true });
             setIsLeaveModalOpen(false);
-            router.push('/poll');
+            router.push(subject ? `/poll?subject=${encodeURIComponent(subject)}` : '/poll');
         } catch (err) {
             setLeaveErrorMessage(err.message || 'Submission failed. Please stay and try again.');
         } finally {
@@ -373,6 +402,7 @@ function PollTestContent() {
                         <h1 className={styles.resultTitle}>Poll {pollNumber} Result</h1>
                         <p className={styles.resultSubtitle}>
                             Completed in {summary.timeTakenFormatted} • Standard +4 / 0 Marking Scheme
+                            {summary.attemptNumber ? ` • Attempt #${summary.attemptNumber} (Latest Score Updated)` : ''}
                         </p>
 
                         <div className={styles.statsGrid}>
@@ -419,7 +449,7 @@ function PollTestContent() {
                         </div>
 
                         <div className={styles.resultButtons}>
-                            <Link href="/poll" className={styles.primaryActionBtn}>
+                            <Link href={subject ? `/poll?subject=${encodeURIComponent(subject)}` : '/poll'} className={styles.primaryActionBtn}>
                                 ⚡ Take Another Poll
                             </Link>
                             <Link href="/dashboard" className={styles.secondaryActionBtn}>
@@ -584,7 +614,7 @@ function PollTestContent() {
                     </div>
 
                     <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-                        <Link href="/poll" className={styles.primaryActionBtn}>
+                        <Link href={subject ? `/poll?subject=${encodeURIComponent(subject)}` : '/poll'} className={styles.primaryActionBtn}>
                             ⚡ Return to Poll Practice
                         </Link>
                     </div>

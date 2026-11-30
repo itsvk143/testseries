@@ -1,8 +1,18 @@
 import clientPromise from '@/lib/mongodb';
 import { auth } from '@/lib/auth';
 import { normalizeToCanonicalExam } from '@/lib/authorization';
-import { isPaidStudent, getAuthorizedSubjects, buildQuestionQuery } from '@/lib/pollService';
-import { canonicalizeLatex, normalizeCorrectOption } from '@/lib/questionFormatter';
+import {
+    isAdminUser,
+    isPaidStudent,
+    getAuthorizedSubjects
+} from '@/lib/pollService';
+import {
+    validatePollSubmissionPayload,
+    recordPollSubmission
+} from '@/lib/pollProgress';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export async function POST(request) {
     try {
@@ -11,20 +21,11 @@ export async function POST(request) {
             return Response.json({ error: 'Authentication required' }, { status: 401 });
         }
 
-        const body = await request.json();
-        const {
-            subject,
-            chapter,
-            pollNumber,
-            answers = {},
-            timeTakenSeconds = 0,
-            testAttemptId = null,
-            violationCount = 0,
-            violations = []
-        } = body;
-
-        if (!subject || !chapter || !pollNumber) {
-            return Response.json({ error: 'Missing required submission fields' }, { status: 400 });
+        let body;
+        try {
+            body = await request.json();
+        } catch {
+            return Response.json({ error: 'Invalid JSON request body.' }, { status: 400 });
         }
 
         const client = await clientPromise;
@@ -35,9 +36,13 @@ export async function POST(request) {
             return Response.json({ error: 'User not found' }, { status: 404 });
         }
 
-        const adminEmails = (process.env.ADMIN_EMAILS || 'itsvikash143@gmail.com,cvksir07@gmail.com').split(',').map(e => e.trim().toLowerCase()).filter(Boolean);
-        const userEmail = (user.email || session.user.email || '').toLowerCase();
-        const isAdmin = session.user?.isAdmin || user.role === 'admin' || user.isAdmin || adminEmails.includes(userEmail);
+        const isAdmin = isAdminUser(user, session);
+
+        // Security guard: never trust client-supplied studentId
+        if (body?.studentId && String(body.studentId) !== user._id.toString() && !isAdmin) {
+            return Response.json({ error: 'Forbidden: student identity mismatch.' }, { status: 403 });
+        }
+
         if (!isPaidStudent(user, session) && !isAdmin) {
             return Response.json({
                 error: 'Poll Practice is available only for students enrolled in a paid test series.'
@@ -48,159 +53,47 @@ export async function POST(request) {
         const authorizedSubjects = isAdmin
             ? ['Physics', 'Chemistry', 'Mathematics', 'Botany', 'Zoology']
             : getAuthorizedSubjects(canonicalExam);
-        const matchedSubject = authorizedSubjects.find(s => s.toLowerCase() === subject.toLowerCase());
 
-        if (!matchedSubject) {
-            return Response.json({ error: 'Subject not authorized.' }, { status: 403 });
-        }
-
-        let examForQuery = canonicalExam;
-        if (isAdmin) {
-            if (/mathematics/i.test(matchedSubject)) examForQuery = 'JEE_MAIN';
-            else if (/botany|zoology/i.test(matchedSubject)) examForQuery = 'NEET';
-        }
-
-        const query = buildQuestionQuery(examForQuery, matchedSubject);
-        const fullQuery = {
-            ...query,
-            chapter: { $regex: `^${chapter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, $options: 'i' }
-        };
-
-        const skipCount = (pollNumber - 1) * 20;
-
-        // Fetch the exact 20 questions with answers and explanations
-        const rawQuestions = await db.collection('questionBank')
-            .find(fullQuery)
-            .sort({ _id: 1 })
-            .skip(skipCount)
-            .limit(20)
-            .toArray();
-
-        if (rawQuestions.length < 20) {
-            return Response.json({ error: 'Poll is incomplete or questions could not be retrieved.' }, { status: 400 });
-        }
-
-        let attempted = 0;
-        let correct = 0;
-        let wrong = 0;
-        let unattempted = 0;
-
-        const questionsWithAnalysis = rawQuestions.map((q, idx) => {
-            const qId = q._id.toString();
-            const rawStudentAns = answers[qId] || null;
-            const studentAns = rawStudentAns ? rawStudentAns.toLowerCase() : null;
-            const correctOpt = normalizeCorrectOption(q.correctAnswer ?? q.correctOption ?? q.answer, q.options);
-
-            let result = 'Unattempted';
-            let marks = 0;
-
-            if (studentAns) {
-                attempted++;
-                if (studentAns === correctOpt) {
-                    correct++;
-                    marks = 4;
-                    result = 'Correct';
-                } else {
-                    wrong++;
-                    marks = 0;
-                    result = 'Wrong';
-                }
-            } else {
-                unattempted++;
-                marks = 0;
-                result = 'Unattempted';
-            }
-
-            // Options formatting
-            let options = [];
-            if (Array.isArray(q.options)) {
-                options = q.options.map((opt, oIdx) => ({
-                    id: String.fromCharCode(97 + oIdx),
-                    label: String.fromCharCode(65 + oIdx),
-                    text: canonicalizeLatex(typeof opt === 'string' ? opt : (opt?.text || opt?.value || ''))
-                }));
-            } else if (typeof q.options === 'object' && q.options !== null) {
-                options = Object.entries(q.options).map(([k, val], oIdx) => ({
-                    id: String.fromCharCode(97 + oIdx),
-                    label: String.fromCharCode(65 + oIdx),
-                    text: canonicalizeLatex(typeof val === 'string' ? val : (val?.text || ''))
-                }));
-            }
-
-            while (options.length < 4) {
-                const id = String.fromCharCode(97 + options.length);
-                options.push({ id, label: id.toUpperCase(), text: 'N/A' });
-            }
-
-            return {
-                id: qId,
-                index: idx + 1,
-                questionNumber: skipCount + idx + 1,
-                text: canonicalizeLatex(q.question || q.text || ''),
-                image: q.image || q.img || '',
-                options,
-                studentAnswer: studentAns ? studentAns.toUpperCase() : '—',
-                correctAnswer: correctOpt.toUpperCase(),
-                result,
-                marks,
-                explanation: canonicalizeLatex(q.explanation || 'No explanation provided for this question.')
-            };
+        const idempotencyHeader = request.headers.get('idempotency-key') || request.headers.get('x-idempotency-key');
+        const validation = validatePollSubmissionPayload({
+            body,
+            authorizedSubjects,
+            idempotencyHeader
         });
 
-        const marksObtained = correct * 4;
-        const maxMarks = 80;
-        const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(2)) : 0;
+        if (!validation.valid) {
+            return Response.json({ error: validation.error }, { status: validation.status });
+        }
 
-        // Format time taken
-        const mins = Math.floor(timeTakenSeconds / 60);
-        const secs = timeTakenSeconds % 60;
-        const timeTakenFormatted = `${mins} min ${secs} sec`;
+        const result = await recordPollSubmission({
+            db,
+            user,
+            canonicalExam,
+            matchedSubject: validation.matchedSubject,
+            chapter: validation.chapter,
+            pollNumber: validation.pollNumber,
+            isAdmin,
+            normalizedAnswers: validation.normalizedAnswers,
+            timeTakenSeconds: validation.timeTakenSeconds,
+            idempotencyKey: validation.idempotencyKey,
+            violationCount: validation.violationCount,
+            violations: validation.violations
+        });
 
-        // -------------------------------------------------------------
-        // STRICT RULE #22 & #26:
-        // Do NOT persist marks, answers, accuracy, or performance data!
-        // ONLY upsert a minimal, lightweight completion record:
-        // { userEmail, exam, subject, chapter, pollNumber, completedAt }
-        // -------------------------------------------------------------
-        await db.collection('pollCompletions').updateOne(
-            {
-                userEmail: session.user.email,
-                exam: canonicalExam,
-                subject: matchedSubject,
-                chapter,
-                pollNumber
-            },
-            {
-                $set: {
-                    userEmail: session.user.email,
-                    exam: canonicalExam,
-                    subject: matchedSubject,
-                    chapter,
-                    pollNumber,
-                    testAttemptId: testAttemptId || null,
-                    violationCount: Number(violationCount) || 0,
-                    violations: Array.isArray(violations) ? violations : [],
-                    completedAt: new Date()
-                }
-            },
-            { upsert: true }
-        );
+        if (!result.ok) {
+            return Response.json({ error: result.error }, { status: result.status || 400 });
+        }
 
         return Response.json({
             success: true,
-            summary: {
-                totalQuestions: 20,
-                attempted,
-                correct,
-                wrong,
-                unattempted,
-                marksObtained,
-                maxMarks,
-                accuracy,
-                timeTakenFormatted,
-                timeTakenSeconds
-            },
-            questionsWithAnalysis
+            deduplicated: result.deduplicated,
+            summary: result.summary,
+            progress: result.progress,
+            questionsWithAnalysis: result.questionsWithAnalysis
+        }, {
+            headers: {
+                'Cache-Control': 'no-store, no-cache, must-revalidate'
+            }
         });
 
     } catch (error) {
