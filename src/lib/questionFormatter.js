@@ -115,6 +115,10 @@ export const canonicalizeLatex = (text) => {
         return res;
     });
 
+    // 8.3 Whole functional expressions with log/ln/sin/cos/tan and fractions
+    const fnRegex = /(?<![\w$\\])((?:[a-zA-Z]\s*=\s*)?(?:\\frac\{[^{}]+\}\{[^{}]+\}\s*)?\\?(?:log|ln|sin|cos|tan)\s*(?:_\{?[^{}]+\}?|_\d+)?\s*(?:\\left[\(\[][\s\S]*?\\right[\)\]]|\([^\)]+\)|\[[^\]]+\]))(?![a-zA-Z0-9$])/g;
+    s = s.replace(fnRegex, (m) => `$${m.trim()}$`);
+
     // 9. Wrap bare LaTeX commands in text segments outside of math delimiters
     const segments = s.split(/(\$\$[\s\S]*?\$\$|\$[\s\S]*?\$)/g);
     const bareLatexRegex = /\\(alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega|Delta|Theta|Lambda|Xi|Pi|Sigma|Phi|Psi|Omega|vec|hat|sqrt|frac|pm|times|approx|degree)(?![a-zA-Z])(?:_\{?[0-9a-zA-Z]+\}?|\^\{?[0-9a-zA-Z]+\}?|\{[^{}]*\})*/g;

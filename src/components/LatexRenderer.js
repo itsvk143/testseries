@@ -256,6 +256,10 @@ const LatexRenderer = ({ text }) => {
                 // Separate attached units from powers (e.g. 10^{-4}L -> 10^{-4} L, 10^{-3}M -> 10^{-3} M)
                 fixed = replaceOutsideMath(fixed, /(10\^\{?[+\-]?[0-9]+\}?)([a-zA-Z])/g, (m, p, u) => `${p} ${u}`);
 
+                // STEP 0: Whole functional expressions with log/ln/sin/cos/tan and fractions (e.g. k = \frac{2.303}{t} \log \left( \frac{2P_i}{3P_i - P_t} \right) or \ln\left(\frac{[A]_0}{[A]}\right))
+                const fnRegex = /(?<![\w$\\])((?:[a-zA-Z]\s*=\s*)?(?:\\frac\{[^{}]+\}\{[^{}]+\}\s*)?\\?(?:log|ln|sin|cos|tan)\s*(?:_\{?[^{}]+\}?|_\d+)?\s*(?:\\left[\(\[][\s\S]*?\\right[\)\]]|\([^\)]+\)|\[[^\]]+\]))(?![a-zA-Z0-9$])/g;
+                fixed = replaceOutsideMath(fixed, fnRegex, (m) => `$${m.trim()}$`);
+
                 // STEP 1A: Standalone formula or equality chains with \frac or \sqrt (e.g. \frac{k_1}{5} = \frac{k_2}{3} = \frac{k_3}{6} or T = \frac{1000}{2.303} K)
                 fixed = transformText(fixed, seg => {
                     if (seg.includes('\\frac') || seg.includes('\\sqrt')) {
