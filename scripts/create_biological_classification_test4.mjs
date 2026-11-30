@@ -510,7 +510,7 @@ export const rawQuestions = [
   {
     index: 32, // Source #37
     question: "The following figure is of a fungus:\n\nWhich of the given statements is **not true** for this fungus?",
-    image: "/images/diagrams/biological_classification/test4_q32_aspergillus.svg",
+    image: "/images/diagrams/biological_classification/test4_q32_q36_aspergillus.jpg",
     options: [
       "It is commonly known as a sac-fungus",
       "It produces conidia endogenously",
@@ -576,7 +576,7 @@ export const rawQuestions = [
   {
     index: 36, // Source #41
     question: "The following figure represents a representative sac-fungus (*Aspergillus*):\n\nWhich of the given statements is **not true** for this fungus?",
-    image: "/images/diagrams/biological_classification/test4_q32_aspergillus.svg",
+    image: "/images/diagrams/biological_classification/test4_q32_q36_aspergillus.jpg",
     options: [
       "It is commonly known as a sac-fungus",
       "It produces conidia endogenously",
