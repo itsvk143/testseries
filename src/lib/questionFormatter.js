@@ -119,6 +119,16 @@ export const canonicalizeLatex = (text) => {
     const fnRegex = /(?<![\w$\\])((?:[a-zA-Z]\s*=\s*)?(?:\\frac\{[^{}]+\}\{[^{}]+\}\s*)?\\?(?:log|ln|sin|cos|tan)\s*(?:_\{?[^{}]+\}?|_\d+)?\s*(?:\\left[\(\[][\s\S]*?\\right[\)\]]|\([^\)]+\)|\[[^\]]+\]))(?![a-zA-Z0-9$])/g;
     s = s.replace(fnRegex, (m) => `$${m.trim()}$`);
 
+    // 8.4 Convert LaTeX text formatting commands (\textbf, \textit, \underline) to Markdown
+    s = s.replace(/\\textbf\{Assertion\s*\(A\):\}/gi, '**Assertion (A):**');
+    s = s.replace(/\\textbf\{Reason\s*\(R\):\}/gi, '**Reason (R):**');
+    s = s.replace(/\\textbf\{Statement\s*I:\}/gi, '**Statement I:**');
+    s = s.replace(/\\textbf\{Statement\s*II:\}/gi, '**Statement II:**');
+    s = s.replace(/\\textbf\{([^}]*)\}/g, '**$1**');
+    s = s.replace(/\\textit\{([^}]*)\}/g, '*$1*');
+    s = s.replace(/\\underline\{([^}]*)\}/g, '$1');
+    s = s.replace(/\\textbf\{\s*$/gm, '');
+
     // 9. Wrap bare LaTeX commands in text segments outside of math delimiters
     const segments = s.split(/(\$\$[\s\S]*?\$\$|\$[\s\S]*?\$)/g);
     const bareLatexRegex = /\\(alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega|Delta|Theta|Lambda|Xi|Pi|Sigma|Phi|Psi|Omega|vec|hat|sqrt|frac|pm|times|approx|degree)(?![a-zA-Z])(?:_\{?[0-9a-zA-Z]+\}?|\^\{?[0-9a-zA-Z]+\}?|\{[^{}]*\})*/g;
@@ -127,7 +137,10 @@ export const canonicalizeLatex = (text) => {
         if (!segments[i].startsWith('$')) {
             const trimmed = segments[i].trim();
             // If the entire text segment is a bare formula (e.g. "-5744\text{ J}")
-            if (/^[-+0-9.\s]*\\[a-zA-Z]/.test(trimmed)) {
+            // Must NOT be prose containing words, and must NOT be formatting commands
+            const words = trimmed.replace(/\\[a-zA-Z]+/g, '').match(/[a-zA-Z]{3,}/g) || [];
+            const isTextProse = words.length >= 2;
+            if (!isTextProse && /^[-+0-9.\s]*\\(sqrt|frac|text|mathrm|mathbf|pu|ce|pm|times|approx|alpha|beta|gamma|delta|theta|lambda|mu|sigma|pi|degree)[^a-zA-Z]/.test(trimmed)) {
                 segments[i] = segments[i].replace(trimmed, `$${fixCommandParens(trimmed)}$`);
             } else {
                 segments[i] = segments[i].replace(bareLatexRegex, (m) => `$${m}$`);

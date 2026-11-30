@@ -273,6 +273,18 @@ export async function balanceTestQuestions(questions, db = null, testId = null, 
 
 export function arrangeNeetSubject45(questions) {
     if (!questions || questions.length !== 45) return questions;
+
+    // Track used question identifiers to guarantee ZERO duplicates
+    const getQId = q => (q ? (q._id ? q._id.toString() : q.id ? q.id.toString() : q.commercialId || q.question) : null);
+    const used = new Set();
+    const result = new Array(45);
+
+    const markUsed = q => {
+        if (!q) return null;
+        used.add(getQId(q));
+        return q;
+    };
+
     const ar = questions.filter(isAR);
     const nonAR = questions.filter(q => !isAR(q));
 
@@ -283,58 +295,69 @@ export function arrangeNeetSubject45(questions) {
     });
     const med = nonAR.filter(q => !easy.includes(q) && !hard.includes(q));
 
-    const easy5 = easy.slice(0, 5);
-    while (easy5.length < 5 && med.length > 0) easy5.push(med.shift());
-    while (easy5.length < 5 && hard.length > 0) easy5.push(hard.shift());
+    // Remaining unplaced pool
+    const pool = [...easy, ...med, ...hard, ...ar];
+    const takeNextUnused = (preferredList = []) => {
+        for (const item of preferredList) {
+            const id = getQId(item);
+            if (id && !used.has(id)) {
+                return markUsed(item);
+            }
+        }
+        for (const item of pool) {
+            const id = getQId(item);
+            if (id && !used.has(id)) {
+                return markUsed(item);
+            }
+        }
+        return null;
+    };
 
-    const ar6 = ar.slice(0, 6);
-
-    const remainingNonAR = [...med, ...hard, ...easy.slice(5)];
-    const hard15 = remainingNonAR.filter(q => {
-        const d = (q?.difficulty || '').toLowerCase();
-        return d.includes('hard') || d.includes('difficult') || d.includes('challenging');
-    }).slice(0, 15);
-
-    const med19 = remainingNonAR.filter(q => !hard15.includes(q)).slice(0, 19);
-
-    const result = new Array(45);
-    // Q1, 3, 5, 7, 9 (0-indexed: 0, 2, 4, 6, 8)
-    result[0] = easy5[0];
-    result[2] = easy5[1];
-    result[4] = easy5[2];
-    result[6] = easy5[3];
-    result[8] = easy5[4];
-
-    // Q40 to 45 (0-indexed: 39 to 44)
-    for (let i = 0; i < 6; i++) {
-        result[39 + i] = ar6[i] || remainingNonAR.pop();
+    // 1. Easy questions: Q1, 3, 5, 7, 9 (0-indexed: 0, 2, 4, 6, 8)
+    const easySlots = [0, 2, 4, 6, 8];
+    for (const slot of easySlots) {
+        result[slot] = takeNextUnused(easy);
     }
 
-    // Moderate: 19 slots (Q2, 4, 6, 8, 10, 11..24 -> indices 1, 3, 5, 7, 9, 10..23)
-    result[1] = med19[0];
-    result[3] = med19[1];
-    result[5] = med19[2];
-    result[7] = med19[3];
-    result[9] = med19[4];
-    for (let i = 5; i < 19; i++) {
-        result[5 + i] = med19[i];
+    // 2. AR questions: Q40 to Q45 (0-indexed: 39 to 44)
+    for (let i = 39; i <= 44; i++) {
+        result[i] = takeNextUnused(ar);
     }
 
-    // Difficult: 15 slots (Q25 to Q39 -> indices 24 to 38)
-    for (let i = 0; i < 15; i++) {
-        result[24 + i] = hard15[i] || med19[i] || remainingNonAR.pop();
+    // 3. Moderate questions: Q2, 4, 6, 8, 10, 11..24 (indices 1, 3, 5, 7, 9, 10..23)
+    const medSlots = [1, 3, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
+    for (const slot of medSlots) {
+        result[slot] = takeNextUnused(med);
     }
 
+    // 4. Difficult questions: Q25 to Q39 (indices 24 to 38)
+    for (let i = 24; i <= 38; i++) {
+        result[i] = takeNextUnused(hard);
+    }
+
+    // 5. Fill any remaining unfilled slots
     for (let i = 0; i < 45; i++) {
         if (!result[i]) {
-            result[i] = questions[i];
+            result[i] = takeNextUnused();
         }
     }
+
     return result;
 }
 
 export function arrangeJeeSubject25(questions) {
     if (!questions || questions.length !== 25) return questions;
+
+    const getQId = q => (q ? (q._id ? q._id.toString() : q.id ? q.id.toString() : q.commercialId || q.question) : null);
+    const used = new Set();
+    const result = new Array(25);
+
+    const markUsed = q => {
+        if (!q) return null;
+        used.add(getQId(q));
+        return q;
+    };
+
     const ar = questions.filter(isAR);
     const nonAR = questions.filter(q => !isAR(q));
 
@@ -345,49 +368,42 @@ export function arrangeJeeSubject25(questions) {
     });
     const med = nonAR.filter(q => !easy.includes(q) && !hard.includes(q));
 
-    const easy5 = easy.slice(0, 5);
-    while (easy5.length < 5 && med.length > 0) easy5.push(med.shift());
-    while (easy5.length < 5 && hard.length > 0) easy5.push(hard.shift());
+    const pool = [...easy, ...med, ...hard, ...ar];
+    const takeNextUnused = (preferredList = []) => {
+        for (const item of preferredList) {
+            const id = getQId(item);
+            if (id && !used.has(id)) {
+                return markUsed(item);
+            }
+        }
+        for (const item of pool) {
+            const id = getQId(item);
+            if (id && !used.has(id)) {
+                return markUsed(item);
+            }
+        }
+        return null;
+    };
 
-    const ar5 = ar.slice(0, 5);
-
-    const remainingNonAR = [...med, ...hard, ...easy.slice(5)];
-    const med5 = remainingNonAR.filter(q => {
-        const d = (q?.difficulty || '').toLowerCase();
-        return !d.includes('hard') && !d.includes('difficult') && !d.includes('challenging');
-    }).slice(0, 5);
-
-    const remainingHard = remainingNonAR.filter(q => !med5.includes(q));
-    const hard10 = remainingHard.slice(0, 10);
-
-    const result = new Array(25);
     // Q1, 3, 5, 7, 9 (0-indexed: 0, 2, 4, 6, 8) -> 5 Easy
-    result[0] = easy5[0];
-    result[2] = easy5[1];
-    result[4] = easy5[2];
-    result[6] = easy5[3];
-    result[8] = easy5[4];
+    [0, 2, 4, 6, 8].forEach(slot => { result[slot] = takeNextUnused(easy); });
 
     // Q2, 4, 6, 8, 10 (0-indexed: 1, 3, 5, 7, 9) -> 5 Moderate
-    result[1] = med5[0];
-    result[3] = med5[1];
-    result[5] = med5[2];
-    result[7] = med5[3];
-    result[9] = med5[4];
+    [1, 3, 5, 7, 9].forEach(slot => { result[slot] = takeNextUnused(med); });
 
     // Q11 to 20 (0-indexed: 10 to 19) -> 10 Most Difficult
-    for (let i = 0; i < 10; i++) {
-        result[10 + i] = hard10[i] || remainingNonAR.pop();
+    for (let i = 10; i <= 19; i++) {
+        result[i] = takeNextUnused(hard);
     }
 
     // Q21 to 25 (0-indexed: 20 to 24) -> 5 Assertion Reasoning
-    for (let i = 0; i < 5; i++) {
-        result[20 + i] = ar5[i] || remainingNonAR.pop();
+    for (let i = 20; i <= 24; i++) {
+        result[i] = takeNextUnused(ar);
     }
 
     for (let i = 0; i < 25; i++) {
         if (!result[i]) {
-            result[i] = questions[i];
+            result[i] = takeNextUnused();
         }
     }
     return result;

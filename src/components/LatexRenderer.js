@@ -195,14 +195,28 @@ const LatexRenderer = ({ text }) => {
                 });
                 fixed = replaceOutsideMath(fixed, /[₀₁₂₃₄₅₆₇₈₉]/g, (c) => '_' + (subDigits[c] || c));
 
+                // Convert LaTeX formatting commands (\textbf, \textit, \underline) to Markdown
+                fixed = fixed.replace(/\\textbf\{([^}]*)\}/g, '**$1**');
+                fixed = fixed.replace(/\\textit\{([^}]*)\}/g, '*$1*');
+                fixed = fixed.replace(/\\underline\{([^}]*)\}/g, '$1');
+                fixed = fixed.replace(/\\textbf\{\s*$/gm, '');
+
                 // Normalize Assertion-Reason questions
-                if (/Assertion\s*(?:\(A\))?\s*:/i.test(fixed) && /Reason\s*(?:\(R\))?\s*:/i.test(fixed)) {
+                if (/(?:\*\*|\b)Assertion\s*(?:\(A\))?\s*:/i.test(fixed) && /(?:\*\*|\b)Reason\s*(?:\(R\))?\s*:/i.test(fixed)) {
                     const prefix = "Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R).";
                     const body = fixed.replace(/^[\s\S]*?(?:Given below are two statements[^\n.]*[.]\s*)/i, "").trim();
-                    const match = body.match(/Assertion\s*(?:\(A\))?\s*:\s*([\s\S]+?)\s*Reason\s*(?:\(R\))?\s*:\s*([\s\S]+)$/i);
+                    const match = body.match(/(?:\*\*|\b)Assertion\s*(?:\(A\))?\s*:\s*(?:\*\*)?\s*([\s\S]+?)\s*(?:\*\*|\b)Reason\s*(?:\(R\))?\s*:\s*(?:\*\*)?\s*([\s\S]+)$/i);
                     if (match) {
-                        fixed = `${prefix}\nAssertion (A): ${match[1].trim()}\nReason (R): ${match[2].trim()}`;
+                        let aText = match[1].replace(/^\s*\}?\s*/, '').replace(/(?:\\textbf\{|\*\*|\\\\)\s*$/, '').trim();
+                        let rText = match[2].replace(/^\s*\}?\s*/, '').replace(/^\s*\}?\s*/, '').replace(/\s*\$\s*$/, '').trim();
+                        fixed = `${prefix}\n\n**Assertion (A):** ${aText}\n\n**Reason (R):** ${rText}`;
                     }
+                }
+
+                // Normalize Statement I and Statement II questions
+                if (/(?:\*\*|\b)Statement\s*I\s*:/i.test(fixed) && /(?:\*\*|\b)Statement\s*II\s*:/i.test(fixed)) {
+                    fixed = fixed.replace(/(?:\*\*|\\textbf\{)?\s*Statement\s*I\s*:\s*(?:\*\*|\})?\s*/gi, '**Statement I:** ')
+                                 .replace(/(?:\*\*|\\textbf\{)?\s*Statement\s*II\s*:\s*(?:\*\*|\})?\s*/gi, '\n\n**Statement II:** ');
                 }
 
                 // Delimiter normalization
@@ -541,7 +555,8 @@ const LatexRenderer = ({ text }) => {
                             }
                             if (subLine) {
                                 const trimmedPart = subLine.trim();
-                                if (trimmedPart.startsWith('\\') && trimmedPart.length > 2) {
+                                const isMathCmd = /^\\(sqrt|frac|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|nu|xi|pi|rho|sigma|tau|phi|chi|psi|omega|Delta|Theta|Lambda|Sigma|Phi|Omega|vec|hat|pm|times|approx|degree|sum|int|prod|lim|infty|ce|pu)\b/.test(trimmedPart);
+                                if (isMathCmd) {
                                     const span = document.createElement('span');
                                     try {
                                         katex.render(sanitizeMath(trimmedPart), span, katexOpts(false));
