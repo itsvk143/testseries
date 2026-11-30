@@ -91,25 +91,26 @@ export const generateChapterTests = (category, chaptersList, subjectName, classG
             description: `Additional chapterwise practice test on ${itemName} (${subjectName}).`
         });
 
-        // Test 3: Dedicated Assertion–Reasoning Special Test (NEET & JEE Main)
+        // Test 3: Dedicated Practice Test 3 / Assertion–Reasoning Special Test (NEET & JEE Main)
         if (category !== 'bitsat') {
+            const isBFC = itemName === 'Body Fluids and Circulation';
             tests.push({
                 id: `${category}-CHAPTER-${subjectName ? subjectName + '-' : ''}${slug}${gradeSuffix}-TEST-3`,
-                title: 'Assertion–Reasoning Special Test',
+                title: isBFC ? `${itemName} — Practice Test 3` : 'Assertion–Reasoning Special Test',
                 testNum: 3,
                 type: 'CHAPTER',
                 subject: subjectName,
                 chapter: itemName,
                 classGrade: classGrade,
                 category: category,
-                duration: 45,
-                totalMarks: 80,
-                questionsCount: 20,
-                targetQuestionsCount: 20,
-                difficulty: 'Hard',
-                difficultyTier: 'AR Special',
-                isSpecial: true,
-                description: `Dedicated Assertion–Reasoning Special Test on ${itemName} (${subjectName}).`
+                duration: isBFC ? 60 : 45,
+                totalMarks: isBFC ? (category === 'neet' ? 180 : 100) : 80,
+                questionsCount: isBFC ? (category === 'neet' ? 45 : 25) : 20,
+                targetQuestionsCount: isBFC ? (category === 'neet' ? 45 : 25) : 20,
+                difficulty: isBFC ? 'Medium' : 'Hard',
+                difficultyTier: isBFC ? 'Practice Test 3' : 'AR Special',
+                isSpecial: !isBFC,
+                description: isBFC ? `Chapterwise Practice Test 3 on ${itemName} (${subjectName}).` : `Dedicated Assertion–Reasoning Special Test on ${itemName} (${subjectName}).`
             });
         }
     });
