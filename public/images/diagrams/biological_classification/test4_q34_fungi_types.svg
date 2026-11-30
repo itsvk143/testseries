@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="panelBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <!-- Mucor Gradient -->
+    <radialGradient id="sporangiumGrad" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="70%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </radialGradient>
+    <!-- Aspergillus Gradient -->
+    <radialGradient id="aspegGrad" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="70%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </radialGradient>
+    <!-- Agaricus Gradient -->
+    <radialGradient id="capGrad" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="60%" stop-color="#ca8a04"/>
+      <stop offset="100%" stop-color="#713f12"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect width="750" height="360" rx="16" fill="url(#bg)" stroke="#334155" stroke-width="2"/>
+
+  <!-- Main Title -->
+  <text x="375" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">NCERT Figure 2.5: Fungi</text>
+
+  <!-- ==================== PANEL A: MUCOR ==================== -->
+  <g transform="translate(20, 42)">
+    <rect width="220" height="300" rx="12" fill="url(#panelBg)" stroke="#475569" stroke-width="1.5"/>
+    <!-- Label A Badge -->
+    <circle cx="110" cy="32" r="18" fill="#3b82f6" stroke="#60a5fa" stroke-width="2"/>
+    <text x="110" y="38" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">(A)</text>
+
+    <!-- Mycelium -->
+    <path d="M 35 270 Q 75 255 110 260 Q 150 265 185 270" stroke="#f97316" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M 50 270 Q 40 285 25 290 M 170 270 Q 185 285 195 290 M 110 260 L 110 285" stroke="#f97316" stroke-width="2.5" fill="none"/>
+
+    <!-- Sporangiophore Stalks -->
+    <path d="M 100 260 Q 95 180 95 125" stroke="#fb923c" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M 120 260 Q 135 195 140 145" stroke="#fb923c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+    <!-- Columella & Sporangium 1 (Main) -->
+    <circle cx="95" cy="115" r="28" fill="url(#sporangiumGrad)" stroke="#7c2d12" stroke-width="1.5"/>
+    <!-- Internal dots / spores -->
+    <circle cx="86" cy="105" r="2" fill="#fff7ed" opacity="0.8"/>
+    <circle cx="102" cy="108" r="2" fill="#fff7ed" opacity="0.8"/>
+    <circle cx="92" cy="122" r="2" fill="#fff7ed" opacity="0.8"/>
+    <circle cx="106" cy="125" r="2" fill="#fff7ed" opacity="0.8"/>
+
+    <!-- Sporangium 2 (Secondary) -->
+    <circle cx="140" cy="138" r="18" fill="url(#sporangiumGrad)" stroke="#7c2d12" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== PANEL B: ASPERGILLUS ==================== -->
+  <g transform="translate(265, 42)">
+    <rect width="220" height="300" rx="12" fill="url(#panelBg)" stroke="#475569" stroke-width="1.5"/>
+    <!-- Label B Badge -->
+    <circle cx="110" cy="32" r="18" fill="#10b981" stroke="#34d399" stroke-width="2"/>
+    <text x="110" y="38" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">(B)</text>
+
+    <!-- Septate Hypha -->
+    <path d="M 35 270 Q 110 260 185 270" stroke="#34d399" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <line x1="70" y1="262" x2="70" y2="272" stroke="#047857" stroke-width="1.5"/>
+    <line x1="150" y1="262" x2="150" y2="272" stroke="#047857" stroke-width="1.5"/>
+
+    <!-- Conidiophore Stalk -->
+    <path d="M 110 260 L 110 145" stroke="#10b981" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+    <!-- Vesicle (Swollen Head) -->
+    <circle cx="110" cy="130" r="18" fill="url(#aspegGrad)" stroke="#064e3b" stroke-width="1.5"/>
+
+    <!-- Radiating Chains of Conidia -->
+    <!-- Center top -->
+    <g>
+      <circle cx="110" cy="102" r="3.5" fill="#34d399"/>
+      <circle cx="110" cy="93" r="3.5" fill="#34d399"/>
+      <circle cx="110" cy="84" r="3.5" fill="#34d399"/>
+    </g>
+    <!-- Right 30 -->
+    <g transform="rotate(30, 110, 130)">
+      <circle cx="110" cy="102" r="3.5" fill="#34d399"/>
+      <circle cx="110" cy="93" r="3.5" fill="#34d399"/>
+      <circle cx="110" cy="84" r="3.5" fill="#34d399"/>
+    </g>
+    <!-- Right 60 -->
+    <g transform="rotate(60, 110, 130)">
+      <circle cx="110" cy="102" r="3.5" fill="#34d399"/>
+      <circle cx="110" cy="93" r="3.5" fill="#34d399"/>
+      <circle cx="110" cy="84" r="3.5" fill="#34d399"/>
+    </g>
+    <!-- Right 90 -->
+    <g transform="rotate(90, 110, 130)">
+      <circle cx="110" cy="102" r="3.5" fill="#34d399"/>
+      <circle cx="110" cy="93" r="3.5" fill="#34d399"/>
+      <circle cx="110" cy="84" r="3.5" fill="#34d399"/>
+    </g>
+    <!-- Left 30 -->
+    <g transform="rotate(-30, 110, 130)">
+      <circle cx="110" cy="102" r="3.5" fill="#34d399"/>
+      <circle cx="110" cy="93" r="3.5" fill="#34d399"/>
+      <circle cx="110" cy="84" r="3.5" fill="#34d399"/>
+    </g>
+    <!-- Left 60 -->
+    <g transform="rotate(-60, 110, 130)">
+      <circle cx="110" cy="102" r="3.5" fill="#34d399"/>
+      <circle cx="110" cy="93" r="3.5" fill="#34d399"/>
+      <circle cx="110" cy="84" r="3.5" fill="#34d399"/>
+    </g>
+    <!-- Left 90 -->
+    <g transform="rotate(-90, 110, 130)">
+      <circle cx="110" cy="102" r="3.5" fill="#34d399"/>
+      <circle cx="110" cy="93" r="3.5" fill="#34d399"/>
+      <circle cx="110" cy="84" r="3.5" fill="#34d399"/>
+    </g>
+  </g>
+
+  <!-- ==================== PANEL C: AGARICUS ==================== -->
+  <g transform="translate(510, 42)">
+    <rect width="220" height="300" rx="12" fill="url(#panelBg)" stroke="#475569" stroke-width="1.5"/>
+    <!-- Label C Badge -->
+    <circle cx="110" cy="32" r="18" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
+    <text x="110" y="38" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">(C)</text>
+
+    <!-- Underground mycelium -->
+    <path d="M 40 270 Q 110 265 180 270" stroke="#d97706" stroke-width="3" fill="none"/>
+    <path d="M 75 270 L 65 290 M 110 270 L 110 295 M 145 270 L 155 290" stroke="#b45309" stroke-width="2" fill="none"/>
+
+    <!-- Mushroom Stipe (Stalk) -->
+    <path d="M 98 268 Q 96 180 102 140 L 118 140 Q 124 180 122 268 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+
+    <!-- Annulus (Ring) -->
+    <path d="M 92 185 Q 110 193 128 185 Q 110 178 92 185 Z" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+
+    <!-- Pileus (Umbrella Cap) -->
+    <!-- Cap dome -->
+    <path d="M 45 140 Q 110 70 175 140 Q 110 148 45 140 Z" fill="url(#capGrad)" stroke="#78350f" stroke-width="2"/>
+    <!-- Gills under cap -->
+    <path d="M 55 140 Q 110 148 165 140" stroke="#92400e" stroke-width="1.5" fill="none"/>
+    <line x1="70" y1="138" x2="100" y2="142" stroke="#92400e" stroke-width="1"/>
+    <line x1="85" y1="135" x2="101" y2="142" stroke="#92400e" stroke-width="1"/>
+    <line x1="150" y1="138" x2="120" y2="142" stroke="#92400e" stroke-width="1"/>
+    <line x1="135" y1="135" x2="119" y2="142" stroke="#92400e" stroke-width="1"/>
+  </g>
+</svg>

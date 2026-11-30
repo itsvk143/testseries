@@ -113,8 +113,9 @@ export const generateChapterTests = (category, chaptersList, subjectName, classG
                 description: isBFC ? `Chapterwise Practice Test 3 on ${itemName} (${subjectName}).` : `Dedicated Assertion–Reasoning Special Test on ${itemName} (${subjectName}).`
             });
 
-            // Test 4: Dedicated Assertion-Reasoning Special Test for Body Fluids and Circulation
-            if (isBFC) {
+            // Test 4: Dedicated Practice Test 4 / Assertion-Reasoning Special Test
+            if (isBFC || itemName === 'Biological Classification') {
+                const isBC = itemName === 'Biological Classification';
                 tests.push({
                     id: `${category}-CHAPTER-${subjectName ? subjectName + '-' : ''}${slug}${gradeSuffix}-TEST-4`,
                     title: `${itemName} — Practice Test 4`,
@@ -128,10 +129,10 @@ export const generateChapterTests = (category, chaptersList, subjectName, classG
                     totalMarks: 180,
                     questionsCount: 45,
                     targetQuestionsCount: 45,
-                    difficulty: 'Hard',
-                    difficultyTier: 'AR Special',
-                    isSpecial: true,
-                    description: `Dedicated Assertion–Reasoning Special Test on ${itemName} (${subjectName}).`
+                    difficulty: isBC ? 'Medium' : 'Hard',
+                    difficultyTier: isBC ? 'Practice Test 4' : 'AR Special',
+                    isSpecial: !isBC,
+                    description: isBC ? `Chapterwise Practice Test 4 on ${itemName} (${subjectName}).` : `Dedicated Assertion–Reasoning Special Test on ${itemName} (${subjectName}).`
                 });
             }
         }

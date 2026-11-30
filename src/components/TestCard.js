@@ -54,8 +54,9 @@ const TestCard = ({ test, exam, session, layout = 'card', isCompleted = false })
     const isCT = test.type === 'LIVE' && !isPT;
     const isBFC3 = test.id === 'neet-CHAPTER-Zoology-Body-Fluids-and-Circulation-11-TEST-3' || (test.id?.includes('Body-Fluids-and-Circulation') && test.id?.includes('TEST-3'));
     const isBFC4 = test.id === 'neet-CHAPTER-Zoology-Body-Fluids-and-Circulation-11-TEST-4' || (test.id?.includes('Body-Fluids-and-Circulation') && test.id?.includes('TEST-4'));
-    const isAR = (isBFC4 || test.difficultyTier === 'AR Special' || (test.id?.includes('TEST-3') && !isBFC3) || test.id?.includes('TEST-4')) && !isBFC3;
-    const isT2 = test.id?.includes('TEST-2') || isBFC3;
+    const isBC4 = test.id?.includes('Biological-Classification') && test.id?.includes('TEST-4');
+    const isAR = (isBFC4 || test.difficultyTier === 'AR Special' || (test.id?.includes('TEST-3') && !isBFC3)) && !isBFC3 && !isBC4;
+    const isT2 = test.id?.includes('TEST-2') || isBFC3 || isBC4 || test.difficultyTier?.includes('Practice Test');
     const isSpecial = isSunday || isCT;
 
     // Determine badge style

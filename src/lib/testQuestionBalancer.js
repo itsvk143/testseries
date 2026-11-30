@@ -97,7 +97,7 @@ export async function balanceTestQuestions(questions, db = null, testId = null, 
     }
 
     // Curated chapter practice tests where question ordering is intentional
-    if (tid.includes('body-fluids-and-circulation') || tid.includes('chemistry-25')) {
+    if (tid.includes('body-fluids-and-circulation') || tid.includes('chemistry-25') || tid.includes('biological-classification')) {
         return { balancedQuestions: questions, wasModified: false };
     }
 
