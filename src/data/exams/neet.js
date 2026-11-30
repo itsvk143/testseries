@@ -149,6 +149,22 @@ const buildAllSubjectTests = () => {
     return [
         ...generate24Tests('neet', 'Physics', neetChapters),
         ...generate24Tests('neet', 'Chemistry', neetChapters),
+        {
+            id: 'neet-SUBJECT-Chemistry-25',
+            title: 'Chemistry Test 25',
+            type: 'SUBJECT',
+            subject: 'Chemistry',
+            classGrade: '12',
+            chapters: ['Chemical Bonding and the Periodic Table'],
+            chapter: 'Chemical Bonding and the Periodic Table',
+            category: 'neet',
+            duration: 60,
+            totalMarks: 180,
+            questionsCount: 45,
+            difficulty: 'Mixed',
+            description: 'Class 12\nSubjectwise Test 25',
+            syllabus: { 'Chemistry': ['Chemical Bonding and the Periodic Table'] }
+        },
         ...generate24Tests('neet', 'Botany', neetChapters),
         ...generate24Tests('neet', 'Zoology', neetChapters)
     ];
