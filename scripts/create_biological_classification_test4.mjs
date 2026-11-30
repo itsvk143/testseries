@@ -543,7 +543,7 @@ export const rawQuestions = [
   {
     index: 34, // Source #39
     question: "Identify **A**, **B** and **C** in the given diagram representing members of Kingdom Fungi:",
-    image: "/images/diagrams/biological_classification/test4_q34_fungi_types.svg",
+    image: "/images/diagrams/biological_classification/test4_q34_fungi_types.jpg",
     options: [
       "A = *Mucor*, B = *Aspergillus*, C = *Agaricus*",
       "A = *Mucor*, B = *Agaricus*, C = *Aspergillus*",
