@@ -391,6 +391,26 @@ export const generateSundayTests = (category, ...args) => {
             });
         }
 
+        // NTA JEE Main 2026-27 syllabus alignment: omit deleted chapters Linear Inequalities & Linear Programming
+        if (category === 'jee-mains' && Array.isArray(syllabusObj.Mathematics)) {
+            const filtered = syllabusObj.Mathematics.filter(
+                (ch) => ch !== 'Linear Inequalities' && ch !== 'Linear Programming'
+            );
+            if (filtered.length === 0) {
+                syllabusObj.Mathematics = grade === '11'
+                    ? ['Sets', 'Relations and Functions', 'Complex Numbers and Quadratic Equations']
+                    : ['Three Dimensional Geometry'];
+            } else {
+                syllabusObj.Mathematics = filtered;
+            }
+            if (isPartTest) {
+                syllabusDescription = syllabusDescription.replace(
+                    /Mathematics: [^\n]+/,
+                    `Mathematics: ${syllabusObj.Mathematics.join(', ')}.`
+                );
+            }
+        }
+
         const titlePrefix = isPartTest ? 'Part Test' : 'Full Syllabus Test';
         return {
             id: `${category}-SUNDAY-${testYear}-${monthName}-${day}`,

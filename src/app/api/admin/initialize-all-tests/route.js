@@ -76,6 +76,17 @@ export async function GET() {
             const totalMarks = test.totalMarks || (exam === 'NEET' ? (duration === 60 ? 180 : 720) : (duration === 60 ? 100 : 300));
 
             try {
+                const { isEligibleNeetFullTest, validateNeetTest } = require('@/lib/neetTestValidator');
+                if (isEligibleNeetFullTest(testId, title, exam)) {
+                    const loadedQs = await db.collection('questionBank').find({ _id: { $in: questionIds } }).toArray();
+                    const qMap = new Map(loadedQs.map(q => [q._id.toString(), q]));
+                    const orderedQs = questionIds.map(id => qMap.get(id.toString())).filter(Boolean);
+                    const compliance = validateNeetTest({ testId, title, exam, questions: orderedQs, duration, totalMarks });
+                    if (!compliance.valid) {
+                        console.warn(`Blocked non-compliant NEET test ${testId}:`, compliance.errors);
+                        continue;
+                    }
+                }
                 await db.collection('testPapers').insertOne({
                     testId,
                     title,

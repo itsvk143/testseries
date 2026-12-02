@@ -113,9 +113,9 @@ const LatexRenderer = ({ text }) => {
                      .replace(/\\circ\s*F\b/g, '\\circ\\mathrm{F}')
                      .replace(/\\\\+circ/g, '\\circ');
 
-                // Fix mismatched paren/brace on \frac: e.g. \frac{y){4} -> \frac{y}{4}
-                m = m.replace(/\\frac\{([^)}]+)\)/g, '\\frac{$1}');
-                m = m.replace(/\\frac\(([^)}]+)\}/g, '\\frac{$1}');
+                // Fix mismatched paren/brace on \frac: e.g. \frac{y){4} -> \frac{y}{4} (never match valid inner parens like \cot(\theta/2))
+                m = m.replace(/\\frac\{([^(){}]+)\)(?=\{)/g, '\\frac{$1}');
+                m = m.replace(/\\frac\(([^(){}]+)\}(?=\{)/g, '\\frac{$1}');
 
                 // Ensure percent in math mode is escaped as \% so it doesn't comment out equations
                 m = m.replace(/(?<!\\)%/g, '\\%');
@@ -167,8 +167,8 @@ const LatexRenderer = ({ text }) => {
                     })
                     .replace(/\x0crac/g, '\\frac')
                     .replace(/\x08eta/g, '\\beta')
-                    .replace(/\\frac\{([^)}]+)\)/g, '\\frac{$1}')
-                    .replace(/\\frac\(([^)}]+)\}/g, '\\frac{$1}');
+                    .replace(/\\frac\{([^(){}]+)\)(?=\{)/g, '\\frac{$1}')
+                    .replace(/\\frac\(([^(){}]+)\}(?=\{)/g, '\\frac{$1}');
 
                 // Normalize Unicode mathematical symbols outside math
                 fixed = replaceOutsideMath(fixed, /log₁₀/g, '\\log_{10} ');

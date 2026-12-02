@@ -6,6 +6,7 @@ import { auth } from '@/lib/auth';
 import { getTestById, getQuestionsForTest } from '@/data/testService';
 import { formatQuestionToLegacy, formatQuestionToCentralized } from '@/lib/questionFormatter';
 import { balanceTestQuestions, toValidObjectId } from '@/lib/testQuestionBalancer';
+import { isEligibleNeetFullTest, validateNeetTest } from '@/lib/neetTestValidator';
 import { checkTestAccess } from '@/lib/authorization';
 import { getCanonicalChapter } from '@/lib/chapterMapping';
 
@@ -507,6 +508,22 @@ async function ensureDbHasTest(testId, db) {
         const loadedMap = new Map(loadedQs.map(q => [q._id.toString(), q]));
         const orderedQs = questionIds.map(id => loadedMap.get(id.toString())).filter(Boolean);
         const { balancedQuestions } = await balanceTestQuestions(orderedQs, db, testId, exam);
+        if (isEligibleNeetFullTest(testId, title, exam)) {
+            const compliance = validateNeetTest({
+                testId,
+                title,
+                exam,
+                questions: balancedQuestions,
+                duration,
+                totalMarks
+            });
+            if (!compliance.valid) {
+                return Response.json(
+                    { error: 'NEET Full/Mock Test failed syllabus compliance validation', compliance },
+                    { status: 400 }
+                );
+            }
+        }
         questionIds = balancedQuestions.map(q => q._id).filter(Boolean);
     }
     const subject = staticTest?.subject || (testId.includes('Physics') ? 'Physics' : testId.includes('Chemistry') ? 'Chemistry' : testId.includes('Mathematics') ? 'Mathematics' : (testId.includes('English') ? 'English Proficiency' : (testId.includes('Reasoning') ? 'Logical Reasoning' : (testId.includes('Botany') ? 'Botany' : (testId.includes('Zoology') ? 'Zoology' : 'Mixed')))));

@@ -3826,7 +3826,7 @@ ANSWER KEY
                                     onChange={e => setFormData({ ...formData, difficulty: e.target.value })}
                                     className={styles.input}
                                     style={{
-                                        borderColor: (formData.difficulty === 'Easy') ? '#10b981' : (formData.difficulty === 'Hard' || formData.difficulty === 'Difficult') ? '#ef4444' : '#f59e0b',
+                                        borderColor: (formData.difficulty === 'Easy') ? 'rgba(16, 185, 129, 0.45)' : (formData.difficulty === 'Hard' || formData.difficulty === 'Difficult') ? 'rgba(239, 68, 68, 0.45)' : 'rgba(245, 158, 11, 0.45)',
                                         color: (formData.difficulty === 'Easy') ? '#34d399' : (formData.difficulty === 'Hard' || formData.difficulty === 'Difficult') ? '#f87171' : '#fbbf24',
                                         fontWeight: 600
                                     }}
