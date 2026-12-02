@@ -763,6 +763,9 @@ export async function GET(request) {
             if (chapter === '__empty__') {
                 // Special case: fetch questions with no chapter assigned
                 filter.chapter = { $in: ['', null] };
+            } else if (subject === 'Chemistry' && /^redox reactions\s*(?:&|and)\s*electrochemistry$/i.test(chapter.trim())) {
+                // Combined Chemistry chapter in Admin Explorer covers both Redox Reactions and Electrochemistry
+                filter.chapter = { $regex: /^(redox reactions(\s*(?:&|and)\s*electrochemistry)?|electrochemistry)$/i };
             } else {
                 const escaped = chapter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
                     .replace(/\b(in|of)\b/gi, '(in|of)')

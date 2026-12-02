@@ -100,7 +100,10 @@ export async function GET(request) {
 
         stats.forEach(item => {
             const subject = item._id.subject || 'Unknown';
-            const rawChapter = (item._id.chapter || '').trim();
+            let rawChapter = (item._id.chapter || '').trim();
+            if (subject === 'Chemistry' && /^(redox reactions|electrochemistry)$/i.test(rawChapter)) {
+                rawChapter = 'Redox Reactions and Electrochemistry';
+            }
             const subTopic = (item._id.subTopic || '').trim();
             const type = item._id.type || 'MCQ';
             const count = item.count;
