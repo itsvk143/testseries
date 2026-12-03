@@ -1,6 +1,6 @@
 import { auth } from '@/lib/auth';
 import clientPromise from '@/lib/mongodb';
-import { normalizeToCanonicalExam, getCanonicalExamDisplay, CANONICAL_EXAMS } from '@/lib/authorization';
+import { normalizeToCanonicalExam, getCanonicalExamDisplay, CANONICAL_EXAMS, hasActiveFreeAccess } from '@/lib/authorization';
 
 export async function POST(request) {
     try {
@@ -213,6 +213,21 @@ export async function GET(request) {
         let daysRemaining = null;
         let isAuthorized = false;
 
+        // Auto-expire freeAccess in DB if UTC expiryTime has passed
+        let effectiveFreeAccess = user.freeAccess || null;
+        if (effectiveFreeAccess?.status === 'ACTIVE' && effectiveFreeAccess?.expiryTime) {
+            const freeExp = new Date(effectiveFreeAccess.expiryTime).getTime();
+            if (!isNaN(freeExp) && now >= freeExp) {
+                effectiveFreeAccess = { ...effectiveFreeAccess, status: 'EXPIRED' };
+                await db.collection('users').updateOne(
+                    { _id: user._id },
+                    { $set: { 'freeAccess.status': 'EXPIRED', updatedAt: new Date() } }
+                ).catch(() => {});
+            }
+        }
+
+        const isFreeAccessActive = user.accountStatus !== 'SUSPENDED' && hasActiveFreeAccess({ ...user, freeAccess: effectiveFreeAccess }, now);
+
         const adminEmails = (process.env.ADMIN_EMAILS || '').split(',').map(e => e.trim().toLowerCase()).filter(Boolean);
         const isAdmin = user.role === 'admin' || user.isAdmin || adminEmails.includes(userEmail);
 
@@ -225,6 +240,9 @@ export async function GET(request) {
                 isAuthorized = true;
                 daysRemaining = Math.max(0, Math.ceil((expiryTime - now) / (1000 * 60 * 60 * 24)));
             }
+        } else if (isFreeAccessActive) {
+            isAuthorized = true;
+            daysRemaining = 1;
         }
 
         const canonicalExam = normalizeToCanonicalExam(user.exam || user.examPreparingFor);
@@ -232,6 +250,9 @@ export async function GET(request) {
 
         return Response.json({
             ...user,
+            freeAccess: effectiveFreeAccess,
+            hasFreeAccess: isFreeAccessActive,
+            serverNow: new Date(now).toISOString(),
             exam: canonicalExam || user.exam || '',
             examPreparingFor: examDisplay || user.examPreparingFor || '',
             isAdmin,

@@ -199,8 +199,15 @@ export default function TestPage({ params }) {
                         return;
                     }
 
-                    // Strict Single-Exam Verification: STUDENT EXAM must equal TEST EXAM
-                    if (!isAdmin) {
+                    const hasFreeAccess = !!(
+                        data?.hasFreeAccess ||
+                        (data?.freeAccess?.status === 'ACTIVE' &&
+                            data?.freeAccess?.expiryTime &&
+                            new Date(data.freeAccess.expiryTime).getTime() > Date.now())
+                    );
+
+                    // Strict Single-Exam Verification: STUDENT EXAM must equal TEST EXAM (skipped during active 6-hour free access)
+                    if (!isAdmin && !hasFreeAccess) {
                         const studentExam = normalizeToCanonicalExam(data?.exam || data?.examPreparingFor);
                         const testExam = extractTestExam(testId, null, exam);
 
@@ -213,8 +220,8 @@ export default function TestPage({ params }) {
                         }
                     }
 
-                    // Payment Verification: Paid test series entitlement required
-                    if (!isAdmin) {
+                    // Payment Verification: Paid test series entitlement required (skipped during active 6-hour free access)
+                    if (!isAdmin && !hasFreeAccess) {
                         const isPaid = data?.paymentStatus === 'CONFIRMED' || data?.paymentStatus === 'PAID';
                         if (!isPaid) {
                             alert('This test is part of a premium test series. Please complete your Razorpay payment to unlock test access.');
@@ -223,8 +230,8 @@ export default function TestPage({ params }) {
                         }
                     }
 
-                    // Granular per-type access check (unless user is admin)
-                    if (!isAdmin) {
+                    // Granular per-type access check (unless user is admin or has active 6-hour free access)
+                    if (!isAdmin && !hasFreeAccess) {
                         const defaultApprovals = { mock: true, live: false, pyq: true, subject: false, chapter: false, subtopic: false };
                         let approvals = data?.approvals || defaultApprovals;
 

@@ -12,12 +12,31 @@ const Navbar = () => {
     const { data: session, status } = useSession();
     const [userProfile, setUserProfile] = useState(null);
     const [menuOpen, setMenuOpen] = useState(false);
+    const [pendingUsersCount, setPendingUsersCount] = useState(0);
 
     useEffect(() => {
         if (session?.user) {
             fetchUserProfile();
         }
     }, [session]);
+
+    useEffect(() => {
+        if (!session?.user?.isAdmin) {
+            setPendingUsersCount(0);
+            return;
+        }
+        const fetchPendingBadge = () => {
+            fetch('/api/admin/users/badge')
+                .then(res => res.json())
+                .then(data => {
+                    if (typeof data?.count === 'number') setPendingUsersCount(data.count);
+                })
+                .catch(() => {});
+        };
+        fetchPendingBadge();
+        window.addEventListener('admin-users-updated', fetchPendingBadge);
+        return () => window.removeEventListener('admin-users-updated', fetchPendingBadge);
+    }, [session?.user?.isAdmin, pathname]);
 
     // Close menu on route changes or outside click
     useEffect(() => {
@@ -109,8 +128,22 @@ const Navbar = () => {
 
                     {session ? (
                         <>
-                            <Link href="/dashboard" className={styles.link} style={{ color: '#34c759', fontWeight: 'bold' }}>
-                                📊 Dashboard
+                            <Link href="/dashboard" className={styles.link} style={{ color: '#34c759', fontWeight: 'bold', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                                <span>📊 Dashboard</span>
+                                {session.user?.isAdmin && pendingUsersCount > 0 && (
+                                    <span style={{
+                                        background: '#ef4444',
+                                        color: '#fff',
+                                        fontSize: '0.7rem',
+                                        fontWeight: '800',
+                                        padding: '1px 6px',
+                                        borderRadius: '10px',
+                                        lineHeight: 1.2,
+                                        boxShadow: '0 0 8px rgba(239, 68, 68, 0.6)'
+                                    }}>
+                                        {pendingUsersCount}
+                                    </span>
+                                )}
                             </Link>
                             <span className={styles.link} style={{ color: '#7dd3fc', fontWeight: 'normal' }}>
                                 👤 {session.user?.name}
@@ -171,8 +204,22 @@ const Navbar = () => {
 
                 {session ? (
                     <>
-                        <Link href="/dashboard" className={styles.mobileLink} onClick={closeMenu} style={{ color: '#34c759' }}>
-                            📊 Dashboard
+                        <Link href="/dashboard" className={styles.mobileLink} onClick={closeMenu} style={{ color: '#34c759', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <span>📊 Dashboard</span>
+                            {session.user?.isAdmin && pendingUsersCount > 0 && (
+                                <span style={{
+                                    background: '#ef4444',
+                                    color: '#fff',
+                                    fontSize: '0.7rem',
+                                    fontWeight: '800',
+                                    padding: '1px 6px',
+                                    borderRadius: '10px',
+                                    lineHeight: 1.2,
+                                    boxShadow: '0 0 8px rgba(239, 68, 68, 0.6)'
+                                }}>
+                                    {pendingUsersCount}
+                                </span>
+                            )}
                         </Link>
                         <span className={styles.mobileLink} style={{ color: '#7dd3fc' }}>
                             👤 {session.user?.name}

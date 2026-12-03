@@ -1,5 +1,16 @@
 import clientPromise from '@/lib/mongodb';
 import { auth } from '@/lib/auth';
+import { checkTestAccess } from '@/lib/authorization';
+
+async function verifySessionTestAccess(db, session, testId) {
+    const adminEmails = (process.env.ADMIN_EMAILS || '').split(',').map(e => e.trim().toLowerCase()).filter(Boolean);
+    const email = session.user.email.toLowerCase();
+    if (session.user.role === 'admin' || session.user.isAdmin === true || adminEmails.includes(email)) {
+        return { allowed: true };
+    }
+    const user = await db.collection('users').findOne({ email: { $regex: new RegExp(`^${email}$`, 'i') } });
+    return checkTestAccess(user, testId);
+}
 
 /**
  * Test Session API — Handles continuous autosave and server-side state recovery
@@ -23,6 +34,11 @@ export async function GET(request) {
     try {
         const client = await clientPromise;
         const db = client.db('testseries');
+
+        const access = await verifySessionTestAccess(db, session, testId);
+        if (!access.allowed && !access.authorized) {
+            return Response.json({ error: access.reason || 'ACCESS_DENIED', message: access.message || 'Access denied.' }, { status: 403 });
+        }
 
         const query = { userEmail, testId, status: 'IN_PROGRESS' };
         if (testAttemptId) {
@@ -74,6 +90,11 @@ export async function POST(request) {
 
         const client = await clientPromise;
         const db = client.db('testseries');
+
+        const access = await verifySessionTestAccess(db, session, testId);
+        if (!access.allowed && !access.authorized) {
+            return Response.json({ error: access.reason || 'ACCESS_DENIED', message: access.message || 'Access denied.' }, { status: 403 });
+        }
 
         // Check if this attempt was already submitted in testResults
         if (testAttemptId) {
@@ -140,6 +161,11 @@ export async function DELETE(request) {
     try {
         const client = await clientPromise;
         const db = client.db('testseries');
+
+        const access = await verifySessionTestAccess(db, session, testId);
+        if (!access.allowed && !access.authorized) {
+            return Response.json({ error: access.reason || 'ACCESS_DENIED', message: access.message || 'Access denied.' }, { status: 403 });
+        }
 
         await db.collection('testSessions').deleteOne({ userEmail, testId });
         return Response.json({ success: true });

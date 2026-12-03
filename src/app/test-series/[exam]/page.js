@@ -120,21 +120,40 @@ function ExamPageContent({ params }) {
         else if (exam === 'jee-mains') baseTests = typeof generateJeeMainsTests === 'function' ? generateJeeMainsTests(sessionYr) : jeeMainsTests;
         else if (exam === 'bitsat') baseTests = bitsatTests;
         
-        // Fetch custom modifications
+        // Fetch custom modifications + dynamic MongoDB SUBTOPIC tests
         const fetchCustomAndMerge = async () => {
              try {
-                const res = await fetch('/api/tests');
-                const customData = await res.json();
-                
-                // Merge base tests with overrides
-                const mergedTests = baseTests.map(test => {
+                const wantsDynamicSubtopics = exam === 'neet' || exam === 'jee-mains';
+                const res = await fetch(wantsDynamicSubtopics ? `/api/tests?exam=${encodeURIComponent(exam)}&includeSubtopics=1` : '/api/tests');
+                const payload = await res.json();
+                const customData = payload?.customTests || payload || {};
+                const dynamicSubtopics = Array.isArray(payload?.subtopicTests) ? payload.subtopicTests : null;
+
+                // Merge base tests with overrides (if dynamicSubtopics are returned, replace static SUBTOPIC entries with MongoDB-backed ones)
+                const baseFiltered = dynamicSubtopics ? baseTests.filter(t => t.type !== 'SUBTOPIC') : baseTests;
+                const mergedTests = baseFiltered.map(test => {
                     return customData[test.id] ? { ...test, ...customData[test.id] } : test;
                 });
-                
+
+                // Merge dynamic SUBTOPIC tests with any custom overrides and deduplicate by (subject, chapter, subtopic/title)
+                const mergedSubtopics = [];
+                if (dynamicSubtopics) {
+                    const seenSubKey = new Set();
+                    for (const st of dynamicSubtopics) {
+                        const enriched = customData[st.id] ? { ...st, ...customData[st.id] } : st;
+                        const k = `${(enriched.subject || '').toLowerCase()}||${(enriched.chapter || '').toLowerCase()}||${(enriched.subtopic || enriched.title || '').toLowerCase()}`;
+                        if (!seenSubKey.has(k)) {
+                            seenSubKey.add(k);
+                            mergedSubtopics.push(enriched);
+                        }
+                    }
+                }
+
                 // Append any purely custom tests
-                const purelyCustomTests = Object.values(customData).filter(ct => ct.category === exam && !baseTests.find(st => st.id === ct.id));
-                
-                setTests([...mergedTests, ...purelyCustomTests]);
+                const existingIds = new Set([...mergedTests, ...mergedSubtopics].map(t => t.id));
+                const purelyCustomTests = Object.values(customData).filter(ct => ct.category === exam && !existingIds.has(ct.id));
+
+                setTests([...mergedTests, ...mergedSubtopics, ...purelyCustomTests]);
              } catch (err) {
                 console.error('Failed to merge custom tests', err);
                 setTests(baseTests); // fallback

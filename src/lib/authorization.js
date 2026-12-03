@@ -5,7 +5,21 @@
  */
 
 export const AUTHORIZATION_DAYS = 732;
+export const FREE_ACCESS_HOURS = 6;
 export const CANONICAL_EXAMS = ['NEET', 'JEE_MAIN', 'BITSAT'];
+
+/**
+ * Checks whether a user currently has an active 6-hour free access window.
+ */
+export function hasActiveFreeAccess(user, nowMs = Date.now()) {
+    if (!user?.freeAccess) return false;
+    if (user.freeAccess.status !== 'ACTIVE') return false;
+    if (!user.freeAccess.startTime || !user.freeAccess.expiryTime) return false;
+    const start = new Date(user.freeAccess.startTime).getTime();
+    const expiry = new Date(user.freeAccess.expiryTime).getTime();
+    if (isNaN(start) || isNaN(expiry)) return false;
+    return nowMs >= start && nowMs < expiry;
+}
 
 /**
  * Validates and converts any exam identifier to strict canonical enum:
@@ -134,8 +148,46 @@ export function checkStudentAuthorization(user) {
         };
     }
 
-    // Check payment status
+    const now = Date.now();
+
+    // Check paid subscription first (existing paid students retain paid access)
     const isPaid = user.paymentStatus === 'CONFIRMED' || user.paymentStatus === 'PAID';
+    if (isPaid && user.accountStatus !== 'PENDING_APPROVAL' && user.authorizationExpiryDate) {
+        const expiryTime = new Date(user.authorizationExpiryDate).getTime();
+        if (!isNaN(expiryTime) && now <= expiryTime) {
+            const msRemaining = expiryTime - now;
+            const daysRemaining = Math.max(0, Math.ceil(msRemaining / (1000 * 60 * 60 * 24)));
+            const isExpiringSoon = daysRemaining <= 30;
+            return {
+                authorized: true,
+                isAdmin: false,
+                isPaidAccess: true,
+                status: isExpiringSoon ? 'EXPIRING_SOON' : 'ACTIVE',
+                daysRemaining,
+                authorizationStartDate: user.authorizationStartDate,
+                authorizationExpiryDate: user.authorizationExpiryDate,
+                message: 'Test access authorized.'
+            };
+        }
+    }
+
+    // Check temporary 6-hour free access window
+    if (hasActiveFreeAccess(user, now)) {
+        const freeExpiry = new Date(user.freeAccess.expiryTime).getTime();
+        return {
+            authorized: true,
+            isAdmin: false,
+            isFreeAccess: true,
+            status: 'FREE_ACCESS_ACTIVE',
+            freeAccessStartTime: user.freeAccess.startTime,
+            freeAccessExpiryTime: user.freeAccess.expiryTime,
+            msRemaining: freeExpiry - now,
+            daysRemaining: 1,
+            message: 'Your 6-hour introductory free access is active.'
+        };
+    }
+
+    // Fall back to existing payment/expiry rejection reasons
     if (!isPaid) {
         const isRejected = user.paymentStatus === 'REJECTED' || user.paymentStatus === 'NOT PAID';
         return {
@@ -148,7 +200,6 @@ export function checkStudentAuthorization(user) {
         };
     }
 
-    // Check admin approval and authorization dates
     if (user.accountStatus === 'PENDING_APPROVAL' || !user.authorizationExpiryDate) {
         return {
             authorized: false,
@@ -159,7 +210,6 @@ export function checkStudentAuthorization(user) {
     }
 
     // Check actual calendar 732-day expiry against server time
-    const now = Date.now();
     const expiryTime = new Date(user.authorizationExpiryDate).getTime();
 
     if (isNaN(expiryTime) || now > expiryTime) {
@@ -173,20 +223,6 @@ export function checkStudentAuthorization(user) {
             message: 'Your 732-day test authorization has expired. Please complete renewal/payment to regain test access.'
         };
     }
-
-    const msRemaining = expiryTime - now;
-    const daysRemaining = Math.max(0, Math.ceil(msRemaining / (1000 * 60 * 60 * 24)));
-    const isExpiringSoon = daysRemaining <= 30;
-
-    return {
-        authorized: true,
-        isAdmin: false,
-        status: isExpiringSoon ? 'EXPIRING_SOON' : 'ACTIVE',
-        daysRemaining,
-        authorizationStartDate: user.authorizationStartDate,
-        authorizationExpiryDate: user.authorizationExpiryDate,
-        message: 'Test access authorized.'
-    };
 }
 
 /**
@@ -202,6 +238,17 @@ export function checkTestAccess(user, testIdOrTest, examHint = '') {
     // Admins have unrestricted access to all tests
     if (authStatus.isAdmin) {
         return { allowed: true, isAdmin: true };
+    }
+
+    // Active 6-hour free access grants unrestricted access to all published tests
+    if (authStatus.isFreeAccess) {
+        return {
+            allowed: true,
+            isFreeAccess: true,
+            freeAccessStartTime: authStatus.freeAccessStartTime,
+            freeAccessExpiryTime: authStatus.freeAccessExpiryTime,
+            msRemaining: authStatus.msRemaining
+        };
     }
 
     const testId = typeof testIdOrTest === 'string' ? testIdOrTest : (testIdOrTest?.id || testIdOrTest?.testId || '');

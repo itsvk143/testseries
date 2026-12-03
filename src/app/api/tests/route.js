@@ -1,6 +1,7 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import { auth } from '@/lib/auth';
+import clientPromise from '@/lib/mongodb';
 
 // Path to custom tests JSON
 const dataFilePath = path.join(process.cwd(), 'src/data/tests', 'custom_tests.json');
@@ -11,6 +12,88 @@ const dataFilePath = path.join(process.cwd(), 'src/data/tests', 'custom_tests.js
 let _cache = null;
 let _cacheAt = 0;
 const CACHE_TTL_MS = 60_000; // 60 seconds
+const _subtopicCache = new Map();
+
+async function getDynamicSubtopicTests(exam) {
+    const now = Date.now();
+    const cached = _subtopicCache.get(exam);
+    if (cached && (now - cached.at) < CACHE_TTL_MS) {
+        return cached.data;
+    }
+
+    const prefixRegex = exam === 'neet' ? /^neet-SUBTOPIC/i : /^jee-mains-SUBTOPIC/i;
+    const isNeet = exam === 'neet';
+    const client = await clientPromise;
+    const db = client.db();
+
+    const matchStage = {
+        testId: prefixRegex,
+        isActive: { $ne: false }
+    };
+    if (isNeet) {
+        matchStage.subject = { $in: ['Physics', 'Chemistry', 'Botany', 'Zoology'] };
+    }
+
+    const papers = await db.collection('testPapers').aggregate([
+        {
+            $match: matchStage
+        },
+        {
+            $project: {
+                testId: 1,
+                title: 1,
+                exam: 1,
+                type: 1,
+                subject: 1,
+                chapter: 1,
+                subtopic: 1,
+                subTopic: 1,
+                classGrade: 1,
+                duration: 1,
+                totalMarks: 1,
+                difficulty: 1,
+                questionsCount: { $size: { $ifNull: ['$questions', []] } }
+            }
+        },
+        { $match: { questionsCount: { $gt: 0 } } },
+        { $sort: { subject: 1, chapter: 1, questionsCount: -1, title: 1, testId: 1 } }
+    ]).toArray();
+
+    const normKeyPart = (s) => s.toLowerCase().replace(/&/g, ' and ').replace(/[,.:;]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const seenKeys = new Set();
+    const tests = [];
+    for (const p of papers) {
+        const subtopicName = (p.subtopic || p.subTopic || p.title || '').trim();
+        const subjectName = (p.subject || '').trim();
+        const chapterName = (p.chapter || '').trim();
+        if (!subjectName || !chapterName || !subtopicName) continue;
+
+        const dedupKey = `${subjectName.toLowerCase()}||${normKeyPart(chapterName)}||${normKeyPart(subtopicName)}`;
+        if (seenKeys.has(dedupKey)) continue;
+        seenKeys.add(dedupKey);
+
+        tests.push({
+            id: p.testId,
+            testId: p.testId,
+            title: p.title || subtopicName,
+            type: 'SUBTOPIC',
+            subject: subjectName,
+            chapter: chapterName,
+            subtopic: subtopicName,
+            classGrade: p.classGrade || 'All Test',
+            year: 2027,
+            category: exam,
+            duration: p.duration || 60,
+            totalMarks: p.totalMarks || (p.questionsCount * 4),
+            questionsCount: p.questionsCount || (isNeet ? 45 : 25),
+            difficulty: p.difficulty || 'Moderate',
+            description: `Subtopic Practice Test for ${subtopicName} (${chapterName})`
+        });
+    }
+
+    _subtopicCache.set(exam, { data: tests, at: now });
+    return tests;
+}
 
 async function getCustomTests() {
     const now = Date.now();
@@ -41,11 +124,21 @@ async function saveCustomTests(data) {
     }
 }
 
-export async function GET() {
+export async function GET(request) {
     try {
         const customTests = await getCustomTests();
+        const { searchParams } = new URL(request.url);
+        const includeSubtopics = searchParams.get('includeSubtopics') === '1';
+        const exam = (searchParams.get('exam') || '').toLowerCase();
+
+        if (includeSubtopics && (exam === 'neet' || exam === 'jee-mains')) {
+            const subtopicTests = await getDynamicSubtopicTests(exam);
+            return Response.json({ customTests, subtopicTests });
+        }
+
         return Response.json(customTests);
-    } catch {
+    } catch (error) {
+        console.error('Error in GET /api/tests:', error);
         return Response.json({ error: 'Failed to load custom tests' }, { status: 500 });
     }
 }

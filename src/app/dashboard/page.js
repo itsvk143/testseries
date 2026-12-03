@@ -27,6 +27,10 @@ const AdminPollPerformance = dynamic(() => import('../../components/AdminPollPer
     ssr: false,
     loading: () => <div style={{ textAlign: 'center', padding: '4rem', color: '#94a3b8' }}>Loading poll performance...</div>
 });
+const AdminFreeAccess = dynamic(() => import('../../components/AdminFreeAccess'), {
+    ssr: false,
+    loading: () => <div style={{ textAlign: 'center', padding: '4rem', color: '#94a3b8' }}>Loading free access manager...</div>
+});
 import {
     LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
     BarChart, Bar, Legend, Cell
@@ -95,7 +99,9 @@ export default function Dashboard() {
     const [userProfile, setUserProfile] = useState(null);
     const [adminView, setAdminView] = useState('users'); // 'users' (default for admin), 'student', 'payments', 'reports', or 'test-audit'
     const [unresolvedReportsCount, setUnresolvedReportsCount] = useState(0);
+    const [pendingUsersCount, setPendingUsersCount] = useState(0);
     const [adminPreviewExam, setAdminPreviewExam] = useState('NEET');
+    const [freeAccessRemainingMs, setFreeAccessRemainingMs] = useState(0);
     const [stats, setStats] = useState({
         totalTests: 0,
         averageScore: 0,
@@ -116,9 +122,11 @@ export default function Dashboard() {
         }
     }, [status, router]);
 
-    // Fetch unresolved reported questions count for admin badge
+    // Fetch unresolved reported questions count and pending/new student count for admin badges
     useEffect(() => {
-        if (session?.user?.isAdmin) {
+        if (!session?.user?.isAdmin) return;
+
+        const fetchBadges = () => {
             fetch('/api/admin/reports/badge')
                 .then(res => res.json())
                 .then(data => {
@@ -127,8 +135,48 @@ export default function Dashboard() {
                     }
                 })
                 .catch(err => console.error('Error fetching reported questions badge:', err));
+
+            fetch('/api/admin/users/badge')
+                .then(res => res.json())
+                .then(data => {
+                    if (typeof data?.count === 'number') {
+                        setPendingUsersCount(data.count);
+                    }
+                })
+                .catch(err => console.error('Error fetching pending users badge:', err));
+        };
+
+        fetchBadges();
+        window.addEventListener('admin-users-updated', fetchBadges);
+        return () => window.removeEventListener('admin-users-updated', fetchBadges);
+    }, [session?.user?.isAdmin, adminView]);
+
+    // Live 1-second countdown for 6-hour Free Access window using server UTC expiry
+    useEffect(() => {
+        if (!userProfile?.hasFreeAccess || !userProfile?.freeAccess?.expiryTime) {
+            setFreeAccessRemainingMs(0);
+            return;
         }
-    }, [session?.user?.isAdmin]);
+        const expiryMs = new Date(userProfile.freeAccess.expiryTime).getTime();
+        const serverOffset = userProfile.serverNow ? (new Date(userProfile.serverNow).getTime() - Date.now()) : 0;
+
+        const updateTimer = () => {
+            const rem = Math.max(0, expiryMs - (Date.now() + serverOffset));
+            setFreeAccessRemainingMs(rem);
+            if (rem <= 0) {
+                fetch('/api/user/profile')
+                    .then(r => r.json())
+                    .then(d => {
+                        if (d && !d.error) setUserProfile(d);
+                    })
+                    .catch(() => {});
+            }
+        };
+
+        updateTimer();
+        const interval = setInterval(updateTimer, 1000);
+        return () => clearInterval(interval);
+    }, [userProfile?.hasFreeAccess, userProfile?.freeAccess?.expiryTime, userProfile?.serverNow]);
 
     // Check URL search params on mount for admin view toggle (?view=users, ?view=student, ?view=payments, ?view=reports, or ?view=test-audit)
     useEffect(() => {
@@ -440,10 +488,27 @@ export default function Dashboard() {
                                         fontWeight: '700',
                                         cursor: 'pointer',
                                         transition: 'all 0.2s',
-                                        boxShadow: adminView === 'users' ? '0 2px 8px rgba(124, 58, 237, 0.4)' : 'none'
+                                        boxShadow: adminView === 'users' ? '0 2px 8px rgba(124, 58, 237, 0.4)' : 'none',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '6px'
                                     }}
                                 >
-                                    👥 User Directory
+                                    <span>👥 User Directory</span>
+                                    {pendingUsersCount > 0 && (
+                                        <span style={{
+                                            background: '#ef4444',
+                                            color: '#fff',
+                                            fontSize: '0.72rem',
+                                            fontWeight: '800',
+                                            padding: '2px 7px',
+                                            borderRadius: '10px',
+                                            lineHeight: 1.2,
+                                            boxShadow: '0 0 8px rgba(239, 68, 68, 0.6)'
+                                        }}>
+                                            {pendingUsersCount}
+                                        </span>
+                                    )}
                                 </button>
                                 <button
                                     onClick={() => setAdminView('student')}
@@ -556,6 +621,26 @@ export default function Dashboard() {
                                 >
                                     <span>🗳️ Poll Performance</span>
                                 </button>
+                                <button
+                                    onClick={() => setAdminView('free-access')}
+                                    style={{
+                                        padding: '7px 16px',
+                                        borderRadius: '8px',
+                                        border: 'none',
+                                        background: adminView === 'free-access' ? 'linear-gradient(135deg, #7c3aed, #4f46e5)' : 'transparent',
+                                        color: 'white',
+                                        fontSize: '0.85rem',
+                                        fontWeight: '700',
+                                        cursor: 'pointer',
+                                        transition: 'all 0.2s',
+                                        boxShadow: adminView === 'free-access' ? '0 2px 8px rgba(124, 58, 237, 0.4)' : 'none',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '6px'
+                                    }}
+                                >
+                                    <span>⏱️ Free Access</span>
+                                </button>
                             </div>
                         </div>
 
@@ -613,6 +698,10 @@ export default function Dashboard() {
             ) : session?.user?.isAdmin && adminView === 'poll-performance' ? (
                 <div className={styles.fullWrapper} style={{ padding: '16px 0' }}>
                     <AdminPollPerformance />
+                </div>
+            ) : session?.user?.isAdmin && adminView === 'free-access' ? (
+                <div className={styles.fullWrapper} style={{ padding: '16px 0' }}>
+                    <AdminFreeAccess />
                 </div>
             ) : (
                 <>
@@ -712,6 +801,62 @@ export default function Dashboard() {
                         
                         const isPaidStudent = userProfile.paymentStatus === 'CONFIRMED' || userProfile.paymentStatus === 'PAID';
                         const isPaymentFailed = userProfile.paymentStatus === 'FAILED' || userProfile.paymentStatus === 'REJECTED';
+                        const isFreeAccessActive = !isPaidStudent && userProfile.accountStatus !== 'SUSPENDED' && userProfile.hasFreeAccess && freeAccessRemainingMs > 0;
+
+                        if (isFreeAccessActive) {
+                            const totalSecs = Math.floor(freeAccessRemainingMs / 1000);
+                            const expiryDisplay = new Date(userProfile.freeAccess.expiryTime).toLocaleString('en-IN', {
+                                day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                            });
+                            return (
+                                <div style={{
+                                    padding: '20px 24px',
+                                    borderRadius: '16px',
+                                    background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.12))',
+                                    border: '1px solid rgba(16, 185, 129, 0.45)',
+                                    marginBottom: '20px',
+                                    boxShadow: '0 6px 24px rgba(16, 185, 129, 0.15)'
+                                }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+                                        <div>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px', flexWrap: 'wrap' }}>
+                                                <span style={{ fontSize: '0.8rem', fontWeight: '800', color: '#10b981', background: 'rgba(16, 185, 129, 0.2)', padding: '3px 10px', borderRadius: '999px', letterSpacing: '0.5px' }}>
+                                                    FREE ACCESS ACTIVE
+                                                </span>
+                                                <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontWeight: '600' }}>
+                                                    Welcome to PollTest • Expires: {expiryDisplay}
+                                                </span>
+                                            </div>
+                                            <div style={{ fontSize: '1.05rem', fontWeight: '700', color: '#f8fafc', marginBottom: '4px' }}>
+                                                Explore all available tests
+                                            </div>
+                                            <div style={{ fontSize: '0.88rem', color: '#cbd5e1' }}>
+                                                Your 6-hour introductory access is active. Attempt any available test during this period.
+                                            </div>
+                                        </div>
+                                        <div style={{ textAlign: 'right' }}>
+                                            <div style={{ fontSize: '0.72rem', color: '#6ee7b7', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '2px' }}>
+                                                Free access expires in
+                                            </div>
+                                            <div style={{ fontSize: '2rem', fontWeight: '900', fontFamily: 'monospace', color: '#34d399', letterSpacing: '2px', lineHeight: 1.1 }}>
+                                                {formatTime(totalSecs)}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '14px' }}>
+                                        <Link href="/test-series/neet" style={{ padding: '8px 16px', borderRadius: '8px', background: '#10b981', color: '#022c22', fontWeight: '800', fontSize: '0.84rem', textDecoration: 'none' }}>
+                                            Explore NEET Tests →
+                                        </Link>
+                                        <Link href="/test-series/jee-mains" style={{ padding: '8px 16px', borderRadius: '8px', background: 'rgba(59, 130, 246, 0.25)', border: '1px solid rgba(59, 130, 246, 0.5)', color: '#93c5fd', fontWeight: '700', fontSize: '0.84rem', textDecoration: 'none' }}>
+                                            Explore JEE Main Tests →
+                                        </Link>
+                                        <Link href="/test-series/bitsat" style={{ padding: '8px 16px', borderRadius: '8px', background: 'rgba(139, 92, 246, 0.25)', border: '1px solid rgba(139, 92, 246, 0.5)', color: '#ddd6fe', fontWeight: '700', fontSize: '0.84rem', textDecoration: 'none' }}>
+                                            Explore BITSAT Tests →
+                                        </Link>
+                                    </div>
+                                </div>
+                            );
+                        }
 
                         let bannerConfig = {
                             icon: '✅',

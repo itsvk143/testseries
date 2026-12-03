@@ -67,6 +67,9 @@ export default function AdminUserList() {
                 approvals: { ...DEFAULT_APPROVALS, ...(u.approvals || {}) }
             }));
             setUsers(normalized);
+            if (typeof window !== 'undefined') {
+                window.dispatchEvent(new Event('admin-users-updated'));
+            }
         } catch (err) {
             setError(err.message || 'Failed to fetch users');
         } finally {

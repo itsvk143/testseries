@@ -209,6 +209,7 @@ function CustomMongoDBAdapter(clientPromise) {
                     note: 'Account recreated via Google sign-in. Verified payment history detected and 732-day access restored.'
                 }];
             } else {
+                const now = new Date();
                 userToInsert.paymentStatus = 'PENDING';
                 userToInsert.accountStatus = 'PENDING_APPROVAL';
                 userToInsert.authorizationStartDate = null;
@@ -218,6 +219,13 @@ function CustomMongoDBAdapter(clientPromise) {
                 userToInsert.approvedBy = null;
                 userToInsert.authorizationHistory = [];
                 userToInsert.approvals = { mock: false, live: false, subject: false, chapter: false, subtopic: false };
+                userToInsert.freeAccess = {
+                    isEligible: true,
+                    status: 'ACTIVE',
+                    durationHours: 6,
+                    startTime: now,
+                    expiryTime: new Date(now.getTime() + 6 * 60 * 60 * 1000)
+                };
             }
 
             const result = await db.collection('users').insertOne(userToInsert);
@@ -450,6 +458,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 session.user.paymentStatus = user.paymentStatus || 'PENDING';
                 session.user.accountStatus = user.accountStatus || 'PENDING_APPROVAL';
                 session.user.authorizationExpiryDate = user.authorizationExpiryDate || null;
+                session.user.freeAccess = user.freeAccess || null;
             }
             return session;
         },

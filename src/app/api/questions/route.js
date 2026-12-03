@@ -601,6 +601,15 @@ export async function GET(request) {
                 : { testId };
             const testPaper = await db.collection('testPapers').findOne(query);
 
+            if (!isUserAdmin && testPaper) {
+                if (testPaper.isActive === false || testPaper.status === 'Inactive') {
+                    return Response.json({ error: 'TEST_UNAVAILABLE', message: 'This test is currently unpublished or inactive.' }, { status: 403 });
+                }
+                if (testPaper.scheduledStart && new Date(testPaper.scheduledStart).getTime() > Date.now()) {
+                    return Response.json({ error: 'TEST_NOT_STARTED', message: 'This scheduled test has not started yet.' }, { status: 403 });
+                }
+            }
+
             if (testPaper && testPaper.questions && testPaper.questions.length > 0) {
                 const objectIds = [];
                 const stringIds = [];
