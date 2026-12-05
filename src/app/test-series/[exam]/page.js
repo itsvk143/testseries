@@ -128,12 +128,18 @@ function ExamPageContent({ params }) {
                 const payload = await res.json();
                 const customData = payload?.customTests || payload || {};
                 const dynamicSubtopics = Array.isArray(payload?.subtopicTests) ? payload.subtopicTests : null;
+                const dynamicSubjects = Array.isArray(payload?.subjectTests) ? payload.subjectTests : null;
 
-                // Merge base tests with overrides (if dynamicSubtopics are returned, replace static SUBTOPIC entries with MongoDB-backed ones)
-                const baseFiltered = dynamicSubtopics ? baseTests.filter(t => t.type !== 'SUBTOPIC') : baseTests;
+                // Merge base tests with overrides (if dynamicSubtopics / dynamicSubjects are returned, replace static entries with MongoDB-backed ones)
+                let baseFiltered = dynamicSubtopics ? baseTests.filter(t => t.type !== 'SUBTOPIC') : baseTests;
+                if (dynamicSubjects) {
+                    baseFiltered = baseFiltered.filter(t => t.type !== 'SUBJECT');
+                }
                 const mergedTests = baseFiltered.map(test => {
                     return customData[test.id] ? { ...test, ...customData[test.id] } : test;
                 });
+
+                const mergedDynamicSubjects = (dynamicSubjects || []).map(st => customData[st.id] ? { ...st, ...customData[st.id] } : st);
 
                 // Merge dynamic SUBTOPIC tests with any custom overrides and deduplicate by (subject, chapter, subtopic/title)
                 const mergedSubtopics = [];
@@ -150,10 +156,10 @@ function ExamPageContent({ params }) {
                 }
 
                 // Append any purely custom tests
-                const existingIds = new Set([...mergedTests, ...mergedSubtopics].map(t => t.id));
+                const existingIds = new Set([...mergedTests, ...mergedDynamicSubjects, ...mergedSubtopics].map(t => t.id));
                 const purelyCustomTests = Object.values(customData).filter(ct => ct.category === exam && !existingIds.has(ct.id));
 
-                setTests([...mergedTests, ...mergedSubtopics, ...purelyCustomTests]);
+                setTests([...mergedTests, ...mergedDynamicSubjects, ...mergedSubtopics, ...purelyCustomTests]);
              } catch (err) {
                 console.error('Failed to merge custom tests', err);
                 setTests(baseTests); // fallback

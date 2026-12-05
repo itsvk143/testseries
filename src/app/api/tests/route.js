@@ -95,6 +95,71 @@ async function getDynamicSubtopicTests(exam) {
     return tests;
 }
 
+const _jeeSubjectCache = { data: null, at: 0 };
+
+async function getDynamicJeeSubjectTests() {
+    const now = Date.now();
+    if (_jeeSubjectCache.data && (now - _jeeSubjectCache.at) < CACHE_TTL_MS) {
+        return _jeeSubjectCache.data;
+    }
+
+    const client = await clientPromise;
+    const db = client.db();
+    const papers = await db.collection('testPapers').aggregate([
+        {
+            $match: {
+                exam: { $regex: /jee/i },
+                $or: [{ type: { $regex: /^subject/i } }, { testId: { $regex: /-SUBJECT-/i } }],
+                isActive: { $ne: false }
+            }
+        },
+        {
+            $project: {
+                testId: 1,
+                title: 1,
+                subject: 1,
+                classGrade: 1,
+                class: 1,
+                chapters: 1,
+                chapter: 1,
+                duration: 1,
+                totalMarks: 1,
+                difficulty: 1,
+                description: 1,
+                questionsCount: { $size: { $ifNull: ['$questions', []] } }
+            }
+        },
+        { $match: { questionsCount: { $gt: 0 } } },
+        { $sort: { subject: 1, testId: 1 } }
+    ]).toArray();
+
+    const tests = papers.map(p => {
+        const inferredClass = p.testId?.endsWith('-11') ? '11' : (p.testId?.endsWith('-12') ? '12' : (p.classGrade || p.class || 'All Test'));
+        const chapters = Array.isArray(p.chapters) && p.chapters.length > 0 ? p.chapters : (p.chapter ? [p.chapter] : []);
+        return {
+            id: p.testId,
+            testId: p.testId,
+            title: p.title || p.testId,
+            type: 'SUBJECT',
+            subject: p.subject,
+            classGrade: inferredClass,
+            chapters,
+            syllabus: p.subject && chapters.length > 0 ? { [p.subject]: chapters } : undefined,
+            year: 2027,
+            category: 'jee-mains',
+            duration: p.duration || 60,
+            totalMarks: p.totalMarks || (p.questionsCount * 4),
+            questionsCount: p.questionsCount,
+            difficulty: p.difficulty || 'Mixed',
+            description: p.description || (chapters.length > 0 ? `Chapters: ${chapters.join(', ')}` : 'Subjectwise Practice Test')
+        };
+    });
+
+    _jeeSubjectCache.data = tests;
+    _jeeSubjectCache.at = now;
+    return tests;
+}
+
 async function getCustomTests() {
     const now = Date.now();
     if (_cache && (now - _cacheAt) < CACHE_TTL_MS) {
@@ -133,7 +198,8 @@ export async function GET(request) {
 
         if (includeSubtopics && (exam === 'neet' || exam === 'jee-mains')) {
             const subtopicTests = await getDynamicSubtopicTests(exam);
-            return Response.json({ customTests, subtopicTests });
+            const subjectTests = exam === 'jee-mains' ? await getDynamicJeeSubjectTests() : undefined;
+            return Response.json(subjectTests ? { customTests, subtopicTests, subjectTests } : { customTests, subtopicTests });
         }
 
         return Response.json(customTests);
