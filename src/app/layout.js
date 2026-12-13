@@ -19,6 +19,7 @@ export const metadata = {
 };
 
 import AuthProvider from "../components/AuthProvider";
+import QueryProvider from "../components/QueryProvider";
 import { ThemeProvider } from "../context/ThemeContext";
 
 export default function RootLayout({ children }) {
@@ -41,9 +42,11 @@ export default function RootLayout({ children }) {
       </head>
       <body className={`${inter.variable} ${geistMono.variable}`}>
         <ThemeProvider>
-          <AuthProvider>
-            {children}
-          </AuthProvider>
+          <QueryProvider>
+            <AuthProvider>
+              {children}
+            </AuthProvider>
+          </QueryProvider>
         </ThemeProvider>
       </body>
     </html>

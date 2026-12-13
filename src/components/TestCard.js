@@ -1,28 +1,15 @@
 'use client';
+import { memo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import styles from './TestCard.module.css';
 import { Lock, Play, PlayCircle, BarChart2 } from 'lucide-react';
 
 // Fix #6 — session passed as prop instead of calling useSession() per card
-const TestCard = ({ test, exam, session, layout = 'card', isCompleted = false }) => {
+const TestCard = memo(({ test, exam, session, layout = 'card', isCompleted = false }) => {
     const router = useRouter();
 
-    const userEmail = session?.user?.email?.toLowerCase();
-    const isTestCompleted = Boolean(
-        isCompleted ||
-        test?.isCompleted ||
-        (typeof window !== 'undefined' && userEmail && (() => {
-            try {
-                const cached = sessionStorage.getItem(`completed_tests_${userEmail}`);
-                if (cached) {
-                    const ids = JSON.parse(cached);
-                    return Array.isArray(ids) && ids.includes((test?.id || '').trim().toLowerCase());
-                }
-            } catch {}
-            return false;
-        })())
-    );
+    const isTestCompleted = Boolean(isCompleted || test?.isCompleted);
 
     const handleClick = (e) => {
         if (!session) {
@@ -188,6 +175,8 @@ const TestCard = ({ test, exam, session, layout = 'card', isCompleted = false })
             </div>
         </div>
     );
-};
+});
+
+TestCard.displayName = 'TestCard';
 
 export default TestCard;

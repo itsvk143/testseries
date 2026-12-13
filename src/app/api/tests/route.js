@@ -1,18 +1,20 @@
 import { promises as fs } from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { auth } from '@/lib/auth';
 import clientPromise from '@/lib/mongodb';
 
 // Path to custom tests JSON
 const dataFilePath = path.join(process.cwd(), 'src/data/tests', 'custom_tests.json');
 
-// ── In-memory cache (Fix #5) ──────────────────────────────────────────────────
-// Avoids reading the file from disk on every test page load.
-// Cache is invalidated on every write (SAVE / DELETE).
+// ── In-memory cache + in-flight coalescing ──────────────────────────────────
 let _cache = null;
 let _cacheAt = 0;
 const CACHE_TTL_MS = 60_000; // 60 seconds
 const _subtopicCache = new Map();
+const _inFlightSubtopics = new Map();
+let _inFlightJeeSubject = null;
+const _responseCache = new Map(); // key -> { body: string, etag: string, at: number }
 
 async function getDynamicSubtopicTests(exam) {
     const now = Date.now();
@@ -21,78 +23,90 @@ async function getDynamicSubtopicTests(exam) {
         return cached.data;
     }
 
-    const prefixRegex = exam === 'neet' ? /^neet-SUBTOPIC/i : /^jee-mains-SUBTOPIC/i;
-    const isNeet = exam === 'neet';
-    const client = await clientPromise;
-    const db = client.db();
-
-    const matchStage = {
-        testId: prefixRegex,
-        isActive: { $ne: false }
-    };
-    if (isNeet) {
-        matchStage.subject = { $in: ['Physics', 'Chemistry', 'Botany', 'Zoology'] };
+    if (_inFlightSubtopics.has(exam)) {
+        return _inFlightSubtopics.get(exam);
     }
 
-    const papers = await db.collection('testPapers').aggregate([
-        {
-            $match: matchStage
-        },
-        {
-            $project: {
-                testId: 1,
-                title: 1,
-                exam: 1,
-                type: 1,
-                subject: 1,
-                chapter: 1,
-                subtopic: 1,
-                subTopic: 1,
-                classGrade: 1,
-                duration: 1,
-                totalMarks: 1,
-                difficulty: 1,
-                questionsCount: { $size: { $ifNull: ['$questions', []] } }
-            }
-        },
-        { $match: { questionsCount: { $gt: 0 } } },
-        { $sort: { subject: 1, chapter: 1, questionsCount: -1, title: 1, testId: 1 } }
-    ]).toArray();
+    const promise = (async () => {
+        // Case-sensitive anchored prefix uses the testId B-tree index range scan
+        const prefixRegex = exam === 'neet' ? /^neet-SUBTOPIC/ : /^jee-mains-SUBTOPIC/;
+        const isNeet = exam === 'neet';
+        const client = await clientPromise;
+        const db = client.db();
 
-    const normKeyPart = (s) => s.toLowerCase().replace(/&/g, ' and ').replace(/[,.:;]+/g, ' ').replace(/\s+/g, ' ').trim();
-    const seenKeys = new Set();
-    const tests = [];
-    for (const p of papers) {
-        const subtopicName = (p.subtopic || p.subTopic || p.title || '').trim();
-        const subjectName = (p.subject || '').trim();
-        const chapterName = (p.chapter || '').trim();
-        if (!subjectName || !chapterName || !subtopicName) continue;
+        const matchStage = {
+            testId: prefixRegex,
+            isActive: { $ne: false }
+        };
+        if (isNeet) {
+            matchStage.subject = { $in: ['Physics', 'Chemistry', 'Botany', 'Zoology'] };
+        }
 
-        const dedupKey = `${subjectName.toLowerCase()}||${normKeyPart(chapterName)}||${normKeyPart(subtopicName)}`;
-        if (seenKeys.has(dedupKey)) continue;
-        seenKeys.add(dedupKey);
+        const papers = await db.collection('testPapers').aggregate([
+            {
+                $match: matchStage
+            },
+            {
+                $project: {
+                    testId: 1,
+                    title: 1,
+                    exam: 1,
+                    type: 1,
+                    subject: 1,
+                    chapter: 1,
+                    subtopic: 1,
+                    subTopic: 1,
+                    classGrade: 1,
+                    duration: 1,
+                    totalMarks: 1,
+                    difficulty: 1,
+                    questionsCount: { $size: { $ifNull: ['$questions', []] } }
+                }
+            },
+            { $match: { questionsCount: { $gt: 0 } } },
+            { $sort: { subject: 1, chapter: 1, questionsCount: -1, title: 1, testId: 1 } }
+        ]).toArray();
 
-        tests.push({
-            id: p.testId,
-            testId: p.testId,
-            title: p.title || subtopicName,
-            type: 'SUBTOPIC',
-            subject: subjectName,
-            chapter: chapterName,
-            subtopic: subtopicName,
-            classGrade: p.classGrade || 'All Test',
-            year: 2027,
-            category: exam,
-            duration: p.duration || 60,
-            totalMarks: p.totalMarks || (p.questionsCount * 4),
-            questionsCount: p.questionsCount || (isNeet ? 45 : 25),
-            difficulty: p.difficulty || 'Moderate',
-            description: `Subtopic Practice Test for ${subtopicName} (${chapterName})`
-        });
-    }
+        const normKeyPart = (s) => s.toLowerCase().replace(/&/g, ' and ').replace(/[,.:;]+/g, ' ').replace(/\s+/g, ' ').trim();
+        const seenKeys = new Set();
+        const tests = [];
+        for (const p of papers) {
+            const subtopicName = (p.subtopic || p.subTopic || p.title || '').trim();
+            const subjectName = (p.subject || '').trim();
+            const chapterName = (p.chapter || '').trim();
+            if (!subjectName || !chapterName || !subtopicName) continue;
 
-    _subtopicCache.set(exam, { data: tests, at: now });
-    return tests;
+            const dedupKey = `${subjectName.toLowerCase()}||${normKeyPart(chapterName)}||${normKeyPart(subtopicName)}`;
+            if (seenKeys.has(dedupKey)) continue;
+            seenKeys.add(dedupKey);
+
+            tests.push({
+                id: p.testId,
+                testId: p.testId,
+                title: p.title || subtopicName,
+                type: 'SUBTOPIC',
+                subject: subjectName,
+                chapter: chapterName,
+                subtopic: subtopicName,
+                classGrade: p.classGrade || 'All Test',
+                year: 2027,
+                category: exam,
+                duration: p.duration || 60,
+                totalMarks: p.totalMarks || (p.questionsCount * 4),
+                questionsCount: p.questionsCount || (isNeet ? 45 : 25),
+                difficulty: p.difficulty || 'Moderate',
+                description: `Subtopic Practice Test for ${subtopicName} (${chapterName})`
+            });
+        }
+
+        _subtopicCache.set(exam, { data: tests, at: Date.now() });
+        return tests;
+    })().finally(() => {
+        _inFlightSubtopics.delete(exam);
+    });
+
+    _inFlightSubtopics.set(exam, promise);
+    return promise;
 }
 
 const _jeeSubjectCache = { data: null, at: 0 };
@@ -103,61 +117,71 @@ async function getDynamicJeeSubjectTests() {
         return _jeeSubjectCache.data;
     }
 
-    const client = await clientPromise;
-    const db = client.db();
-    const papers = await db.collection('testPapers').aggregate([
-        {
-            $match: {
-                exam: { $regex: /jee/i },
-                $or: [{ type: { $regex: /^subject/i } }, { testId: { $regex: /-SUBJECT-/i } }],
-                isActive: { $ne: false }
-            }
-        },
-        {
-            $project: {
-                testId: 1,
-                title: 1,
-                subject: 1,
-                classGrade: 1,
-                class: 1,
-                chapters: 1,
-                chapter: 1,
-                duration: 1,
-                totalMarks: 1,
-                difficulty: 1,
-                description: 1,
-                questionsCount: { $size: { $ifNull: ['$questions', []] } }
-            }
-        },
-        { $match: { questionsCount: { $gt: 0 } } },
-        { $sort: { subject: 1, testId: 1 } }
-    ]).toArray();
+    if (_inFlightJeeSubject) {
+        return _inFlightJeeSubject;
+    }
 
-    const tests = papers.map(p => {
-        const inferredClass = p.testId?.endsWith('-11') ? '11' : (p.testId?.endsWith('-12') ? '12' : (p.classGrade || p.class || 'All Test'));
-        const chapters = Array.isArray(p.chapters) && p.chapters.length > 0 ? p.chapters : (p.chapter ? [p.chapter] : []);
-        return {
-            id: p.testId,
-            testId: p.testId,
-            title: p.title || p.testId,
-            type: 'SUBJECT',
-            subject: p.subject,
-            classGrade: inferredClass,
-            chapters,
-            syllabus: p.subject && chapters.length > 0 ? { [p.subject]: chapters } : undefined,
-            year: 2027,
-            category: 'jee-mains',
-            duration: p.duration || 60,
-            totalMarks: p.totalMarks || (p.questionsCount * 4),
-            questionsCount: p.questionsCount,
-            difficulty: p.difficulty || 'Mixed',
-            description: p.description || (chapters.length > 0 ? `Chapters: ${chapters.join(', ')}` : 'Subjectwise Practice Test')
-        };
+    _inFlightJeeSubject = (async () => {
+        const client = await clientPromise;
+        const db = client.db();
+        const papers = await db.collection('testPapers').aggregate([
+            {
+                $match: {
+                    exam: { $regex: /jee/i },
+                    $or: [{ type: { $regex: /^subject/i } }, { testId: { $regex: /-SUBJECT-/i } }],
+                    isActive: { $ne: false }
+                }
+            },
+            {
+                $project: {
+                    testId: 1,
+                    title: 1,
+                    subject: 1,
+                    classGrade: 1,
+                    class: 1,
+                    chapters: 1,
+                    chapter: 1,
+                    duration: 1,
+                    totalMarks: 1,
+                    difficulty: 1,
+                    description: 1,
+                    questionsCount: { $size: { $ifNull: ['$questions', []] } }
+                }
+            },
+            { $match: { questionsCount: { $gt: 0 } } },
+            { $sort: { subject: 1, testId: 1 } }
+        ]).toArray();
+
+        const tests = papers.map(p => {
+            const inferredClass = p.testId?.endsWith('-11') ? '11' : (p.testId?.endsWith('-12') ? '12' : (p.classGrade || p.class || 'All Test'));
+            const chapters = Array.isArray(p.chapters) && p.chapters.length > 0 ? p.chapters : (p.chapter ? [p.chapter] : []);
+            return {
+                id: p.testId,
+                testId: p.testId,
+                title: p.title || p.testId,
+                type: 'SUBJECT',
+                subject: p.subject,
+                classGrade: inferredClass,
+                chapters,
+                syllabus: p.subject && chapters.length > 0 ? { [p.subject]: chapters } : undefined,
+                year: 2027,
+                category: 'jee-mains',
+                duration: p.duration || 60,
+                totalMarks: p.totalMarks || (p.questionsCount * 4),
+                questionsCount: p.questionsCount,
+                difficulty: p.difficulty || 'Mixed',
+                description: p.description || (chapters.length > 0 ? `Chapters: ${chapters.join(', ')}` : 'Subjectwise Practice Test')
+            };
+        });
+
+        _jeeSubjectCache.data = tests;
+        _jeeSubjectCache.at = Date.now();
+        return tests;
+    })().finally(() => {
+        _inFlightJeeSubject = null;
     });
 
-    _jeeSubjectCache.data = tests;
-    _jeeSubjectCache.at = now;
-    return tests;
+    return _inFlightJeeSubject;
 }
 
 async function getCustomTests() {
@@ -180,9 +204,13 @@ async function saveCustomTests(data) {
         const dir = path.dirname(dataFilePath);
         await fs.mkdir(dir, { recursive: true });
         await fs.writeFile(dataFilePath, JSON.stringify(data, null, 2), 'utf8');
-        // Invalidate cache after write
+        // Invalidate caches after write
         _cache = data;
         _cacheAt = Date.now();
+        _subtopicCache.clear();
+        _jeeSubjectCache.data = null;
+        _jeeSubjectCache.at = 0;
+        _responseCache.clear();
     } catch (error) {
         console.error('Error saving custom tests:', error);
         throw error;
@@ -191,18 +219,48 @@ async function saveCustomTests(data) {
 
 export async function GET(request) {
     try {
-        const customTests = await getCustomTests();
         const { searchParams } = new URL(request.url);
         const includeSubtopics = searchParams.get('includeSubtopics') === '1';
         const exam = (searchParams.get('exam') || '').toLowerCase();
+        const cacheKey = includeSubtopics && (exam === 'neet' || exam === 'jee-mains')
+            ? `subtopics:${exam}`
+            : 'custom:all';
 
-        if (includeSubtopics && (exam === 'neet' || exam === 'jee-mains')) {
-            const subtopicTests = await getDynamicSubtopicTests(exam);
-            const subjectTests = exam === 'jee-mains' ? await getDynamicJeeSubjectTests() : undefined;
-            return Response.json(subjectTests ? { customTests, subtopicTests, subjectTests } : { customTests, subtopicTests });
+        const now = Date.now();
+        let cachedEntry = _responseCache.get(cacheKey);
+
+        if (!cachedEntry || (now - cachedEntry.at) >= CACHE_TTL_MS) {
+            const customTests = await getCustomTests();
+            let payload = customTests;
+
+            if (includeSubtopics && (exam === 'neet' || exam === 'jee-mains')) {
+                const [subtopicTests, subjectTests] = await Promise.all([
+                    getDynamicSubtopicTests(exam),
+                    exam === 'jee-mains' ? getDynamicJeeSubjectTests() : Promise.resolve(undefined)
+                ]);
+                payload = subjectTests
+                    ? { customTests, subtopicTests, subjectTests }
+                    : { customTests, subtopicTests };
+            }
+
+            const body = JSON.stringify(payload);
+            const etag = `"${crypto.createHash('sha1').update(body).digest('hex')}"`;
+            cachedEntry = { body, etag, at: Date.now() };
+            _responseCache.set(cacheKey, cachedEntry);
         }
 
-        return Response.json(customTests);
+        const headers = {
+            'Content-Type': 'application/json',
+            'Cache-Control': 'public, max-age=30, stale-while-revalidate=300',
+            'ETag': cachedEntry.etag
+        };
+
+        const ifNoneMatch = request.headers.get('if-none-match');
+        if (ifNoneMatch && ifNoneMatch === cachedEntry.etag) {
+            return new Response(null, { status: 304, headers });
+        }
+
+        return new Response(cachedEntry.body, { status: 200, headers });
     } catch (error) {
         console.error('Error in GET /api/tests:', error);
         return Response.json({ error: 'Failed to load custom tests' }, { status: 500 });

@@ -1,13 +1,14 @@
 'use client';
 import { useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
+import { useQuery } from '@tanstack/react-query';
 import Navbar from '../../../components/Navbar';
 import TestCard from '../../../components/TestCard';
 import { neetTests, generateNeetTests } from '../../../data/exams/neet';
 import { jeeMainsTests, generateJeeMainsTests } from '../../../data/exams/jeeMains';
 import { bitsatTests } from '../../../data/exams/bitsat';
 import styles from './page.module.css';
-import { Suspense, use, useEffect, useState } from 'react';
+import { Suspense, use, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Radio, FileText, Layers, LibraryBig, BookOpen, BookText, Search } from 'lucide-react';
 import {
@@ -16,6 +17,11 @@ import {
     examSlugToCanonical,
     canonicalToExamSlug
 } from '@/lib/authorization';
+import {
+    readCachedTestSeries,
+    writeCachedTestSeries,
+    mergeExamTests
+} from '@/lib/testSeriesCache';
 
 function ExamPageContent({ params }) {
     const unwrappedParams = use(params);
@@ -27,80 +33,96 @@ function ExamPageContent({ params }) {
     // Fix #6 — get session once at parent level, pass to TestCard as prop
     const { data: session } = useSession();
 
-    const [tests, setTests] = useState([]);
-    const [loadingTests, setLoadingTests] = useState(true);
-    const [userProfile, setUserProfile] = useState(null);
-    const [userStudentClass, setUserStudentClass] = useState(null);
+    // Phase 1 (0 ms): compute static base tests synchronously so UI renders immediately
+    const baseTests = useMemo(() => {
+        const now = new Date();
+        const sessionYr = now.getMonth() < 5 ? now.getFullYear() - 1 : now.getFullYear();
+        if (exam === 'neet') return typeof generateNeetTests === 'function' ? generateNeetTests(sessionYr) : neetTests;
+        if (exam === 'jee-mains') return typeof generateJeeMainsTests === 'function' ? generateJeeMainsTests(sessionYr) : jeeMainsTests;
+        if (exam === 'bitsat') return bitsatTests;
+        return [];
+    }, [exam]);
 
-    // Fetch user profile with background revalidation
+    const [cachedTests, setCachedTests] = useState(null);
+    const [userProfile, setUserProfile] = useState(() => {
+        if (typeof window === 'undefined') return null;
+        try {
+            const cached = sessionStorage.getItem('userProfile');
+            return cached ? JSON.parse(cached) : null;
+        } catch {
+            return null;
+        }
+    });
+
+    // Hydrate full cached test series from IndexedDB immediately on mount (~1-3 ms)
     useEffect(() => {
-        const fetchProfile = async () => {
-            try {
-                // Set state from cache for instant UI rendering
-                const cached = sessionStorage.getItem('userProfile');
-                if (cached) {
-                    const data = JSON.parse(cached);
-                    setUserProfile(data);
-                    setUserStudentClass(data.studentClass || null);
-                }
-                // Background revalidation to keep admin permissions and class in sync
-                const res = await fetch('/api/user/profile');
-                if (res.ok) {
-                    const data = await res.json();
-                    sessionStorage.setItem('userProfile', JSON.stringify(data));
-                    setUserProfile(data);
-                    setUserStudentClass(data.studentClass || null);
-                }
-            } catch {}
-        };
-        fetchProfile();
-    }, []);
+        let active = true;
+        setCachedTests(null);
+        readCachedTestSeries(exam).then((entry) => {
+            if (active && entry && Array.isArray(entry.tests) && entry.tests.length > 0) {
+                setCachedTests(entry.tests);
+            }
+        });
+        return () => { active = false; };
+    }, [exam]);
 
-    const [completedTestIds, setCompletedTestIds] = useState(new Set());
+    // Layer 1 (TanStack Query): background profile revalidation with AbortSignal + deduplication
+    const { data: freshProfile } = useQuery({
+        queryKey: ['userProfile'],
+        queryFn: async ({ signal }) => {
+            const res = await fetch('/api/user/profile', { signal });
+            if (!res.ok) throw new Error('Profile fetch failed');
+            const data = await res.json();
+            try { sessionStorage.setItem('userProfile', JSON.stringify(data)); } catch {}
+            return data;
+        },
+        staleTime: 5 * 60 * 1000,
+    });
 
-    // Fetch user completed test IDs with instant cache + background revalidation
     useEffect(() => {
-        const userEmail = session?.user?.email?.toLowerCase();
+        if (freshProfile) setUserProfile(freshProfile);
+    }, [freshProfile]);
+
+    const userStudentClass = userProfile?.studentClass || null;
+    const userEmail = session?.user?.email?.toLowerCase() || '';
+
+    const [cachedCompletedIds, setCachedCompletedIds] = useState(() => new Set());
+    useEffect(() => {
         if (!userEmail) {
-            setCompletedTestIds(new Set());
+            setCachedCompletedIds(new Set());
             return;
         }
-
-        const cacheKey = `completed_tests_${userEmail}`;
         try {
-            const cached = sessionStorage.getItem(cacheKey);
+            const cached = sessionStorage.getItem(`completed_tests_${userEmail}`);
             if (cached) {
                 const parsed = JSON.parse(cached);
                 if (Array.isArray(parsed)) {
-                    setCompletedTestIds(new Set(parsed.map(id => (id || '').trim().toLowerCase())));
+                    setCachedCompletedIds(new Set(parsed.map(id => (id || '').trim().toLowerCase())));
                 }
             }
         } catch {}
+    }, [userEmail]);
 
-        let isMounted = true;
-        const fetchCompleted = async () => {
-            try {
-                const res = await fetch('/api/test-results?lean=1');
-                if (res.ok) {
-                    const data = await res.json();
-                    if (Array.isArray(data) && isMounted) {
-                        const ids = data
-                            .map(r => (r.testId || '').trim().toLowerCase())
-                            .filter(Boolean);
-                        setCompletedTestIds(new Set(ids));
-                        try {
-                            sessionStorage.setItem(cacheKey, JSON.stringify(ids));
-                        } catch {}
-                    }
-                }
-            } catch (err) {
-                console.error('Failed to load user test results', err);
-            }
-        };
+    const { data: freshCompletedIds } = useQuery({
+        queryKey: ['completedTests', userEmail],
+        enabled: Boolean(userEmail),
+        queryFn: async ({ signal }) => {
+            const res = await fetch('/api/test-results?lean=1', { signal });
+            if (!res.ok) throw new Error('Results fetch failed');
+            const data = await res.json();
+            const ids = Array.isArray(data)
+                ? data.map(r => (r.testId || '').trim().toLowerCase()).filter(Boolean)
+                : [];
+            try { sessionStorage.setItem(`completed_tests_${userEmail}`, JSON.stringify(ids)); } catch {}
+            return ids;
+        },
+        staleTime: 2 * 60 * 1000,
+    });
 
-        fetchCompleted();
-        return () => { isMounted = false; };
-    }, [session?.user?.email]);
+    const completedTestIds = useMemo(() => {
+        if (Array.isArray(freshCompletedIds)) return new Set(freshCompletedIds);
+        return cachedCompletedIds;
+    }, [freshCompletedIds, cachedCompletedIds]);
 
     // Compute which classGrades this student is allowed to see
     // Class 11       → only '11'
@@ -112,64 +134,32 @@ function ExamPageContent({ params }) {
         return null; // no restriction
     })();
 
-    useEffect(() => {
-        const now = new Date();
-        const sessionYr = now.getMonth() < 5 ? now.getFullYear() - 1 : now.getFullYear();
-        let baseTests = [];
-        if (exam === 'neet') baseTests = typeof generateNeetTests === 'function' ? generateNeetTests(sessionYr) : neetTests;
-        else if (exam === 'jee-mains') baseTests = typeof generateJeeMainsTests === 'function' ? generateJeeMainsTests(sessionYr) : jeeMainsTests;
-        else if (exam === 'bitsat') baseTests = bitsatTests;
-        
-        // Fetch custom modifications + dynamic MongoDB SUBTOPIC tests
-        const fetchCustomAndMerge = async () => {
-             try {
-                const wantsDynamicSubtopics = exam === 'neet' || exam === 'jee-mains';
-                const res = await fetch(wantsDynamicSubtopics ? `/api/tests?exam=${encodeURIComponent(exam)}&includeSubtopics=1` : '/api/tests');
-                const payload = await res.json();
-                const customData = payload?.customTests || payload || {};
-                const dynamicSubtopics = Array.isArray(payload?.subtopicTests) ? payload.subtopicTests : null;
-                const dynamicSubjects = Array.isArray(payload?.subjectTests) ? payload.subjectTests : null;
+    // Phase 2 & 3: Background database fetch via TanStack Query + IndexedDB persistence
+    const wantsDynamicSubtopics = exam === 'neet' || exam === 'jee-mains';
+    const {
+        data: freshMergedTests,
+        isFetching: isFetchingTests,
+        isError: isTestsError,
+        refetch: refetchTests,
+    } = useQuery({
+        queryKey: ['examTests', exam],
+        queryFn: async ({ signal }) => {
+            const url = wantsDynamicSubtopics
+                ? `/api/tests?exam=${encodeURIComponent(exam)}&includeSubtopics=1`
+                : '/api/tests';
+            const res = await fetch(url, { signal });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const payload = await res.json();
+            const merged = mergeExamTests(baseTests, payload, exam);
+            writeCachedTestSeries(exam, merged);
+            return merged;
+        },
+        staleTime: 5 * 60 * 1000,
+        retry: 2,
+    });
 
-                // Merge base tests with overrides (if dynamicSubtopics / dynamicSubjects are returned, replace static entries with MongoDB-backed ones)
-                let baseFiltered = dynamicSubtopics ? baseTests.filter(t => t.type !== 'SUBTOPIC') : baseTests;
-                if (dynamicSubjects) {
-                    baseFiltered = baseFiltered.filter(t => t.type !== 'SUBJECT');
-                }
-                const mergedTests = baseFiltered.map(test => {
-                    return customData[test.id] ? { ...test, ...customData[test.id] } : test;
-                });
-
-                const mergedDynamicSubjects = (dynamicSubjects || []).map(st => customData[st.id] ? { ...st, ...customData[st.id] } : st);
-
-                // Merge dynamic SUBTOPIC tests with any custom overrides and deduplicate by (subject, chapter, subtopic/title)
-                const mergedSubtopics = [];
-                if (dynamicSubtopics) {
-                    const seenSubKey = new Set();
-                    for (const st of dynamicSubtopics) {
-                        const enriched = customData[st.id] ? { ...st, ...customData[st.id] } : st;
-                        const k = `${(enriched.subject || '').toLowerCase()}||${(enriched.chapter || '').toLowerCase()}||${(enriched.subtopic || enriched.title || '').toLowerCase()}`;
-                        if (!seenSubKey.has(k)) {
-                            seenSubKey.add(k);
-                            mergedSubtopics.push(enriched);
-                        }
-                    }
-                }
-
-                // Append any purely custom tests
-                const existingIds = new Set([...mergedTests, ...mergedDynamicSubjects, ...mergedSubtopics].map(t => t.id));
-                const purelyCustomTests = Object.values(customData).filter(ct => ct.category === exam && !existingIds.has(ct.id));
-
-                setTests([...mergedTests, ...mergedDynamicSubjects, ...mergedSubtopics, ...purelyCustomTests]);
-             } catch (err) {
-                console.error('Failed to merge custom tests', err);
-                setTests(baseTests); // fallback
-             } finally {
-                setLoadingTests(false);
-             }
-        };
-
-        fetchCustomAndMerge();
-    }, [exam]);
+    // Progressive hydration priority: Fresh DB data -> IndexedDB cache -> Instant static baseTests
+    const tests = freshMergedTests || cachedTests || baseTests;
 
     // Tab-based navigation
     const [activeTab, setActiveTab] = useState(initialTab || 'mock');
@@ -403,6 +393,22 @@ function ExamPageContent({ params }) {
             <div className={styles.header}>
                 <h1 className={styles.title}>{exam?.replace('-', ' ').toUpperCase()} Series</h1>
                 <p className={styles.subtitle}>Practice with curated full tests and PYQ.</p>
+                <div className={styles.syncBar}>
+                    {isFetchingTests && (
+                        <span className={styles.syncPill} aria-live="polite">
+                            <span className={styles.syncDot} />
+                            Syncing latest tests…
+                        </span>
+                    )}
+                    {!isFetchingTests && isTestsError && (
+                        <span className={styles.offlinePill} role="status">
+                            Showing cached tests
+                            <button type="button" className={styles.retryBtn} onClick={() => refetchTests()}>
+                                Retry
+                            </button>
+                        </span>
+                    )}
+                </div>
             </div>
 
             {/* Horizontal Tab Navigation */}
@@ -528,10 +534,8 @@ function ExamPageContent({ params }) {
                     </div>
                 )}
 
-                {loadingTests && <div style={{ textAlign: 'center', padding: '2rem' }}>Loading exams...</div>}
-
                 {/* Class Specific Tab Content */}
-                {isClassPage && !loadingTests && (
+                {isClassPage && (
                     <div className={isBoardPage ? styles.list : styles.grid}>
                         {(() => {
                             const currentTabLabel = currentTabs.find(t => t.id === activeTab)?.label.toUpperCase();
@@ -554,7 +558,7 @@ function ExamPageContent({ params }) {
                 )}
                 
                 {/* Standard Tab Content (Non-Class Pages) */}
-                {!isClassPage && !loadingTests && activeTab === 'live' && (
+                {!isClassPage && activeTab === 'live' && (
                     <div style={{ marginTop: '1.5rem' }}>
                         {/* Ended Section (Other Months) */}
                         {otherEndedLive.length > 0 && (
@@ -819,6 +823,15 @@ function ExamPageContent({ params }) {
                             const subjects = [...new Set(filteredTests.map(t => t.subject).filter(Boolean))];
                             
                             if (subjects.length === 0) {
+                                if (currentSubjectTests.length === 0 && isFetchingTests) {
+                                    return (
+                                        <div className={styles.grid}>
+                                            {[0, 1, 2, 3].map((idx) => (
+                                                <div key={idx} className={styles.skeletonCard} aria-hidden="true" />
+                                            ))}
+                                        </div>
+                                    );
+                                }
                                 return <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>No tests match your filter/search.</div>;
                             }
 
@@ -1017,6 +1030,13 @@ function ExamPageContent({ params }) {
 
                 {activeTab === 'subtopic' && (
                     <div style={{ marginTop: '1.5rem', position: 'relative' }}>
+                        {currentSubtopicTests.length === 0 && isFetchingTests && (
+                            <div className={styles.grid}>
+                                {[0, 1, 2, 3].map((idx) => (
+                                    <div key={idx} className={styles.skeletonCard} aria-hidden="true" />
+                                ))}
+                            </div>
+                        )}
                         {(() => {
                             const subjectList = [...new Set(currentSubtopicTests.map(t => t.subject).filter(Boolean))];
                             return subjectList.map((subject) => {
