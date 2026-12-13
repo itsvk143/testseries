@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 660" width="560" height="660" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="560" height="660" fill="#ffffff" rx="8"/>
+
+  <!-- Mesophyll Cell -->
+  <text x="20" y="34" font-size="14" font-weight="bold" fill="#0f172a">Mesophyll cell</text>
+  <text x="540" y="34" font-size="11" text-anchor="end" fill="#475569">Cell wall</text>
+  <text x="540" y="74" font-size="11" text-anchor="end" fill="#475569">Plasma membrane</text>
+
+  <rect x="30" y="45" width="440" height="270" rx="22" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <rect x="40" y="55" width="420" height="250" rx="16" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="135" y="28" font-size="12" text-anchor="middle" fill="#0f172a">Atmospheric CO₂</text>
+  <line x1="135" y1="34" x2="135" y2="92" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="135" y="110" font-size="12" text-anchor="middle" fill="#0f172a">HCO₃⁻</text>
+  <text x="350" y="102" font-size="12" text-anchor="middle" fill="#0f172a">Phosphoenol</text>
+  <text x="350" y="116" font-size="12" text-anchor="middle" fill="#0f172a">pyruvate</text>
+
+  <polyline points="135,118 135,160 198,160" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="350,122 350,160 282,160" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="202" y="146" width="76" height="26" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
+  <text x="240" y="163" font-size="12" text-anchor="middle" fill="#0f172a">Fixation</text>
+
+  <line x1="240" y1="172" x2="240" y2="196" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="224" y="198" width="32" height="26" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
+  <text x="240" y="216" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">A</text>
+
+  <line x1="240" y1="224" x2="240" y2="250" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="200" y="252" width="80" height="26" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
+  <text x="240" y="269" font-size="12" text-anchor="middle" fill="#0f172a">Transport</text>
+
+  <!-- Regeneration & C -->
+  <rect x="310" y="146" width="96" height="26" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
+  <text x="358" y="163" font-size="12" text-anchor="middle" fill="#0f172a">Regeneration</text>
+  <line x1="358" y1="146" x2="358" y2="122" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="342" y="198" width="32" height="26" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
+  <text x="358" y="216" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">C</text>
+  <line x1="358" y1="198" x2="358" y2="174" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Plasmodesmata Channels -->
+  <rect x="226" y="302" width="28" height="46" fill="#ffffff" stroke="none"/>
+  <line x1="226" y1="305" x2="226" y2="345" stroke="#1e293b" stroke-width="2"/>
+  <line x1="254" y1="305" x2="254" y2="345" stroke="#1e293b" stroke-width="2"/>
+  <text x="216" y="328" font-size="11" text-anchor="end" fill="#334155">Plasmodesmata</text>
+
+  <rect x="344" y="302" width="28" height="46" fill="#ffffff" stroke="none"/>
+  <line x1="344" y1="305" x2="344" y2="345" stroke="#1e293b" stroke-width="2"/>
+  <line x1="372" y1="305" x2="372" y2="345" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Bundle Sheath Cell -->
+  <rect x="30" y="335" width="440" height="295" rx="22" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <rect x="40" y="345" width="420" height="275" rx="16" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <!-- Clear plasmodesmata openings over bundle sheath border -->
+  <rect x="227" y="332" width="26" height="16" fill="#ffffff" stroke="none"/>
+  <rect x="345" y="332" width="26" height="16" fill="#ffffff" stroke="none"/>
+
+  <text x="20" y="390" font-size="14" font-weight="bold" fill="#0f172a">Bundle sheath</text>
+  <text x="20" y="408" font-size="14" font-weight="bold" fill="#0f172a">cell</text>
+
+  <line x1="240" y1="278" x2="240" y2="386" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="240" y="402" font-size="12" text-anchor="middle" fill="#0f172a">P</text>
+  <line x1="240" y1="410" x2="240" y2="540" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="195" y="542" width="90" height="28" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
+  <text x="240" y="561" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">B</text>
+
+  <line x1="265" y1="542" x2="296" y2="498" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="308" cy="482" r="18" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="308" y="486" font-size="11" text-anchor="middle" fill="#0f172a">CO₂</text>
+  <line x1="308" y1="464" x2="308" y2="438" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="308" y="428" font-size="12" text-anchor="middle" fill="#0f172a">Fixation</text>
+
+  <line x1="285" y1="556" x2="345" y2="556" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="358" y="561" font-size="12" text-anchor="middle" fill="#0f172a">Q</text>
+
+  <line x1="358" y1="544" x2="358" y2="442" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="318" y="412" width="80" height="26" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
+  <text x="358" y="429" font-size="12" text-anchor="middle" fill="#0f172a">Transport</text>
+  <line x1="358" y1="412" x2="358" y2="226" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
