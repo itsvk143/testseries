@@ -5,7 +5,10 @@ import dynamic from 'next/dynamic';
 import { useSession } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Navbar from '@/components/Navbar';
+import PrintableTestPaper from '@/components/PrintableTestPaper';
 import { getTestById, getQuestionsForTest } from '@/data/testService';
+import { buildReturnUrl } from '@/lib/testSeriesNav';
+import { Printer } from 'lucide-react';
 
 const LatexRenderer = dynamic(() => import('@/components/LatexRenderer'), { ssr: false });
 
@@ -15,11 +18,15 @@ function AdminTestPreviewContent() {
     const searchParams = useSearchParams();
     const testId = searchParams.get('testId');
     const exam = searchParams.get('exam');
+    const fromTab = searchParams.get('tab');
 
     const [test, setTest] = useState(null);
     const [questions, setQuestions] = useState([]);
     const [activeSubject, setActiveSubject] = useState('All');
     const [expandedQuestion, setExpandedQuestion] = useState(null);
+    const [printMode, setPrintMode] = useState('paper'); // 'paper' | 'with-key'
+    const [includeExplanations, setIncludeExplanations] = useState(false);
+    const [isPreparingPrint, setIsPreparingPrint] = useState(false);
 
     useEffect(() => {
         if (status === 'unauthenticated') {
@@ -68,18 +75,104 @@ function AdminTestPreviewContent() {
     else if (testIdUpper.includes('-MOCK-')) testType = '📝 Full Test';
     else testType = '📋 Test';
 
+    const handlePrintTest = async () => {
+        if (!questions.length || isPreparingPrint) return;
+        setIsPreparingPrint(true);
+        try {
+            // Allow KaTeX & mhchem dynamic imports in PrintableTestPaper to settle
+            await new Promise((resolve) => setTimeout(resolve, 350));
+
+            const printRoot = document.getElementById('polltest-print-root');
+            if (printRoot) {
+                const imgs = Array.from(printRoot.querySelectorAll('img'));
+                await Promise.race([
+                    Promise.all(
+                        imgs.map((img) => {
+                            if (img.complete) return Promise.resolve();
+                            return new Promise((res) => {
+                                img.addEventListener('load', res, { once: true });
+                                img.addEventListener('error', res, { once: true });
+                            });
+                        })
+                    ),
+                    new Promise((resolve) => setTimeout(resolve, 3000)),
+                ]);
+            }
+            window.print();
+        } finally {
+            setIsPreparingPrint(false);
+        }
+    };
+
     return (
-        <div style={{ minHeight: '100vh', background: '#0f172a', color: 'white' }}>
+        <>
+        <div className="no-print" style={{ minHeight: '100vh', background: '#0f172a', color: 'white' }}>
             <Navbar />
             <div style={{ maxWidth: '960px', margin: '0 auto', padding: '32px 16px' }}>
 
                 {/* Header */}
-                <button
-                    onClick={() => router.push(`/test-series/${exam || 'neet'}`)}
-                    style={{ background: 'none', border: '1px solid rgba(255,255,255,0.2)', color: '#94a3b8', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', marginBottom: '24px' }}
-                >
-                    ← Back to {(exam || 'neet').toUpperCase()} Tests
-                </button>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '24px' }}>
+                    <button
+                        onClick={() => router.push(buildReturnUrl(exam || 'neet', fromTab, testId))}
+                        style={{ background: 'none', border: '1px solid rgba(255,255,255,0.2)', color: '#94a3b8', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer' }}
+                    >
+                        ← Back to {(exam || 'neet').toUpperCase()} Tests
+                    </button>
+
+                    <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+                        <select
+                            aria-label="Print mode"
+                            value={printMode}
+                            onChange={(e) => setPrintMode(e.target.value)}
+                            style={{
+                                background: 'rgba(255,255,255,0.06)',
+                                border: '1px solid rgba(255,255,255,0.18)',
+                                color: '#e2e8f0',
+                                padding: '8px 12px',
+                                borderRadius: '8px',
+                                fontSize: '0.85rem',
+                                cursor: 'pointer',
+                            }}
+                        >
+                            <option value="paper" style={{ background: '#0f172a' }}>Question Paper Only</option>
+                            <option value="with-key" style={{ background: '#0f172a' }}>Question Paper + Answer Key</option>
+                        </select>
+
+                        {printMode === 'with-key' && (
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: '#cbd5e1', cursor: 'pointer' }}>
+                                <input
+                                    type="checkbox"
+                                    checked={includeExplanations}
+                                    onChange={(e) => setIncludeExplanations(e.target.checked)}
+                                />
+                                Explanations
+                            </label>
+                        )}
+
+                        <button
+                            type="button"
+                            onClick={handlePrintTest}
+                            disabled={questions.length === 0 || isPreparingPrint}
+                            style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '8px',
+                                background: 'linear-gradient(135deg, #7c3aed, #4f46e5)',
+                                border: '1px solid rgba(167, 139, 250, 0.4)',
+                                color: '#ffffff',
+                                padding: '8px 16px',
+                                borderRadius: '8px',
+                                fontWeight: '700',
+                                fontSize: '0.88rem',
+                                cursor: questions.length === 0 || isPreparingPrint ? 'not-allowed' : 'pointer',
+                                opacity: questions.length === 0 || isPreparingPrint ? 0.6 : 1,
+                            }}
+                        >
+                            <Printer size={16} />
+                            {isPreparingPrint ? 'Preparing PDF…' : 'Print Test'}
+                        </button>
+                    </div>
+                </div>
 
                 <div style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px', padding: '28px', marginBottom: '24px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px' }}>
@@ -205,6 +298,15 @@ function AdminTestPreviewContent() {
                 )}
             </div>
         </div>
+        <PrintableTestPaper
+            test={test}
+            testId={testId}
+            exam={exam || 'neet'}
+            questions={questions}
+            includeAnswerKey={printMode === 'with-key'}
+            includeExplanations={printMode === 'with-key' && includeExplanations}
+        />
+        </>
     );
 }
 

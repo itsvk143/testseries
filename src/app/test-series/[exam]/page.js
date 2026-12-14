@@ -8,7 +8,7 @@ import { neetTests, generateNeetTests } from '../../../data/exams/neet';
 import { jeeMainsTests, generateJeeMainsTests } from '../../../data/exams/jeeMains';
 import { bitsatTests } from '../../../data/exams/bitsat';
 import styles from './page.module.css';
-import { Suspense, use, useEffect, useMemo, useState } from 'react';
+import { Suspense, use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Radio, FileText, Layers, LibraryBig, BookOpen, BookText, Search } from 'lucide-react';
 import {
@@ -22,6 +22,10 @@ import {
     writeCachedTestSeries,
     mergeExamTests
 } from '@/lib/testSeriesCache';
+import {
+    saveTestSeriesNavContext,
+    readTestSeriesNavContext
+} from '@/lib/testSeriesNav';
 
 function ExamPageContent({ params }) {
     const unwrappedParams = use(params);
@@ -161,18 +165,79 @@ function ExamPageContent({ params }) {
     // Progressive hydration priority: Fresh DB data -> IndexedDB cache -> Instant static baseTests
     const tests = freshMergedTests || cachedTests || baseTests;
 
-    // Tab-based navigation
-    const [activeTab, setActiveTab] = useState(initialTab || 'mock');
-    const [activeClass, setActiveClass] = useState('All Test');
-    const [activeSubject, setActiveSubject] = useState('All');
-    const [searchQuery, setSearchQuery] = useState('');
-    const [bitsatMode, setBitsatMode] = useState('mathematics'); // 'mathematics' | 'biology'
+    // Tab-based navigation (restores from URL ?tab= or saved navigation context)
+    const [activeTab, setActiveTab] = useState(() => {
+        if (initialTab) return initialTab;
+        const saved = readTestSeriesNavContext(exam);
+        return saved?.tab || 'mock';
+    });
+    const [activeClass, setActiveClass] = useState(() => {
+        const saved = readTestSeriesNavContext(exam);
+        return saved?.activeClass || 'All Test';
+    });
+    const [activeSubject, setActiveSubject] = useState(() => {
+        const saved = readTestSeriesNavContext(exam);
+        return saved?.activeSubject || 'All';
+    });
+    const [searchQuery, setSearchQuery] = useState(() => {
+        const saved = readTestSeriesNavContext(exam);
+        return saved?.searchQuery || '';
+    });
+    const [bitsatMode, setBitsatMode] = useState(() => {
+        const saved = readTestSeriesNavContext(exam);
+        return saved?.bitsatMode || 'mathematics';
+    }); // 'mathematics' | 'biology'
+    const restoredScrollRef = useRef(false);
 
     useEffect(() => {
         if (initialTab) {
             setActiveTab(initialTab);
         }
     }, [initialTab]);
+
+    // Sync activeTab & filters to URL (?tab=...) and sessionStorage so Browser Back & Back buttons always return here
+    useEffect(() => {
+        if (!exam || typeof window === 'undefined') return;
+        const url = new URL(window.location.href);
+        if (url.searchParams.get('tab') !== activeTab) {
+            url.searchParams.set('tab', activeTab);
+            window.history.replaceState(window.history.state, '', `${url.pathname}?${url.searchParams.toString()}`);
+        }
+        saveTestSeriesNavContext(exam, {
+            tab: activeTab,
+            activeClass,
+            activeSubject,
+            searchQuery,
+            bitsatMode,
+            returnUrl: `${url.pathname}?${url.searchParams.toString()}`,
+        });
+    }, [exam, activeTab, activeClass, activeSubject, searchQuery, bitsatMode]);
+
+    // Restore scroll position once when returning from a test/preview
+    useEffect(() => {
+        if (restoredScrollRef.current || typeof window === 'undefined') return;
+        const saved = readTestSeriesNavContext(exam);
+        if (saved?.scrollY > 0) {
+            restoredScrollRef.current = true;
+            requestAnimationFrame(() => {
+                window.scrollTo({ top: saved.scrollY, behavior: 'auto' });
+            });
+        } else {
+            restoredScrollRef.current = true;
+        }
+    }, [exam, tests.length]);
+
+    const handleBeforeNavigate = useCallback(() => {
+        if (typeof window === 'undefined') return;
+        saveTestSeriesNavContext(exam, {
+            tab: activeTab,
+            activeClass,
+            activeSubject,
+            searchQuery,
+            bitsatMode,
+            scrollY: window.scrollY,
+        });
+    }, [exam, activeTab, activeClass, activeSubject, searchQuery, bitsatMode]);
 
     const EXCLUDED_NEET_CHAPTERS = new Set([
         'digestion and absorption',
@@ -546,7 +611,7 @@ function ExamPageContent({ params }) {
                             
                             return specificTests.length > 0 ? (
                                 specificTests.map(test => (
-                                    <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} />
+                                    <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} activeTab={activeTab} onBeforeNavigate={handleBeforeNavigate} />
                                 ))
                             ) : (
                                 <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
@@ -591,7 +656,7 @@ function ExamPageContent({ params }) {
                                 {liveSections.ended && (
                                     <div className={isBoardPage ? styles.list : styles.grid} style={{ marginTop: '1.5rem', paddingLeft: '1rem' }}>
                                         {otherEndedLive.map(test => (
-                                            <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} />
+                                            <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} activeTab={activeTab} onBeforeNavigate={handleBeforeNavigate} />
                                         ))}
                                     </div>
                                 )}
@@ -625,7 +690,7 @@ function ExamPageContent({ params }) {
                             <div className={isBoardPage ? styles.list : styles.grid}>
                                 {monthLive.length > 0 ? (
                                     monthLive.map(test => (
-                                        <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} />
+                                        <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} activeTab={activeTab} onBeforeNavigate={handleBeforeNavigate} />
                                     ))
                                 ) : (
                                     <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: '2rem', color: 'var(--text-muted)', background: 'rgba(255,255,255,0.02)', borderRadius: '12px' }}>
@@ -666,7 +731,7 @@ function ExamPageContent({ params }) {
                                 {liveSections.upcoming && (
                                     <div className={isBoardPage ? styles.list : styles.grid} style={{ marginTop: '1.5rem', paddingLeft: '1rem' }}>
                                         {otherUpcomingLive.map(test => (
-                                            <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} />
+                                            <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} activeTab={activeTab} onBeforeNavigate={handleBeforeNavigate} />
                                         ))}
                                     </div>
                                 )}
@@ -733,7 +798,7 @@ function ExamPageContent({ params }) {
                         <div className={isBoardPage ? styles.list : styles.grid}>
                             {currentMockTests.length > 0 ? (
                                 currentMockTests.map(test => (
-                                    <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} />
+                                    <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} activeTab={activeTab} onBeforeNavigate={handleBeforeNavigate} />
                                 ))
                             ) : (
                                 <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
@@ -749,7 +814,7 @@ function ExamPageContent({ params }) {
                     <div className={isBoardPage ? styles.list : styles.grid}>
                         {currentPartTests.length > 0 ? (
                             currentPartTests.map(test => (
-                                <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} />
+                                <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} activeTab={activeTab} onBeforeNavigate={handleBeforeNavigate} />
                             ))
                         ) : (
                             <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
@@ -764,7 +829,7 @@ function ExamPageContent({ params }) {
                     <div className={isBoardPage ? styles.list : styles.grid}>
                         {currentPyqTests.length > 0 ? (
                             currentPyqTests.map(test => (
-                                <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} />
+                                <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} activeTab={activeTab} onBeforeNavigate={handleBeforeNavigate} />
                             ))
                         ) : (
                             <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
@@ -887,7 +952,7 @@ function ExamPageContent({ params }) {
                                         {isExpanded && (
                                             <div className={isBoardPage ? styles.list : styles.grid} style={{ marginTop: '1.5rem' }}>
                                                 {subjectSpecificTests.map(test => (
-                                                    <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} />
+                                                    <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} activeTab={activeTab} onBeforeNavigate={handleBeforeNavigate} />
                                                 ))}
                                             </div>
                                         )}
@@ -1012,7 +1077,7 @@ function ExamPageContent({ params }) {
                                                             {isChapterExpanded && (
                                                                 <div className={isBoardPage ? styles.list : styles.grid} style={{ gap: '1.25rem' }}>
                                                                     {chapterTests.map(test => (
-                                                                        <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} />
+                                                                        <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} activeTab={activeTab} onBeforeNavigate={handleBeforeNavigate} />
                                                                     ))}
                                                                 </div>
                                                             )}
@@ -1149,7 +1214,7 @@ function ExamPageContent({ params }) {
                                                                 {isChapterExpanded && (
                                                                     <div className={isBoardPage ? styles.list : styles.grid} style={{ gap: '1.25rem' }}>
                                                                         {chapterTests.map(test => (
-                                                                            <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} />
+                                                                            <TestCard key={test.id} test={test} exam={exam} session={session} layout={isBoardPage ? "list" : "card"} isCompleted={completedTestIds.has((test.id || '').trim().toLowerCase())} activeTab={activeTab} onBeforeNavigate={handleBeforeNavigate} />
                                                                         ))}
                                                                     </div>
                                                                 )}

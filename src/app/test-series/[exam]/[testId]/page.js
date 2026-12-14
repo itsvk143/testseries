@@ -23,6 +23,7 @@ import {
     canonicalToExamSlug
 } from '@/lib/authorization';
 import { formatQuestionToLegacy } from '@/lib/questionFormatter';
+import { buildReturnUrl } from '@/lib/testSeriesNav';
 
 export default function TestPage({ params }) {
     const unwrappedParams = use(params);
@@ -165,7 +166,9 @@ export default function TestPage({ params }) {
         }
         // Admins should see the admin test view, not take the test
         if (status === 'authenticated' && session?.user?.isAdmin) {
-            router.push(`/admin/test-preview?testId=${testId}&exam=${exam}`);
+            const tabParam = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('tab') : null;
+            const previewUrl = `/admin/test-preview?testId=${encodeURIComponent(testId)}&exam=${encodeURIComponent(exam)}${tabParam ? `&tab=${encodeURIComponent(tabParam)}` : ''}`;
+            router.replace(previewUrl);
         }
     }, [status, session, router, testId, exam]);
 
@@ -1307,7 +1310,10 @@ export default function TestPage({ params }) {
                         Review Solutions
                     </button>
                     <button
-                        onClick={() => window.location.href = `/test-series/${exam}`}
+                        onClick={() => {
+                            const tabParam = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('tab') : null;
+                            window.location.href = buildReturnUrl(exam, tabParam, testId);
+                        }}
                         className={styles.submitBtn}
                         style={{ background: '#334155' }}
                     >
@@ -1541,7 +1547,15 @@ export default function TestPage({ params }) {
                         </button>
                     )}
                     {submitted && (
-                        <button className={styles.submitBtn} onClick={() => window.location.href = `/test-series/${exam}`}>Back to List</button>
+                        <button
+                            className={styles.submitBtn}
+                            onClick={() => {
+                                const tabParam = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('tab') : null;
+                                window.location.href = buildReturnUrl(exam, tabParam, testId);
+                            }}
+                        >
+                            Back to List
+                        </button>
                     )}
                 </div>
 
@@ -1858,7 +1872,10 @@ export default function TestPage({ params }) {
                                 <button
                                     className={styles.navBtn}
                                     style={{ background: '#1e293b', border: '1px solid #475569', color: '#cbd5e1' }}
-                                    onClick={() => window.location.href = `/test-series/${exam}`}
+                                    onClick={() => {
+                                        const tabParam = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('tab') : null;
+                                        window.location.href = buildReturnUrl(exam, tabParam, testId);
+                                    }}
                                 >
                                     Back to Test Series
                                 </button>

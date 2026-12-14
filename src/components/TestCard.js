@@ -6,15 +6,19 @@ import styles from './TestCard.module.css';
 import { Lock, Play, PlayCircle, BarChart2 } from 'lucide-react';
 
 // Fix #6 — session passed as prop instead of calling useSession() per card
-const TestCard = memo(({ test, exam, session, layout = 'card', isCompleted = false }) => {
+const TestCard = memo(({ test, exam, session, layout = 'card', isCompleted = false, activeTab = '', onBeforeNavigate = null }) => {
     const router = useRouter();
 
     const isTestCompleted = Boolean(isCompleted || test?.isCompleted);
+    const testHref = activeTab
+        ? `/test-series/${exam}/${test.id}?tab=${encodeURIComponent(activeTab)}`
+        : `/test-series/${exam}/${test.id}`;
 
     const handleClick = (e) => {
+        if (onBeforeNavigate) onBeforeNavigate();
         if (!session) {
             e.preventDefault();
-            router.push('/auth/signin?callbackUrl=' + encodeURIComponent(`/test-series/${exam}/${test.id}`));
+            router.push('/auth/signin?callbackUrl=' + encodeURIComponent(testHref));
         }
     };
 
@@ -142,7 +146,8 @@ const TestCard = memo(({ test, exam, session, layout = 'card', isCompleted = fal
             <div className={layout === 'list' ? styles.actionBlock : ''}>
             {isTestCompleted && session ? (
                 <Link
-                    href={`/test-series/${exam}/${test.id}`}
+                    href={testHref}
+                    onClick={() => onBeforeNavigate?.()}
                     className={`${styles.button} ${styles.buttonAnalyse}`}
                     style={{
                         display: 'flex',
@@ -164,7 +169,7 @@ const TestCard = memo(({ test, exam, session, layout = 'card', isCompleted = fal
                 </button>
             ) : isLive && liveStatus === 'ENDED' ? (
                 session ? (
-                    <Link href={`/test-series/${exam}/${test.id}`} className={styles.button} style={{ width: '100%', background: '#334155', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Link href={testHref} onClick={() => onBeforeNavigate?.()} className={styles.button} style={{ width: '100%', background: '#334155', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         Attempt
                     </Link>
                 ) : (
@@ -173,7 +178,7 @@ const TestCard = memo(({ test, exam, session, layout = 'card', isCompleted = fal
                     </button>
                 )
             ) : session ? (
-                <Link href={`/test-series/${exam}/${test.id}`} className={styles.button} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
+                <Link href={testHref} onClick={() => onBeforeNavigate?.()} className={styles.button} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
                     {isLive ? <><span style={{color: '#ef4444'}}><PlayCircle size={16} /></span> Start {isPT ? 'PT' : 'CT'} Test</> : <><Play size={16} /> Start Test</>}
                 </Link>
             ) : (
