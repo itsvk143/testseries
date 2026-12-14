@@ -93,25 +93,52 @@ export const generateChapterTests = (category, chaptersList, subjectName, classG
 
         // Test 3: Dedicated Practice Test 3 / Assertion–Reasoning Special Test (NEET & JEE Main)
         if (category !== 'bitsat') {
+            const REGULAR_CHAPTER_TEST_3_COUNTS = {
+                'Animal Kingdom': 49,
+                'Anatomy of Flowering Plants': 45,
+                'Photosynthesis in Higher Plants': 45,
+                'Neural Control and Coordination': 45
+            };
+            const regularChapterQCount = category === 'neet' ? REGULAR_CHAPTER_TEST_3_COUNTS[itemName] : undefined;
             const isBFC = itemName === 'Body Fluids and Circulation';
-            tests.push({
-                id: `${category}-CHAPTER-${subjectName ? subjectName + '-' : ''}${slug}${gradeSuffix}-TEST-3`,
-                title: isBFC ? `${itemName} — Practice Test 3` : 'Assertion–Reasoning Special Test',
-                testNum: 3,
-                type: 'CHAPTER',
-                subject: subjectName,
-                chapter: itemName,
-                classGrade: classGrade,
-                category: category,
-                duration: isBFC ? 60 : 45,
-                totalMarks: isBFC ? (category === 'neet' ? 180 : 100) : 80,
-                questionsCount: isBFC ? (category === 'neet' ? 45 : 25) : 20,
-                targetQuestionsCount: isBFC ? (category === 'neet' ? 45 : 25) : 20,
-                difficulty: isBFC ? 'Medium' : 'Hard',
-                difficultyTier: isBFC ? 'Practice Test 3' : 'AR Special',
-                isSpecial: false,
-                description: isBFC ? `Chapterwise Practice Test 3 on ${itemName} (${subjectName}).` : `Dedicated Assertion–Reasoning Special Test on ${itemName} (${subjectName}).`
-            });
+            if (regularChapterQCount) {
+                tests.push({
+                    id: `${category}-CHAPTER-${subjectName ? subjectName + '-' : ''}${slug}${gradeSuffix}-TEST-3`,
+                    title: itemName,
+                    testNum: 3,
+                    type: 'CHAPTER',
+                    subject: subjectName,
+                    chapter: itemName,
+                    classGrade: classGrade,
+                    category: category,
+                    duration: 60,
+                    totalMarks: regularChapterQCount * 4,
+                    questionsCount: regularChapterQCount,
+                    difficulty: 'MODERATE',
+                    isRegularChapterCard: true,
+                    isSpecial: false,
+                    description: `Chapter-wise test on ${itemName} (${subjectName}). Comprehensive test with ${regularChapterQCount} questions.`
+                });
+            } else {
+                tests.push({
+                    id: `${category}-CHAPTER-${subjectName ? subjectName + '-' : ''}${slug}${gradeSuffix}-TEST-3`,
+                    title: isBFC ? `${itemName} — Practice Test 3` : 'Assertion–Reasoning Special Test',
+                    testNum: 3,
+                    type: 'CHAPTER',
+                    subject: subjectName,
+                    chapter: itemName,
+                    classGrade: classGrade,
+                    category: category,
+                    duration: isBFC ? 60 : 45,
+                    totalMarks: isBFC ? (category === 'neet' ? 180 : 100) : 80,
+                    questionsCount: isBFC ? (category === 'neet' ? 45 : 25) : 20,
+                    targetQuestionsCount: isBFC ? (category === 'neet' ? 45 : 25) : 20,
+                    difficulty: isBFC ? 'Medium' : 'Hard',
+                    difficultyTier: isBFC ? 'Practice Test 3' : 'AR Special',
+                    isSpecial: false,
+                    description: isBFC ? `Chapterwise Practice Test 3 on ${itemName} (${subjectName}).` : `Dedicated Assertion–Reasoning Special Test on ${itemName} (${subjectName}).`
+                });
+            }
 
             // Test 4: Dedicated Practice Test 4 / Assertion-Reasoning Special Test
             if (isBFC || itemName === 'Biological Classification') {

@@ -184,6 +184,47 @@ async function getDynamicJeeSubjectTests() {
     return _inFlightJeeSubject;
 }
 
+const REGULAR_CHAPTER_TEST_3_IDS = [
+    'neet-CHAPTER-Zoology-Animal-Kingdom-11-TEST-3',
+    'neet-CHAPTER-Botany-Anatomy-of-Flowering-Plants-11-TEST-3',
+    'neet-CHAPTER-Botany-Photosynthesis-in-Higher-Plants-11-TEST-3',
+    'neet-CHAPTER-Zoology-Neural-Control-and-Coordination-11-TEST-3'
+];
+
+async function getNeetChapterTest3Overrides() {
+    const client = await clientPromise;
+    const db = client.db();
+    const papers = await db.collection('testPapers').aggregate([
+        { $match: { testId: { $in: REGULAR_CHAPTER_TEST_3_IDS }, isActive: { $ne: false } } },
+        {
+            $project: {
+                testId: 1,
+                subject: 1,
+                chapter: 1,
+                duration: 1,
+                questionsCount: { $size: { $ifNull: ['$questions', []] } }
+            }
+        }
+    ]).toArray();
+
+    const overrides = {};
+    for (const p of papers) {
+        if (!p.testId || !p.questionsCount) continue;
+        const chapterName = p.chapter || p.testId;
+        const subjectName = p.subject || '';
+        overrides[p.testId] = {
+            title: chapterName,
+            questionsCount: p.questionsCount,
+            totalMarks: p.questionsCount * 4,
+            duration: p.duration || 60,
+            difficulty: 'MODERATE',
+            isRegularChapterCard: true,
+            description: `Chapter-wise test on ${chapterName}${subjectName ? ` (${subjectName})` : ''}. Comprehensive test with ${p.questionsCount} questions.`
+        };
+    }
+    return overrides;
+}
+
 async function getCustomTests() {
     const now = Date.now();
     if (_cache && (now - _cacheAt) < CACHE_TTL_MS) {
@@ -234,13 +275,17 @@ export async function GET(request) {
             let payload = customTests;
 
             if (includeSubtopics && (exam === 'neet' || exam === 'jee-mains')) {
-                const [subtopicTests, subjectTests] = await Promise.all([
+                const [subtopicTests, subjectTests, chapterOverrides] = await Promise.all([
                     getDynamicSubtopicTests(exam),
-                    exam === 'jee-mains' ? getDynamicJeeSubjectTests() : Promise.resolve(undefined)
+                    exam === 'jee-mains' ? getDynamicJeeSubjectTests() : Promise.resolve(undefined),
+                    exam === 'neet' ? getNeetChapterTest3Overrides() : Promise.resolve(undefined)
                 ]);
+                const mergedCustomTests = chapterOverrides
+                    ? { ...customTests, ...chapterOverrides }
+                    : customTests;
                 payload = subjectTests
-                    ? { customTests, subtopicTests, subjectTests }
-                    : { customTests, subtopicTests };
+                    ? { customTests: mergedCustomTests, subtopicTests, subjectTests }
+                    : { customTests: mergedCustomTests, subtopicTests };
             }
 
             const body = JSON.stringify(payload);
