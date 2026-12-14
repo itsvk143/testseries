@@ -94,10 +94,11 @@ export const generateChapterTests = (category, chaptersList, subjectName, classG
         // Test 3: Dedicated Practice Test 3 / Assertion–Reasoning Special Test (NEET & JEE Main)
         if (category !== 'bitsat') {
             const REGULAR_CHAPTER_TEST_3_COUNTS = {
-                'Animal Kingdom': 49,
+                'Animal Kingdom': 45,
                 'Anatomy of Flowering Plants': 45,
                 'Photosynthesis in Higher Plants': 45,
-                'Neural Control and Coordination': 45
+                'Neural Control and Coordination': 45,
+                'Coordination Compounds': 45
             };
             const regularChapterQCount = category === 'neet' ? REGULAR_CHAPTER_TEST_3_COUNTS[itemName] : undefined;
             const isBFC = itemName === 'Body Fluids and Circulation';
@@ -141,11 +142,12 @@ export const generateChapterTests = (category, chaptersList, subjectName, classG
             }
 
             // Test 4: Dedicated Practice Test 4 / Assertion-Reasoning Special Test
-            if (isBFC || itemName === 'Biological Classification') {
+            if (isBFC || itemName === 'Biological Classification' || (category === 'neet' && itemName === 'Coordination Compounds')) {
                 const isBC = itemName === 'Biological Classification';
+                const isCoord = itemName === 'Coordination Compounds';
                 tests.push({
                     id: `${category}-CHAPTER-${subjectName ? subjectName + '-' : ''}${slug}${gradeSuffix}-TEST-4`,
-                    title: `${itemName} — Practice Test 4`,
+                    title: isCoord ? `${itemName} — Practice Test 4` : `${itemName} — Practice Test 4`,
                     testNum: 4,
                     type: 'CHAPTER',
                     subject: subjectName,
@@ -155,11 +157,14 @@ export const generateChapterTests = (category, chaptersList, subjectName, classG
                     duration: 60,
                     totalMarks: 180,
                     questionsCount: 45,
-                    targetQuestionsCount: 45,
-                    difficulty: isBC ? 'Medium' : 'Hard',
-                    difficultyTier: isBC ? 'Practice Test 4' : 'AR Special',
-                    isSpecial: !isBC,
-                    description: isBC ? `Chapterwise Practice Test 4 on ${itemName} (${subjectName}).` : `Dedicated Assertion–Reasoning Special Test on ${itemName} (${subjectName}).`
+                    targetQuestionsCount: isCoord ? undefined : 45,
+                    difficulty: isCoord ? 'MODERATE' : (isBC ? 'Medium' : 'Hard'),
+                    difficultyTier: isCoord ? undefined : (isBC ? 'Practice Test 4' : 'AR Special'),
+                    isRegularChapterCard: isCoord,
+                    isSpecial: !isBC && !isCoord,
+                    description: isCoord
+                        ? `Chapter-wise test on ${itemName} (${subjectName}). Comprehensive test with 45 questions.`
+                        : (isBC ? `Chapterwise Practice Test 4 on ${itemName} (${subjectName}).` : `Dedicated Assertion–Reasoning Special Test on ${itemName} (${subjectName}).`)
                 });
             }
         }

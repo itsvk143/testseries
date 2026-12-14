@@ -43,7 +43,9 @@ const TestCard = memo(({ test, exam, session, layout = 'card', isCompleted = fal
         'neet-CHAPTER-Zoology-Animal-Kingdom-11-TEST-3',
         'neet-CHAPTER-Botany-Anatomy-of-Flowering-Plants-11-TEST-3',
         'neet-CHAPTER-Botany-Photosynthesis-in-Higher-Plants-11-TEST-3',
-        'neet-CHAPTER-Zoology-Neural-Control-and-Coordination-11-TEST-3'
+        'neet-CHAPTER-Zoology-Neural-Control-and-Coordination-11-TEST-3',
+        'neet-CHAPTER-Chemistry-Coordination-Compounds-12-TEST-3',
+        'neet-CHAPTER-Chemistry-Coordination-Compounds-12-TEST-4'
     ]);
     const isRegularChapterCard = Boolean(test.isRegularChapterCard || REGULAR_CHAPTER_TEST_3_IDS.has(test.id));
     const isBFC3 = test.id === 'neet-CHAPTER-Zoology-Body-Fluids-and-Circulation-11-TEST-3' || (test.id?.includes('Body-Fluids-and-Circulation') && test.id?.includes('TEST-3'));

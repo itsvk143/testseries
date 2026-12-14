@@ -188,7 +188,8 @@ const REGULAR_CHAPTER_TEST_3_IDS = [
     'neet-CHAPTER-Zoology-Animal-Kingdom-11-TEST-3',
     'neet-CHAPTER-Botany-Anatomy-of-Flowering-Plants-11-TEST-3',
     'neet-CHAPTER-Botany-Photosynthesis-in-Higher-Plants-11-TEST-3',
-    'neet-CHAPTER-Zoology-Neural-Control-and-Coordination-11-TEST-3'
+    'neet-CHAPTER-Zoology-Neural-Control-and-Coordination-11-TEST-3',
+    'neet-CHAPTER-Chemistry-Coordination-Compounds-12-TEST-3'
 ];
 
 async function getNeetChapterTest3Overrides() {
