@@ -71,6 +71,7 @@ export async function POST(request) {
             canonicalExam,
             matchedSubject: validation.matchedSubject,
             chapter: validation.chapter,
+            subtopic: validation.subtopic,
             pollNumber: validation.pollNumber,
             isAdmin,
             normalizedAnswers: validation.normalizedAnswers,

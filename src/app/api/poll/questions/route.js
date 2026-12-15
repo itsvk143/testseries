@@ -34,6 +34,7 @@ export async function GET(request) {
         const url = new URL(request.url);
         const subject = url.searchParams.get('subject');
         const chapter = url.searchParams.get('chapter');
+        const subtopic = url.searchParams.get('subtopic');
         const pollNumber = parseInt(url.searchParams.get('poll') || '1', 10);
 
         if (!subject || !chapter || isNaN(pollNumber) || pollNumber < 1) {
@@ -51,8 +52,15 @@ export async function GET(request) {
         const query = buildQuestionQuery(examForQuery, matchedSubject);
         const fullQuery = {
             ...query,
-            chapter: { $regex: `^${chapter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, $options: 'i' }
+            chapter: { $regex: `^\\s*${chapter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, $options: 'i' }
         };
+        if (subtopic && subtopic.trim()) {
+            const stRegex = { $regex: `^\\s*${subtopic.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, $options: 'i' };
+            fullQuery.$and = [
+                ...(fullQuery.$and || []),
+                { $or: [{ subtopic: stRegex }, { subTopic: stRegex }] }
+            ];
+        }
 
         const skipCount = (pollNumber - 1) * 20;
 

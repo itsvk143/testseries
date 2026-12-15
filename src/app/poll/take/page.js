@@ -23,6 +23,7 @@ function PollTestContent() {
 
     const subject = searchParams.get('subject');
     const chapter = searchParams.get('chapter');
+    const subtopic = searchParams.get('subtopic');
     const pollNumber = parseInt(searchParams.get('poll') || '1', 10);
 
     const [loading, setLoading] = useState(true);
@@ -190,7 +191,8 @@ function PollTestContent() {
         setLoading(true);
         setError(null);
         try {
-            const res = await fetch(`/api/poll/questions?subject=${encodeURIComponent(subject)}&chapter=${encodeURIComponent(chapter)}&poll=${pollNumber}`);
+            const stQuery = subtopic ? `&subtopic=${encodeURIComponent(subtopic)}` : '';
+            const res = await fetch(`/api/poll/questions?subject=${encodeURIComponent(subject)}&chapter=${encodeURIComponent(chapter)}${stQuery}&poll=${pollNumber}`);
             const data = await res.json();
             if (!res.ok) {
                 setError(data.error || 'Failed to load questions.');
@@ -248,6 +250,7 @@ function PollTestContent() {
                 body: JSON.stringify({
                     subject,
                     chapter,
+                    ...(subtopic ? { subtopic } : {}),
                     pollNumber,
                     answers,
                     timeTakenSeconds,

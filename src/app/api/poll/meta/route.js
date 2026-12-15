@@ -64,33 +64,49 @@ export async function GET(request) {
             const examForQuery = resolveExamForPoll(canonicalExam, matchedSubject, isAdmin);
             const rawChapters = await getSubjectChaptersMetadata(db, examForQuery, matchedSubject);
 
-            const chapters = rawChapters.map(ch => ({
-                ...ch,
-                polls: ch.polls.map(p => {
-                    const pollId = buildPollId(examForQuery, matchedSubject, ch.chapter, p.pollNumber);
-                    const progress = lookupPollProgress(
-                        progressMaps,
-                        examForQuery,
-                        matchedSubject,
-                        ch.chapter,
-                        p.pollNumber,
-                        canonicalExam
-                    );
+            const chapters = rawChapters.map(ch => {
+                const subtopics = (ch.subtopics || []).map(st => {
+                    const polls = (st.polls || []).map(p => {
+                        const pollId = buildPollId(examForQuery, matchedSubject, ch.chapter, p.pollNumber, st.subtopic);
+                        const progress = lookupPollProgress(
+                            progressMaps,
+                            examForQuery,
+                            matchedSubject,
+                            ch.chapter,
+                            p.pollNumber,
+                            canonicalExam,
+                            st.subtopic
+                        );
 
+                        return {
+                            ...p,
+                            pollId,
+                            completed: Boolean(progress?.isCompleted),
+                            isCompleted: Boolean(progress?.isCompleted),
+                            latestScore: progress ? progress.latestScore : null,
+                            totalMarks: progress ? progress.totalMarks : STANDARD_POLL_MAX_MARKS,
+                            percentage: progress ? progress.percentage : null,
+                            scoreUnavailable: Boolean(progress?.scoreUnavailable),
+                            attemptCount: progress ? progress.attemptCount : 0,
+                            latestAttemptAt: progress ? progress.latestAttemptAt : null
+                        };
+                    });
+
+                    const completedPolls = polls.filter(p => p.isCompleted).length;
                     return {
-                        ...p,
-                        pollId,
-                        completed: Boolean(progress?.isCompleted),
-                        isCompleted: Boolean(progress?.isCompleted),
-                        latestScore: progress ? progress.latestScore : null,
-                        totalMarks: progress ? progress.totalMarks : STANDARD_POLL_MAX_MARKS,
-                        percentage: progress ? progress.percentage : null,
-                        scoreUnavailable: Boolean(progress?.scoreUnavailable),
-                        attemptCount: progress ? progress.attemptCount : 0,
-                        latestAttemptAt: progress ? progress.latestAttemptAt : null
+                        ...st,
+                        completedPolls,
+                        polls
                     };
-                })
-            }));
+                });
+
+                const completedPolls = subtopics.reduce((acc, st) => acc + st.completedPolls, 0);
+                return {
+                    ...ch,
+                    completedPolls,
+                    subtopics
+                };
+            });
 
             return Response.json({
                 hasPaidAccess: true,
@@ -105,9 +121,13 @@ export async function GET(request) {
             });
         }
 
-        // Top-level subject cards with unique completed counts for this exam/user
-        const subjectCards = authorizedSubjects.map(sub => {
+        // Top-level subject cards with total chapters, subtopics, polls & completed counts
+        const subjectCards = await Promise.all(authorizedSubjects.map(async (sub) => {
             const examForSub = resolveExamForPoll(canonicalExam, sub, isAdmin);
+            const chapters = await getSubjectChaptersMetadata(db, examForSub, sub);
+            const totalChapters = chapters.length;
+            const totalSubtopics = chapters.reduce((acc, ch) => acc + (ch.totalSubtopics || 0), 0);
+            const totalPolls = chapters.reduce((acc, ch) => acc + (ch.totalPolls || 0), 0);
             const completedCount = progressMaps.records.filter(r =>
                 r.subject?.toLowerCase() === sub.toLowerCase() &&
                 (r.exam === examForSub || r.exam === canonicalExam)
@@ -115,9 +135,12 @@ export async function GET(request) {
             return {
                 name: sub,
                 icon: SUBJECT_ICONS[sub] || '📚',
+                totalPolls,
+                totalChapters,
+                totalSubtopics,
                 completedPolls: completedCount
             };
-        });
+        }));
 
         return Response.json({
             hasPaidAccess: true,

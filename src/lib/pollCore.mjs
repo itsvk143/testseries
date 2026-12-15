@@ -73,13 +73,14 @@ export function resolveExamForPoll(canonicalExam, subject, isAdmin = false) {
     return baseExam;
 }
 
-export function buildPollId(exam, subject, chapter, pollNumber) {
+export function buildPollId(exam, subject, chapter, pollNumber, subtopic = null) {
     const e = (normalizeExamCode(exam) || String(exam || 'NEET').trim().toUpperCase())
         .replace(/[^A-Z0-9]+/g, '_');
     const s = String(subject || '').trim().toLowerCase();
     const c = String(chapter || '').trim().toLowerCase();
+    const st = subtopic ? String(subtopic).trim().toLowerCase() : '';
     const n = Number(pollNumber) || 1;
-    return `${e}::${s}::${c}::${n}`;
+    return st ? `${e}::${s}::${c}::${st}::${n}` : `${e}::${s}::${c}::${n}`;
 }
 
 export function buildQuestionQuery(userExam, subject) {
@@ -308,17 +309,19 @@ export async function fetchStudentProgressMap(db, user, filterOpts = {}) {
     return { records, byPollId, byCompositeKey, bySubjectKey };
 }
 
-export function lookupPollProgress(maps, examForPoll, subject, chapter, pollNumber, fallbackExam = null) {
-    const pid = buildPollId(examForPoll, subject, chapter, pollNumber);
+export function lookupPollProgress(maps, examForPoll, subject, chapter, pollNumber, fallbackExam = null, subtopic = null) {
+    const pid = buildPollId(examForPoll, subject, chapter, pollNumber, subtopic);
     if (maps.byPollId.has(pid)) return maps.byPollId.get(pid);
+
+    if (fallbackExam && fallbackExam !== examForPoll) {
+        const altPid = buildPollId(fallbackExam, subject, chapter, pollNumber, subtopic);
+        if (maps.byPollId.has(altPid)) return maps.byPollId.get(altPid);
+    }
+
+    if (subtopic) return null;
 
     const composite = `${String(examForPoll || '').toUpperCase()}::${String(subject || '').trim().toLowerCase()}::${String(chapter || '').trim().toLowerCase()}::${Number(pollNumber)}`;
     if (maps.byCompositeKey.has(composite)) return maps.byCompositeKey.get(composite);
-
-    if (fallbackExam && fallbackExam !== examForPoll) {
-        const altPid = buildPollId(fallbackExam, subject, chapter, pollNumber);
-        if (maps.byPollId.has(altPid)) return maps.byPollId.get(altPid);
-    }
 
     const subKey = `${String(subject || '').trim().toLowerCase()}:${String(chapter || '').trim().toLowerCase()}:${Number(pollNumber)}`;
     return maps.bySubjectKey.get(subKey) || null;
@@ -328,7 +331,7 @@ const subjectMetaMemoryCache = new Map();
 const SUBJECT_META_TTL_MS = 5 * 60 * 1000;
 
 export async function getSubjectChaptersMetadata(db, examForQuery, subject) {
-    const cacheKey = `${examForQuery}:${subject.toLowerCase()}`;
+    const cacheKey = `v2:${examForQuery}:${subject.toLowerCase()}`;
     let cachedSubjectData = subjectMetaMemoryCache.get(cacheKey);
 
     if (cachedSubjectData && Date.now() - cachedSubjectData.timestamp <= SUBJECT_META_TTL_MS) {
@@ -336,7 +339,8 @@ export async function getSubjectChaptersMetadata(db, examForQuery, subject) {
     }
 
     const dbCache = await db.collection('pollMetadataCache').findOne({ _id: cacheKey });
-    if (dbCache?.chapters?.length > 0) {
+    const dbCacheAge = dbCache?.updatedAt ? (Date.now() - new Date(dbCache.updatedAt).getTime()) : Infinity;
+    if (dbCache?.chapters?.length > 0 && dbCacheAge <= SUBJECT_META_TTL_MS) {
         cachedSubjectData = { timestamp: Date.now(), chapters: dbCache.chapters };
         subjectMetaMemoryCache.set(cacheKey, cachedSubjectData);
         return dbCache.chapters;
@@ -345,51 +349,80 @@ export async function getSubjectChaptersMetadata(db, examForQuery, subject) {
     const query = buildQuestionQuery(examForQuery, subject);
     const questions = await db.collection('questionBank').find(
         { ...query, chapter: { $exists: true, $nin: ['', null] } },
-        { projection: { chapter: 1, type: 1, questionType: 1, difficulty: 1, level: 1 } }
+        { projection: { chapter: 1, subtopic: 1, subTopic: 1, type: 1, questionType: 1, difficulty: 1, level: 1 } }
     ).sort({ _id: 1 }).toArray();
 
     const byChapter = {};
     for (const q of questions) {
         const ch = (q.chapter || '').trim();
-        if (!ch) continue;
-        if (!byChapter[ch]) byChapter[ch] = [];
-        byChapter[ch].push(q);
+        const st = (q.subtopic || q.subTopic || '').trim();
+        if (!ch || !st) continue;
+        if (!byChapter[ch]) byChapter[ch] = {};
+        if (!byChapter[ch][st]) byChapter[ch][st] = [];
+        byChapter[ch][st].push(q);
     }
 
     const sortedChapterNames = Object.keys(byChapter).sort((a, b) => a.localeCompare(b));
     const chaptersList = sortedChapterNames.map(chapterName => {
-        const qs = byChapter[chapterName];
-        const totalQuestions = qs.length;
-        const totalPolls = Math.floor(totalQuestions / STANDARD_POLL_QUESTION_COUNT);
+        const subMap = byChapter[chapterName];
+        const sortedSubtopics = Object.keys(subMap).sort((a, b) => a.localeCompare(b));
 
-        const polls = [];
-        for (let i = 1; i <= totalPolls; i++) {
-            const slice = qs.slice((i - 1) * STANDARD_POLL_QUESTION_COUNT, i * STANDARD_POLL_QUESTION_COUNT);
-            const isAllAR = slice.length === STANDARD_POLL_QUESTION_COUNT && slice.every(q =>
-                /assertion/i.test(q.type || '') || /assertion/i.test(q.questionType || '')
-            );
-            const isAllDiff = slice.length === STANDARD_POLL_QUESTION_COUNT && slice.every(q =>
-                /difficult|hard/i.test(q.difficulty || '') || /difficult|hard/i.test(q.level || '')
-            );
+        const subtopics = sortedSubtopics.map(subtopicName => {
+            const qs = subMap[subtopicName];
+            const totalQuestions = qs.length;
+            const totalPolls = Math.floor(totalQuestions / STANDARD_POLL_QUESTION_COUNT);
 
-            let colorType = 'default';
-            if (isAllAR) colorType = 'yellow';
-            else if (isAllDiff) colorType = 'orange';
+            const polls = [];
+            for (let i = 1; i <= totalPolls; i++) {
+                const slice = qs.slice((i - 1) * STANDARD_POLL_QUESTION_COUNT, i * STANDARD_POLL_QUESTION_COUNT);
+                const isAllAR = slice.length === STANDARD_POLL_QUESTION_COUNT && slice.every(q =>
+                    /assertion/i.test(q.type || '') || /assertion/i.test(q.questionType || '')
+                );
+                const isAllDiff = slice.length === STANDARD_POLL_QUESTION_COUNT && slice.every(q =>
+                    /difficult|hard/i.test(q.difficulty || '') || /difficult|hard/i.test(q.level || '')
+                );
 
-            polls.push({
-                pollNumber: i,
-                startQ: (i - 1) * STANDARD_POLL_QUESTION_COUNT + 1,
-                endQ: i * STANDARD_POLL_QUESTION_COUNT,
-                colorType
-            });
-        }
+                let colorType = 'default';
+                let difficulty = 'Standard';
+                if (isAllAR) {
+                    colorType = 'yellow';
+                    difficulty = 'Assertion–Reasoning';
+                } else if (isAllDiff) {
+                    colorType = 'orange';
+                    difficulty = 'Difficult';
+                }
+
+                polls.push({
+                    pollNumber: i,
+                    startQ: (i - 1) * STANDARD_POLL_QUESTION_COUNT + 1,
+                    endQ: i * STANDARD_POLL_QUESTION_COUNT,
+                    colorType,
+                    difficulty,
+                    totalQuestions: STANDARD_POLL_QUESTION_COUNT,
+                    durationMinutes: 30
+                });
+            }
+
+            return {
+                subtopic: subtopicName,
+                totalQuestions,
+                totalPolls,
+                hasPolls: totalPolls > 0,
+                polls
+            };
+        });
+
+        const totalSubtopics = subtopics.length;
+        const totalPolls = subtopics.reduce((acc, st) => acc + st.totalPolls, 0);
+        const totalQuestions = subtopics.reduce((acc, st) => acc + st.totalQuestions, 0);
 
         return {
             chapter: chapterName,
+            totalSubtopics,
             totalQuestions,
             totalPolls,
             hasPolls: totalPolls > 0,
-            polls
+            subtopics
         };
     });
 
@@ -415,6 +448,7 @@ export function validatePollSubmissionPayload({ body, authorizedSubjects, idempo
     const {
         subject,
         chapter,
+        subtopic = null,
         pollNumber,
         answers,
         timeTakenSeconds = 0,
@@ -472,6 +506,7 @@ export function validatePollSubmissionPayload({ body, authorizedSubjects, idempo
         valid: true,
         matchedSubject,
         chapter: chapter.trim(),
+        subtopic: subtopic && typeof subtopic === 'string' && subtopic.trim() ? subtopic.trim() : null,
         pollNumber: parsedPollNumber,
         normalizedAnswers,
         timeTakenSeconds: cleanTimeTaken,
@@ -589,6 +624,7 @@ export async function recordPollSubmission({
     canonicalExam,
     matchedSubject,
     chapter,
+    subtopic = null,
     pollNumber,
     isAdmin = false,
     normalizedAnswers,
@@ -603,11 +639,21 @@ export async function recordPollSubmission({
 
     const examForPoll = resolveExamForPoll(canonicalExam, matchedSubject, isAdmin);
     const questionQuery = buildQuestionQuery(examForPoll, matchedSubject);
-    const chapterRegex = new RegExp(`^${escapeRegex(chapter)}$`, 'i');
+    const chapterRegex = new RegExp(`^\\s*${escapeRegex(chapter)}\\s*$`, 'i');
+    const subtopicClean = subtopic ? String(subtopic).trim() : null;
+    const subtopicRegex = subtopicClean ? new RegExp(`^\\s*${escapeRegex(subtopicClean)}\\s*$`, 'i') : null;
     const skipCount = (pollNumber - 1) * STANDARD_POLL_QUESTION_COUNT;
 
+    const fullQuery = { ...questionQuery, chapter: chapterRegex };
+    if (subtopicRegex) {
+        fullQuery.$and = [
+            ...(fullQuery.$and || []),
+            { $or: [{ subtopic: subtopicRegex }, { subTopic: subtopicRegex }] }
+        ];
+    }
+
     const rawQuestions = await db.collection('questionBank')
-        .find({ ...questionQuery, chapter: chapterRegex })
+        .find(fullQuery)
         .sort({ _id: 1 })
         .skip(skipCount)
         .limit(STANDARD_POLL_QUESTION_COUNT)
@@ -622,9 +668,10 @@ export async function recordPollSubmission({
     }
 
     const canonicalChapter = (rawQuestions[0]?.chapter || chapter).trim();
+    const canonicalSubtopic = subtopicClean ? (rawQuestions[0]?.subtopic || rawQuestions[0]?.subTopic || subtopicClean).trim() : null;
     const studentId = user._id.toString();
     const normalizedEmail = String(user.email || '').trim().toLowerCase();
-    const pollId = buildPollId(examForPoll, matchedSubject, canonicalChapter, pollNumber);
+    const pollId = buildPollId(examForPoll, matchedSubject, canonicalChapter, pollNumber, canonicalSubtopic);
     const emailRegex = buildEmailRegex(normalizedEmail);
 
     const completionsCol = db.collection('pollCompletions');
@@ -684,7 +731,7 @@ export async function recordPollSubmission({
     const { summary, questionsWithAnalysis } = evaluated;
 
     let currentProgress = await completionsCol.findOne({ studentId, pollId });
-    if (!currentProgress && emailRegex) {
+    if (!currentProgress && emailRegex && !canonicalSubtopic) {
         const legacyDoc = await completionsCol.findOne({
             userEmail: emailRegex,
             subject: new RegExp(`^${escapeRegex(matchedSubject)}$`, 'i'),
@@ -724,6 +771,7 @@ export async function recordPollSubmission({
         exam: examForPoll,
         subject: matchedSubject,
         chapter: canonicalChapter,
+        ...(canonicalSubtopic ? { subtopic: canonicalSubtopic } : {}),
         pollNumber,
         attemptNumber: nextAttemptNumber,
         score: summary.marksObtained,
@@ -766,6 +814,7 @@ export async function recordPollSubmission({
             exam: examForPoll,
             subject: matchedSubject,
             chapter: canonicalChapter,
+            ...(canonicalSubtopic ? { subtopic: canonicalSubtopic } : {}),
             pollNumber,
             isCompleted: true,
             latestScore: summary.marksObtained,

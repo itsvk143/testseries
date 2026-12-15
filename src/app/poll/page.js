@@ -15,32 +15,55 @@ function applyProgressPatchToSubjectData(subjectData, patch) {
     let changed = false;
     const updatedChapters = subjectData.chapters.map(ch => {
         let chChanged = false;
-        const updatedPolls = ch.polls.map(poll => {
-            if (poll.pollId === patch.pollId || (
-                p.subject?.toLowerCase() === subjectData.subject?.toLowerCase() &&
-                p.chapter?.toLowerCase() === ch.chapter?.toLowerCase() &&
-                Number(p.pollNumber) === Number(poll.pollNumber)
-            )) {
-                chChanged = true;
-                changed = true;
-                return {
-                    ...poll,
-                    completed: true,
-                    isCompleted: true,
-                    latestScore: p.latestScore,
-                    totalMarks: p.totalMarks || 80,
-                    percentage: p.percentage,
-                    scoreUnavailable: Boolean(p.scoreUnavailable),
-                    attemptCount: p.attemptCount ?? poll.attemptCount ?? 1,
-                    latestAttemptAt: p.latestAttemptAt || p.completedAt || new Date().toISOString()
-                };
-            }
-            return poll;
+        const updatedSubtopics = (ch.subtopics || []).map(st => {
+            let stChanged = false;
+            const updatedPolls = (st.polls || []).map(poll => {
+                const matchBySubtopic = !p.subtopic || p.subtopic.toLowerCase() === st.subtopic?.toLowerCase();
+                if (poll.pollId === patch.pollId || (
+                    p.subject?.toLowerCase() === subjectData.subject?.toLowerCase() &&
+                    p.chapter?.toLowerCase() === ch.chapter?.toLowerCase() &&
+                    matchBySubtopic &&
+                    Number(p.pollNumber) === Number(poll.pollNumber)
+                )) {
+                    stChanged = true;
+                    chChanged = true;
+                    changed = true;
+                    return {
+                        ...poll,
+                        completed: true,
+                        isCompleted: true,
+                        latestScore: p.latestScore,
+                        totalMarks: p.totalMarks || 80,
+                        percentage: p.percentage,
+                        scoreUnavailable: Boolean(p.scoreUnavailable),
+                        attemptCount: p.attemptCount ?? poll.attemptCount ?? 1,
+                        latestAttemptAt: p.latestAttemptAt || p.completedAt || new Date().toISOString()
+                    };
+                }
+                return poll;
+            });
+            return stChanged
+                ? { ...st, completedPolls: updatedPolls.filter(x => x.isCompleted).length, polls: updatedPolls }
+                : st;
         });
-        return chChanged ? { ...ch, polls: updatedPolls } : ch;
+
+        return chChanged
+            ? {
+                ...ch,
+                completedPolls: updatedSubtopics.reduce((acc, s) => acc + (s.completedPolls || 0), 0),
+                subtopics: updatedSubtopics
+            }
+            : ch;
     });
 
     return changed ? { ...subjectData, chapters: updatedChapters, fetchedAt: patch.updatedAt || subjectData.fetchedAt } : subjectData;
+}
+
+function formatExamLabel(exam) {
+    if (!exam) return 'NEET';
+    const upper = String(exam).toUpperCase();
+    if (upper === 'JEE_MAIN' || upper === 'JEE MAIN') return 'JEE Main';
+    return upper;
 }
 
 function PollPageContent() {
@@ -51,22 +74,23 @@ function PollPageContent() {
 
     const [loading, setLoading] = useState(true);
     const [meta, setMeta] = useState(null);
-    const [selectedSubject, setSelectedSubject] = useState(null);
-    const [chaptersData, setChaptersData] = useState(null);
-    const [loadingChapters, setLoadingChapters] = useState(false);
+    const [expandedSubjects, setExpandedSubjects] = useState({});
+    const [expandedChapters, setExpandedChapters] = useState({});
+    const [expandedSubtopics, setExpandedSubtopics] = useState({});
     const [chaptersCache, setChaptersCache] = useState({});
+    const [loadingSubjects, setLoadingSubjects] = useState({});
 
     const lastMetaFetchedAtRef = useRef(0);
     const lastSubjectFetchedAtRef = useRef({});
-    const selectedSubjectRef = useRef(null);
+    const expandedSubjectsRef = useRef({});
     const chaptersCacheRef = useRef({});
     const appliedUrlSubjectRef = useRef(null);
-    selectedSubjectRef.current = selectedSubject;
+    expandedSubjectsRef.current = expandedSubjects;
     chaptersCacheRef.current = chaptersCache;
 
     const getMetaCacheKey = useCallback((email) => {
         const em = (email || session?.user?.email || '').trim().toLowerCase();
-        return em ? `poll_meta_cache_${em}` : 'poll_meta_cache';
+        return em ? `poll_meta_v2_cache_${em}` : 'poll_meta_v2_cache';
     }, [session?.user?.email]);
 
     const readPendingProgressPatch = () => {
@@ -74,7 +98,6 @@ function PollPageContent() {
             const raw = sessionStorage.getItem('poll_latest_progress_patch');
             if (!raw) return null;
             const parsed = JSON.parse(raw);
-            // Ignore patches older than 10 minutes
             if (parsed?.updatedAt && Date.now() - parsed.updatedAt > 10 * 60 * 1000) {
                 sessionStorage.removeItem('poll_latest_progress_patch');
                 return null;
@@ -112,7 +135,9 @@ function PollPageContent() {
 
     const fetchSubjectChapters = useCallback(async (subjectName, { showSpinner = false } = {}) => {
         if (!subjectName) return;
-        if (showSpinner) setLoadingChapters(true);
+        if (showSpinner) {
+            setLoadingSubjects(prev => ({ ...prev, [subjectName]: true }));
+        }
         try {
             const res = await fetch(`/api/poll/meta?subject=${encodeURIComponent(subjectName)}`, { cache: 'no-store' });
             const data = await res.json();
@@ -127,24 +152,21 @@ function PollPageContent() {
                         : data;
 
                     setChaptersCache(prev => ({ ...prev, [subjectName]: finalData }));
-                    if (selectedSubjectRef.current === subjectName) {
-                        setChaptersData(finalData);
-                    }
                 }
             }
         } catch (err) {
             console.error('Failed to load subject chapters:', err);
         } finally {
-            if (showSpinner) setLoadingChapters(false);
+            if (showSpinner) {
+                setLoadingSubjects(prev => ({ ...prev, [subjectName]: false }));
+            }
         }
     }, []);
 
-    // Load fresh poll meta on mount (read scoped sessionStorage first, then live no-store fetch)
     useEffect(() => {
         if (status !== 'authenticated') return;
 
         try {
-            // Clear legacy unscoped key so different users never share cached progress
             sessionStorage.removeItem('poll_meta_cache');
             const cached = sessionStorage.getItem(getMetaCacheKey(session?.user?.email));
             if (cached) {
@@ -157,26 +179,27 @@ function PollPageContent() {
         fetchMeta();
     }, [status, session?.user?.email, fetchMeta, getMetaCacheKey]);
 
-    // Automatically open subject if ?subject= is present in URL (e.g., returning after poll submission)
     useEffect(() => {
         if (status === 'authenticated' && initialSubjectParam) {
             const target = initialSubjectParam.trim();
             if (target && appliedUrlSubjectRef.current !== target) {
                 appliedUrlSubjectRef.current = target;
-                setSelectedSubject(target);
+                setExpandedSubjects(prev => ({ ...prev, [target]: true }));
                 fetchSubjectChapters(target, { showSpinner: !chaptersCacheRef.current[target] });
             }
         }
     }, [status, initialSubjectParam, fetchSubjectChapters]);
 
-    // Auto-refresh live scores when tab regains focus, visibility, or bfcache pageshow
     useEffect(() => {
         if (status !== 'authenticated') return;
 
         const refreshActiveView = () => {
             fetchMeta();
-            if (selectedSubjectRef.current) {
-                fetchSubjectChapters(selectedSubjectRef.current, { showSpinner: false });
+            const openSubjects = Object.entries(expandedSubjectsRef.current)
+                .filter(([, isOpen]) => Boolean(isOpen))
+                .map(([name]) => name);
+            for (const subName of openSubjects) {
+                fetchSubjectChapters(subName, { showSpinner: false });
             }
         };
 
@@ -195,26 +218,27 @@ function PollPageContent() {
         };
     }, [status, fetchMeta, fetchSubjectChapters]);
 
-    // Redirect unauthenticated users
     useEffect(() => {
         if (status === 'unauthenticated') {
             router.push('/auth/signin?callbackUrl=/poll');
         }
     }, [status, router]);
 
-    const handleSelectSubject = async (subjectName) => {
-        setSelectedSubject(subjectName);
-        if (typeof window !== 'undefined') {
-            const nextUrl = `/poll?subject=${encodeURIComponent(subjectName)}`;
-            window.history.replaceState(null, '', nextUrl);
-        }
+    const handleToggleSubject = async (subjectName) => {
+        const nextExpanded = !expandedSubjects[subjectName];
+        setExpandedSubjects(prev => ({ ...prev, [subjectName]: nextExpanded }));
 
-        // Instant optimistic render if in memory cache, then always revalidate fresh scores in background
+        if (!nextExpanded) return;
+
         const cached = chaptersCache[subjectName];
         if (cached) {
             const patch = readPendingProgressPatch();
-            const patched = patch ? applyProgressPatchToSubjectData(cached, patch) : cached;
-            setChaptersData(patched);
+            if (patch) {
+                setChaptersCache(prev => ({
+                    ...prev,
+                    [subjectName]: applyProgressPatchToSubjectData(cached, patch)
+                }));
+            }
             fetchSubjectChapters(subjectName, { showSpinner: false });
             return;
         }
@@ -227,13 +251,12 @@ function PollPageContent() {
         fetchSubjectChapters(subjectName, { showSpinner: false });
     };
 
-    const handleBackToSubjects = () => {
-        setSelectedSubject(null);
-        setChaptersData(null);
-        if (typeof window !== 'undefined') {
-            window.history.replaceState(null, '', '/poll');
-        }
-        fetchMeta();
+    const handleToggleChapter = (chapterKey) => {
+        setExpandedChapters(prev => ({ ...prev, [chapterKey]: !prev[chapterKey] }));
+    };
+
+    const handleToggleSubtopic = (subtopicKey) => {
+        setExpandedSubtopics(prev => ({ ...prev, [subtopicKey]: !prev[subtopicKey] }));
     };
 
     if ((status === 'loading' || loading) && !meta) {
@@ -248,16 +271,17 @@ function PollPageContent() {
         );
     }
 
-    // Access requirement gate: Paid test series required
+    const examLabel = formatExamLabel(meta?.exam);
+
     if (meta && !meta.hasPaidAccess) {
         return (
             <div className={styles.container}>
                 <Navbar />
                 <div className={styles.header}>
-                    <div className={styles.badge}>🗳️ CHAPTER POLLS</div>
-                    <h1 className={styles.title}>Poll Practice</h1>
+                    <div className={styles.badge}>⚡ {examLabel} POLL PRACTICE</div>
+                    <h1 className={styles.title}>{examLabel} Poll Practice</h1>
                     <p className={styles.subtitle}>
-                        Short, high-yield chapter-wise practice tests with instant analysis.
+                        Practice chapterwise and subtopic-wise conceptual polls.
                     </p>
                 </div>
                 <div className={styles.content}>
@@ -282,10 +306,13 @@ function PollPageContent() {
 
             <div className={styles.header}>
                 <div className={styles.badge}>
-                    ⚡ {meta?.exam || 'TEST'} POLL PRACTICE
+                    ⚡ {examLabel} POLL PRACTICE
                 </div>
-                <h1 className={styles.title}>Chapter Polls</h1>
+                <h1 className={styles.title}>{examLabel} Poll Practice</h1>
                 <p className={styles.subtitle}>
+                    Practice chapterwise &amp; subtopic-wise conceptual polls.
+                </p>
+                <p className={styles.instructions}>
                     20 Questions • 30 Minutes • +4 / 0 Marking • Zero Negative Marking
                 </p>
                 <div className={styles.pollLegend}>
@@ -295,146 +322,233 @@ function PollPageContent() {
                     </span>
                     <span className={styles.legendItem}>
                         <span className={styles.legendDot} style={{ background: '#facc15', boxShadow: '0 0 6px rgba(250,204,21,0.5)' }} />
-                        <span style={{ color: '#facc15', fontWeight: '600' }}>Yellow: 20 Assertion–Reasoning</span>
+                        <span style={{ color: '#facc15', fontWeight: '600' }}>Yellow: Assertion–Reasoning</span>
                     </span>
                     <span className={styles.legendItem}>
                         <span className={styles.legendDot} style={{ background: '#fb923c', boxShadow: '0 0 6px rgba(251,146,60,0.5)' }} />
-                        <span style={{ color: '#fb923c', fontWeight: '600' }}>Orange: 20 Difficult Level</span>
+                        <span style={{ color: '#fb923c', fontWeight: '600' }}>Orange: Difficult Level</span>
                     </span>
                 </div>
             </div>
 
             <div className={styles.content}>
-                {!selectedSubject ? (
-                    /* Step 1: Subject Selection */
-                    <div>
-                        <h2 style={{ fontSize: '1.4rem', fontWeight: '700', marginBottom: '1rem', color: '#e2e8f0' }}>
-                            Select Subject
-                        </h2>
-                        <div className={styles.subjectGrid}>
-                            {meta?.subjects?.map(sub => (
-                                <div
-                                    key={sub.name}
-                                    className={styles.subjectCard}
-                                    onClick={() => handleSelectSubject(sub.name)}
+                {/* Level 1: All Subjects */}
+                <div className={styles.sectionLabel}>ALL SUBJECTS</div>
+                <div className={styles.accordionRoot}>
+                    {meta?.subjects?.map(sub => {
+                        const isSubjectExpanded = Boolean(expandedSubjects[sub.name]);
+                        const subjectData = chaptersCache[sub.name];
+                        const chapters = subjectData?.chapters || [];
+                        const isFetchingSubject = Boolean(loadingSubjects[sub.name]);
+
+                        const totalChapters = subjectData ? chapters.length : sub.totalChapters;
+                        const totalSubtopics = subjectData
+                            ? chapters.reduce((acc, ch) => acc + (ch.totalSubtopics || 0), 0)
+                            : sub.totalSubtopics;
+                        const totalPolls = subjectData
+                            ? chapters.reduce((acc, ch) => acc + (ch.totalPolls || 0), 0)
+                            : sub.totalPolls;
+
+                        return (
+                            <div key={sub.name} className={styles.subjectSection}>
+                                <button
+                                    type="button"
+                                    onClick={() => handleToggleSubject(sub.name)}
                                     onMouseEnter={() => handlePreloadSubject(sub.name)}
                                     onTouchStart={() => handlePreloadSubject(sub.name)}
+                                    className={`glass-panel ${styles.subjectPanel}`}
+                                    aria-expanded={isSubjectExpanded}
                                 >
-                                    <span className={styles.subjectIcon}>{sub.icon}</span>
-                                    <span className={styles.subjectName}>{sub.name}</span>
-                                    <span className={styles.subjectCompleted}>
-                                        {sub.completedPolls} Completed
-                                    </span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                ) : (
-                    /* Step 2: Chapters & Polls Listing */
-                    <div>
-                        <div className={styles.subHeader}>
-                            <button onClick={handleBackToSubjects} className={styles.backBtn}>
-                                &larr; Choose Another Subject
-                            </button>
-                            <div className={styles.currentSubjectTitle}>
-                                <span>{selectedSubject}</span>
-                                <span style={{ fontSize: '0.9rem', color: '#94a3b8', fontWeight: 'normal' }}>
-                                    ({chaptersData?.chapters?.length || 0} Chapters)
-                                </span>
-                            </div>
-                        </div>
-
-                        {loadingChapters ? (
-                            <div className={styles.loadingContainer}>
-                                <div className={styles.spinner} />
-                                <p>Loading chapters for {selectedSubject}...</p>
-                            </div>
-                        ) : (
-                            <div className={styles.chapterList}>
-                                {chaptersData?.chapters?.length === 0 ? (
-                                    <div style={{ textAlign: 'center', padding: '3rem', color: '#94a3b8' }}>
-                                        No chapters found for {selectedSubject}.
+                                    <div className={styles.subjectLeft}>
+                                        <div className={styles.subjectAccentBar} />
+                                        <h2 className={styles.subjectHeading}>
+                                            <span>{sub.name}</span>
+                                            <span className={styles.subjectCount}>
+                                                ({typeof totalChapters === 'number' ? `${totalChapters} chapters` : '...'}
+                                                {typeof totalSubtopics === 'number' ? ` • ${totalSubtopics} subtopics` : ''}
+                                                {typeof totalPolls === 'number' ? ` • ${totalPolls} ${totalPolls === 1 ? 'poll' : 'polls'}` : ''})
+                                            </span>
+                                        </h2>
                                     </div>
-                                ) : (
-                                    chaptersData?.chapters?.map(ch => (
-                                        <div key={ch.chapter} className={styles.chapterCard}>
-                                            <div className={styles.chapterHeader}>
-                                                <div className={styles.chapterTitle}>{ch.chapter}</div>
-                                                <div className={styles.chapterMeta}>
-                                                    {ch.hasPolls ? (
-                                                        <span>{ch.totalPolls} {ch.totalPolls === 1 ? 'Poll' : 'Polls'} Available ({ch.totalQuestions} Questions)</span>
-                                                    ) : (
-                                                        <span>{ch.totalQuestions} Questions</span>
-                                                    )}
-                                                </div>
+
+                                    <div className={styles.subjectRight}>
+                                        {sub.completedPolls > 0 && (
+                                            <span className={styles.subjectCompletedBadge}>
+                                                {sub.completedPolls} Completed
+                                            </span>
+                                        )}
+                                        <span className={styles.expandCircle} aria-hidden="true">
+                                            {isSubjectExpanded ? '−' : '+'}
+                                        </span>
+                                    </div>
+                                </button>
+
+                                {/* Level 2: Subject -> Chapters */}
+                                {isSubjectExpanded && (
+                                    <div className={styles.chaptersWrapper}>
+                                        <div className={`roadmap-line ${styles.timelineLine}`} />
+
+                                        {isFetchingSubject && chapters.length === 0 ? (
+                                            <div className={styles.inlineLoading}>
+                                                <div className={styles.smallSpinner} />
+                                                <span>Loading {sub.name} chapters...</span>
                                             </div>
+                                        ) : chapters.length === 0 ? (
+                                            <div className={styles.emptyNotice}>
+                                                No chapters found for {sub.name}.
+                                            </div>
+                                        ) : (
+                                            chapters.map(ch => {
+                                                const chapterKey = `${sub.name}::${ch.chapter}`;
+                                                const isChapterExpanded = Boolean(expandedChapters[chapterKey]);
+                                                const subtopics = ch.subtopics || [];
 
-                                            {ch.hasPolls ? (
-                                                <div className={styles.pollsGrid}>
-                                                    {ch.polls.map(p => {
-                                                        let colorClass = '';
-                                                        let typeDescriptor = '';
-                                                        if (p.colorType === 'yellow') {
-                                                            colorClass = styles.pollBtnYellow;
-                                                            typeDescriptor = '20 Assertion–Reasoning Questions';
-                                                        } else if (p.colorType === 'orange') {
-                                                            colorClass = styles.pollBtnOrange;
-                                                            typeDescriptor = '20 Difficult-Level Questions';
-                                                        }
+                                                return (
+                                                    <div
+                                                        key={ch.chapter}
+                                                        className={`${styles.chapterItem} ${isChapterExpanded ? styles.chapterItemExpanded : ''}`}
+                                                    >
+                                                        <div className={`chapter-dot ${styles.timelineDot}`} />
 
-                                                        const isDone = Boolean(p.isCompleted || p.completed);
-                                                        const hasValidScore = isDone && !p.scoreUnavailable && typeof p.latestScore === 'number';
-                                                        const maxMarks = p.totalMarks || 80;
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => handleToggleChapter(chapterKey)}
+                                                            className={`${styles.chapterPill} ${isChapterExpanded ? styles.chapterPillActive : ''}`}
+                                                            aria-expanded={isChapterExpanded}
+                                                        >
+                                                            <span className={`${styles.chapterArrow} ${isChapterExpanded ? styles.chapterArrowActive : ''}`}>
+                                                                {isChapterExpanded ? '▼' : '▶'}
+                                                            </span>
+                                                            <span className={styles.chapterTitle}>
+                                                                {ch.chapter}
+                                                                <span className={styles.chapterPollCount}>
+                                                                    • {ch.totalSubtopics} {ch.totalSubtopics === 1 ? 'subtopic' : 'subtopics'} • {ch.totalPolls} {ch.totalPolls === 1 ? 'poll' : 'polls'}
+                                                                </span>
+                                                            </span>
+                                                        </button>
 
-                                                        const titleParts = [`Poll ${p.pollNumber}`];
-                                                        if (typeDescriptor) titleParts.push(typeDescriptor);
-                                                        if (hasValidScore) {
-                                                            titleParts.push(`Latest Score: ${p.latestScore}/${maxMarks}`);
-                                                            if (p.attemptCount > 0) titleParts.push(`${p.attemptCount} ${p.attemptCount === 1 ? 'attempt' : 'attempts'}`);
-                                                        } else if (isDone) {
-                                                            titleParts.push('Completed (Score Unavailable)');
-                                                        }
+                                                        {/* Level 3: Chapter -> Subtopics */}
+                                                        {isChapterExpanded && (
+                                                            <div className={styles.subtopicsWrapper}>
+                                                                <div className={`roadmap-line ${styles.subtopicLine}`} />
 
-                                                        return (
-                                                            <Link
-                                                                key={p.pollNumber}
-                                                                href={`/poll/take?subject=${encodeURIComponent(selectedSubject)}&chapter=${encodeURIComponent(ch.chapter)}&poll=${p.pollNumber}`}
-                                                                className={`${styles.pollBtn} ${isDone ? styles.pollBtnCompleted : ''} ${colorClass}`}
-                                                                title={titleParts.join(' • ')}
-                                                            >
-                                                                <span className={styles.pollLabel}>Poll {p.pollNumber}</span>
-                                                                {isDone && (
-                                                                    <>
-                                                                        <span className={styles.completedCheck} aria-label="Completed">✓</span>
-                                                                        {hasValidScore ? (
-                                                                            <span className={styles.scoreBadge}>
-                                                                                {p.latestScore}/{maxMarks}
-                                                                            </span>
-                                                                        ) : (
-                                                                            <span className={styles.scoreUnavailableBadge}>
-                                                                                Score Unavailable
-                                                                            </span>
-                                                                        )}
-                                                                    </>
+                                                                {subtopics.length === 0 ? (
+                                                                    <div className={styles.emptyNotice}>
+                                                                        No subtopics found for this chapter.
+                                                                    </div>
+                                                                ) : (
+                                                                    subtopics.map(st => {
+                                                                        const subtopicKey = `${sub.name}::${ch.chapter}::${st.subtopic}`;
+                                                                        const isSubtopicExpanded = Boolean(expandedSubtopics[subtopicKey]);
+                                                                        const polls = st.polls || [];
+
+                                                                        return (
+                                                                            <div
+                                                                                key={st.subtopic}
+                                                                                className={`${styles.subtopicItem} ${isSubtopicExpanded ? styles.subtopicItemExpanded : ''}`}
+                                                                            >
+                                                                                <div className={styles.subtopicDot} />
+
+                                                                                <button
+                                                                                    type="button"
+                                                                                    onClick={() => handleToggleSubtopic(subtopicKey)}
+                                                                                    className={`${styles.subtopicPill} ${isSubtopicExpanded ? styles.subtopicPillActive : ''}`}
+                                                                                    aria-expanded={isSubtopicExpanded}
+                                                                                >
+                                                                                    <span className={`${styles.chapterArrow} ${isSubtopicExpanded ? styles.chapterArrowActive : ''}`}>
+                                                                                        {isSubtopicExpanded ? '▼' : '▶'}
+                                                                                    </span>
+                                                                                    <span className={styles.subtopicTitle}>
+                                                                                        {st.subtopic}
+                                                                                        <span className={styles.chapterPollCount}>
+                                                                                            • {st.totalPolls} {st.totalPolls === 1 ? 'poll' : 'polls'}
+                                                                                            {st.completedPolls > 0 ? ` • ${st.completedPolls} completed` : ''}
+                                                                                        </span>
+                                                                                    </span>
+                                                                                </button>
+
+                                                                                {/* Level 4: Subtopic -> All Polls */}
+                                                                                {isSubtopicExpanded && (
+                                                                                    <div className={styles.pollsContainer}>
+                                                                                        {st.hasPolls ? (
+                                                                                            <div className={styles.pollsGrid}>
+                                                                                                {polls.map(p => {
+                                                                                                    const isDone = Boolean(p.isCompleted || p.completed);
+                                                                                                    const hasValidScore = isDone && !p.scoreUnavailable && typeof p.latestScore === 'number';
+                                                                                                    const maxMarks = p.totalMarks || 80;
+
+                                                                                                    let typeClass = '';
+                                                                                                    let typeLabel = p.difficulty || 'Standard';
+                                                                                                    if (p.colorType === 'yellow') {
+                                                                                                        typeClass = styles.pollCardYellow;
+                                                                                                        typeLabel = 'Assertion–Reasoning';
+                                                                                                    } else if (p.colorType === 'orange') {
+                                                                                                        typeClass = styles.pollCardOrange;
+                                                                                                        typeLabel = 'Difficult';
+                                                                                                    }
+
+                                                                                                    return (
+                                                                                                        <div
+                                                                                                            key={p.pollNumber}
+                                                                                                            className={`${styles.pollCard} ${typeClass} ${isDone ? styles.pollCardCompleted : ''}`}
+                                                                                                        >
+                                                                                                            <div className={styles.pollCardTop}>
+                                                                                                                <div className={styles.pollCardTitleRow}>
+                                                                                                                    <span className={styles.pollTitle}>Poll {p.pollNumber}</span>
+                                                                                                                    <span className={styles.pollTypeTag}>{typeLabel}</span>
+                                                                                                                </div>
+                                                                                                                <div className={styles.pollMetaRow}>
+                                                                                                                    <span>{p.totalQuestions || 20} Questions</span>
+                                                                                                                    <span>•</span>
+                                                                                                                    <span>{p.durationMinutes || 30} Mins</span>
+                                                                                                                </div>
+                                                                                                            </div>
+
+                                                                                                            <div className={styles.pollCardBottom}>
+                                                                                                                {isDone ? (
+                                                                                                                    <span className={styles.statusCompleted}>
+                                                                                                                        ✓ {hasValidScore ? `${p.latestScore}/${maxMarks}` : 'Completed'}
+                                                                                                                    </span>
+                                                                                                                ) : (
+                                                                                                                    <span className={styles.statusPending}>Not Attempted</span>
+                                                                                                                )}
+
+                                                                                                                <Link
+                                                                                                                    href={`/poll/take?subject=${encodeURIComponent(sub.name)}&chapter=${encodeURIComponent(ch.chapter)}&subtopic=${encodeURIComponent(st.subtopic)}&poll=${p.pollNumber}`}
+                                                                                                                    className={styles.startPollBtn}
+                                                                                                                >
+                                                                                                                    {isDone ? 'Retake Poll' : 'Start Poll'}
+                                                                                                                </Link>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                    );
+                                                                                                })}
+                                                                                            </div>
+                                                                                        ) : (
+                                                                                            <div className={styles.incompleteNotice}>
+                                                                                                {st.totalQuestions === 0
+                                                                                                    ? 'No Poll is currently available for this subtopic.'
+                                                                                                    : `Poll will be available once 20 questions are available for this subtopic (currently ${st.totalQuestions}).`}
+                                                                                            </div>
+                                                                                        )}
+                                                                                    </div>
+                                                                                )}
+                                                                            </div>
+                                                                        );
+                                                                    })
                                                                 )}
-                                                            </Link>
-                                                        );
-                                                    })}
-                                                </div>
-                                            ) : (
-                                                <div className={styles.incompleteNotice}>
-                                                    {ch.totalQuestions === 0
-                                                        ? 'No Poll is currently available for this chapter.'
-                                                        : 'Poll will be available once 20 questions are available for this chapter.'}
-                                                </div>
-                                            )}
-                                        </div>
-                                    ))
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                );
+                                            })
+                                        )}
+                                    </div>
                                 )}
                             </div>
-                        )}
-                    </div>
-                )}
+                        );
+                    })}
+                </div>
             </div>
         </div>
     );
