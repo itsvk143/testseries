@@ -422,7 +422,7 @@ function PollPageContent() {
                                                             <span className={styles.chapterTitle}>
                                                                 {ch.chapter}
                                                                 <span className={styles.chapterPollCount}>
-                                                                    • {ch.totalSubtopics} {ch.totalSubtopics === 1 ? 'subtopic' : 'subtopics'} • {ch.totalPolls} {ch.totalPolls === 1 ? 'poll' : 'polls'}
+                                                                    {ch.classLevel ? `• ${ch.classLevel} ` : ''}• {ch.totalSubtopics} {ch.totalSubtopics === 1 ? 'subtopic' : 'subtopics'} • {ch.totalPolls} {ch.totalPolls === 1 ? 'poll' : 'polls'}
                                                                 </span>
                                                             </span>
                                                         </button>

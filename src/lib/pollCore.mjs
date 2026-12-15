@@ -1,3 +1,48 @@
+import { CANONICAL_PHYSICS_CHAPTERS } from './physicsMasterTaxonomy.js';
+import { CANONICAL_CHEMISTRY_CHAPTERS } from './chemistryMasterTaxonomy.js';
+import { CANONICAL_MATHEMATICS_CHAPTERS } from './mathematicsMasterTaxonomy.js';
+import { CANONICAL_BOTANY_CHAPTERS } from './botanyMasterTaxonomy.js';
+import { CANONICAL_ZOOLOGY_CHAPTERS } from './zoologyMasterTaxonomy.js';
+
+const TAXONOMY_BY_SUBJECT = {
+    physics: CANONICAL_PHYSICS_CHAPTERS,
+    chemistry: CANONICAL_CHEMISTRY_CHAPTERS,
+    mathematics: CANONICAL_MATHEMATICS_CHAPTERS,
+    botany: CANONICAL_BOTANY_CHAPTERS,
+    zoology: CANONICAL_ZOOLOGY_CHAPTERS
+};
+
+function getClassBucket(chObj) {
+    const cls = String(chObj?.classLevel || '').trim();
+    const name = String(chObj?.chapter || '').trim();
+    if (cls === 'Class 11') return 1;
+    if (name === 'Sets, Relations, and Functions') return 1;
+    if (cls === 'Class 12') return 2;
+    return 3;
+}
+
+function getNcertOrdering(subject) {
+    const list = TAXONOMY_BY_SUBJECT[String(subject || '').trim().toLowerCase()] || [];
+    const chapterRank = new Map();
+    const subtopicRank = new Map();
+    list.forEach((chObj, idx) => {
+        const chName = (chObj.chapter || '').trim();
+        if (!chName) return;
+        const key = chName.toLowerCase();
+        chapterRank.set(key, {
+            bucket: getClassBucket(chObj),
+            order: typeof chObj.order === 'number' ? chObj.order : idx + 1,
+            classLevel: chObj.classLevel || ''
+        });
+        const stMap = new Map();
+        (chObj.subtopics || []).forEach((st, sIdx) => {
+            stMap.set(String(st).trim().toLowerCase(), sIdx);
+        });
+        subtopicRank.set(key, stMap);
+    });
+    return { chapterRank, subtopicRank };
+}
+
 export const STANDARD_POLL_QUESTION_COUNT = 20;
 export const MARKS_PER_CORRECT_ANSWER = 4;
 export const STANDARD_POLL_MAX_MARKS = STANDARD_POLL_QUESTION_COUNT * MARKS_PER_CORRECT_ANSWER; // 80
@@ -331,7 +376,7 @@ const subjectMetaMemoryCache = new Map();
 const SUBJECT_META_TTL_MS = 5 * 60 * 1000;
 
 export async function getSubjectChaptersMetadata(db, examForQuery, subject) {
-    const cacheKey = `v2:${examForQuery}:${subject.toLowerCase()}`;
+    const cacheKey = `v3:${examForQuery}:${subject.toLowerCase()}`;
     let cachedSubjectData = subjectMetaMemoryCache.get(cacheKey);
 
     if (cachedSubjectData && Date.now() - cachedSubjectData.timestamp <= SUBJECT_META_TTL_MS) {
@@ -362,10 +407,31 @@ export async function getSubjectChaptersMetadata(db, examForQuery, subject) {
         byChapter[ch][st].push(q);
     }
 
-    const sortedChapterNames = Object.keys(byChapter).sort((a, b) => a.localeCompare(b));
+    const { chapterRank, subtopicRank } = getNcertOrdering(subject);
+    const sortedChapterNames = Object.keys(byChapter).sort((a, b) => {
+        const ra = chapterRank.get(a.toLowerCase());
+        const rb = chapterRank.get(b.toLowerCase());
+        if (ra && rb) {
+            if (ra.bucket !== rb.bucket) return ra.bucket - rb.bucket;
+            if (ra.order !== rb.order) return ra.order - rb.order;
+        } else if (ra) {
+            return -1;
+        } else if (rb) {
+            return 1;
+        }
+        return a.localeCompare(b);
+    });
     const chaptersList = sortedChapterNames.map(chapterName => {
         const subMap = byChapter[chapterName];
-        const sortedSubtopics = Object.keys(subMap).sort((a, b) => a.localeCompare(b));
+        const stOrderMap = subtopicRank.get(chapterName.toLowerCase());
+        const sortedSubtopics = Object.keys(subMap).sort((a, b) => {
+            const ia = stOrderMap?.get(a.toLowerCase());
+            const ib = stOrderMap?.get(b.toLowerCase());
+            if (ia !== undefined && ib !== undefined) return ia - ib;
+            if (ia !== undefined) return -1;
+            if (ib !== undefined) return 1;
+            return a.localeCompare(b);
+        });
 
         const subtopics = sortedSubtopics.map(subtopicName => {
             const qs = subMap[subtopicName];
@@ -418,6 +484,7 @@ export async function getSubjectChaptersMetadata(db, examForQuery, subject) {
 
         return {
             chapter: chapterName,
+            classLevel: chapterRank.get(chapterName.toLowerCase())?.classLevel || '',
             totalSubtopics,
             totalQuestions,
             totalPolls,
