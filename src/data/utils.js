@@ -121,6 +121,8 @@ export const generateChapterTests = (category, chaptersList, subjectName, classG
                     description: `Chapter-wise test on ${itemName} (${subjectName}). Comprehensive test with ${regularChapterQCount} questions.`
                 });
             } else {
+                const isNeetKineticsAR = category === 'neet' && itemName === 'Chemical Kinetics';
+                const qCount = isBFC ? (category === 'neet' ? 45 : 25) : (isNeetKineticsAR ? 45 : 20);
                 tests.push({
                     id: `${category}-CHAPTER-${subjectName ? subjectName + '-' : ''}${slug}${gradeSuffix}-TEST-3`,
                     title: isBFC ? `${itemName} — Practice Test 3` : 'Assertion–Reasoning Special Test',
@@ -130,10 +132,10 @@ export const generateChapterTests = (category, chaptersList, subjectName, classG
                     chapter: itemName,
                     classGrade: classGrade,
                     category: category,
-                    duration: isBFC ? 60 : 45,
-                    totalMarks: isBFC ? (category === 'neet' ? 180 : 100) : 80,
-                    questionsCount: isBFC ? (category === 'neet' ? 45 : 25) : 20,
-                    targetQuestionsCount: isBFC ? (category === 'neet' ? 45 : 25) : 20,
+                    duration: (isBFC || isNeetKineticsAR) ? 60 : 45,
+                    totalMarks: qCount * 4,
+                    questionsCount: qCount,
+                    targetQuestionsCount: qCount,
                     difficulty: isBFC ? 'Medium' : 'Hard',
                     difficultyTier: isBFC ? 'Practice Test 3' : 'AR Special',
                     isSpecial: false,
