@@ -1,0 +1,580 @@
+subject,chapter,subtopic,actualCount,tier,validCount,duplicateCount,invalidCount,priority
+Botany,Anatomy of Flowering Plants,"Internal Structure of Dicot and Monocot Root, Stem and Leaf",157,HIGH_VOLUME,157,1,0,NONE
+Botany,Anatomy of Flowering Plants,Meristematic and Permanent Tissues,114,HIGH_VOLUME,114,0,0,NONE
+Botany,Anatomy of Flowering Plants,Secondary Growth in Dicot Stem and Root,158,HIGH_VOLUME,158,0,0,NONE
+Botany,Anatomy of Flowering Plants,"Tissue Systems (Epidermal, Ground and Vascular)",64,ADEQUATE,64,0,0,NONE
+Botany,Biodiversity and Conservation,Importance of Biodiversity and Biodiversity Loss (Evil Quartet),43,MODERATE,43,9,0,LOW
+Botany,Biodiversity and Conservation,In-situ and Ex-situ Conservation,86,ADEQUATE,86,6,0,NONE
+Botany,Biodiversity and Conservation,Levels and Patterns of Biodiversity (Latitudinal Gradients and Species-Area Relationship),105,HIGH_VOLUME,105,30,0,NONE
+Botany,Biological Classification,Five Kingdom Classification System,66,ADEQUATE,66,18,0,NONE
+Botany,Biological Classification,Kingdom Fungi,193,HIGH_VOLUME,193,5,0,NONE
+Botany,Biological Classification,Kingdom Monera,124,HIGH_VOLUME,124,22,0,NONE
+Botany,Biological Classification,Kingdom Protista,126,HIGH_VOLUME,126,8,0,NONE
+Botany,Biological Classification,"Viruses, Viroids, Prions and Lichens",195,HIGH_VOLUME,195,7,0,NONE
+Botany,Cell Cycle and Cell Division,Meiosis I (Including Prophase I Substages),201,HIGH_VOLUME,201,18,0,NONE
+Botany,Cell Cycle and Cell Division,Meiosis II and Significance of Meiosis,135,HIGH_VOLUME,135,0,0,NONE
+Botany,Cell Cycle and Cell Division,Mitosis and Cytokinesis,292,HIGH_VOLUME,292,8,0,NONE
+Botany,Cell Cycle and Cell Division,Phases of Cell Cycle (Interphase and Regulation),288,HIGH_VOLUME,288,4,0,NONE
+Botany,Cell: The Unit of Life,Cell Theory and Overview of Eukaryotic Cells,65,ADEQUATE,65,18,0,NONE
+Botany,Cell: The Unit of Life,Cell Wall and Plasma Membrane (Fluid Mosaic Model),284,HIGH_VOLUME,284,35,0,NONE
+Botany,Cell: The Unit of Life,"Cytoskeleton, Cilia, Flagella and Centrosome",24,MODERATE,24,17,0,LOW
+Botany,Cell: The Unit of Life,"Endomembrane System (ER, Golgi, Lysosomes and Vacuoles)",153,HIGH_VOLUME,153,17,0,NONE
+Botany,Cell: The Unit of Life,"Mitochondria, Plastids and Ribosomes",70,ADEQUATE,70,5,0,NONE
+Botany,Cell: The Unit of Life,Nucleus and Chromosomes,46,ADEQUATE,46,0,0,NONE
+Botany,Cell: The Unit of Life,Prokaryotic Cell Structure,273,HIGH_VOLUME,273,1,0,NONE
+Botany,Ecosystem,Decomposition,52,ADEQUATE,52,17,0,NONE
+Botany,Ecosystem,Ecological Pyramids,96,ADEQUATE,96,7,0,NONE
+Botany,Ecosystem,Ecological Succession,48,ADEQUATE,48,2,0,NONE
+Botany,Ecosystem,"Ecosystem Structure, Components and Productivity (GPP and NPP)",48,ADEQUATE,48,12,0,NONE
+Botany,Ecosystem,"Energy Flow, Trophic Levels, Food Chains and Food Webs",38,MODERATE,38,15,0,LOW
+Botany,Ecosystem,Nutrient Cycling (Carbon and Phosphorus) and Ecosystem Services,82,ADEQUATE,82,1,0,NONE
+Botany,Microbes in Human Welfare,Microbes as Biocontrol Agents and Biofertilizers,202,HIGH_VOLUME,202,1,0,NONE
+Botany,Microbes in Human Welfare,Microbes in Household Products,69,ADEQUATE,69,1,0,NONE
+Botany,Microbes in Human Welfare,"Microbes in Industrial Products (Fermented Beverages, Antibiotics, Organic Acids, Enzymes)",96,ADEQUATE,96,2,0,NONE
+Botany,Microbes in Human Welfare,Microbes in Sewage Treatment and Biogas Production,14,LOW,14,6,0,MEDIUM
+Botany,Molecular Basis of Inheritance,DNA Replication,112,HIGH_VOLUME,112,14,0,NONE
+Botany,Molecular Basis of Inheritance,Genetic Code and Translation,126,HIGH_VOLUME,126,2,0,NONE
+Botany,Molecular Basis of Inheritance,Regulation of Gene Expression (Lac Operon),65,ADEQUATE,65,2,0,NONE
+Botany,Molecular Basis of Inheritance,"Search for Genetic Material (Griffith, Avery, Hershey-Chase) and RNA World",14,LOW,14,0,0,MEDIUM
+Botany,Molecular Basis of Inheritance,"Structure of DNA, Polynucleotide Chain, DNA Packaging and Nucleosome",69,ADEQUATE,69,8,0,NONE
+Botany,Molecular Basis of Inheritance,Transcription and RNA Processing,88,ADEQUATE,88,15,0,NONE
+Botany,Morphology of Flowering Plants,Aestivation and Floral Symmetry,14,LOW,14,0,0,MEDIUM
+Botany,Morphology of Flowering Plants,"Androecium, Gynoecium, Cohesion, Adhesion and Ovary Position",26,MODERATE,26,0,0,LOW
+Botany,Morphology of Flowering Plants,Inflorescence and Flower Structure,26,MODERATE,26,0,0,LOW
+Botany,Morphology of Flowering Plants,"Placentation, Fruit and Seed",106,HIGH_VOLUME,106,0,0,NONE
+Botany,Morphology of Flowering Plants,"Plant Families (Solanaceae, Fabaceae, Liliaceae, Malvaceae, Brassicaceae, Poaceae, Asteraceae)",100,HIGH_VOLUME,100,0,0,NONE
+Botany,Morphology of Flowering Plants,"Root, Stem and Leaf (Structure and Modifications)",87,ADEQUATE,87,0,0,NONE
+Botany,Organisms and Populations,Adaptations,22,MODERATE,22,2,0,LOW
+Botany,Organisms and Populations,"Organisms, Environment, Abiotic Factors and Responses (Regulators, Conformers, Migrants, Suspenders)",46,ADEQUATE,46,0,0,NONE
+Botany,Organisms and Populations,"Population Attributes (Density, Natality, Mortality and Age Pyramids)",14,LOW,14,2,0,MEDIUM
+Botany,Organisms and Populations,Population Growth Models (Exponential and Logistic) and Life History Variation,47,ADEQUATE,47,31,0,NONE
+Botany,Organisms and Populations,"Population Interactions (Mutualism, Competition, Predation, Parasitism, Commensalism, Amensalism)",87,ADEQUATE,87,6,0,NONE
+Botany,Photosynthesis in Higher Plants,C4 Pathway (Hatch and Slack Cycle) and Kranz Anatomy,120,HIGH_VOLUME,120,5,0,NONE
+Botany,Photosynthesis in Higher Plants,Calvin Cycle (C3 Pathway),25,MODERATE,25,7,0,LOW
+Botany,Photosynthesis in Higher Plants,Chemiosmotic Hypothesis,10,LOW,10,0,0,MEDIUM
+Botany,Photosynthesis in Higher Plants,Cyclic and Non-Cyclic Photophosphorylation,6,VERY_LOW,6,0,0,HIGH
+Botany,Photosynthesis in Higher Plants,Early Experiments and Site of Photosynthesis,25,MODERATE,25,0,0,LOW
+Botany,Photosynthesis in Higher Plants,Factors Affecting Photosynthesis and Blackman Law,40,MODERATE,40,6,0,LOW
+Botany,Photosynthesis in Higher Plants,Light Reaction (Z-Scheme),36,MODERATE,36,5,0,LOW
+Botany,Photosynthesis in Higher Plants,Photorespiration (C2 Cycle),63,ADEQUATE,61,6,2,NONE
+Botany,Photosynthesis in Higher Plants,Photosynthetic Pigments,41,MODERATE,40,4,1,LOW
+Botany,Plant Growth and Development,Conditions for Growth and Development Sequence,26,MODERATE,26,8,0,LOW
+Botany,Plant Growth and Development,"Phases of Growth, Growth Rates and Differentiation/Dedifferentiation",95,ADEQUATE,95,11,0,NONE
+Botany,Plant Growth and Development,"Photoperiodism, Vernalization and Seed Dormancy",175,HIGH_VOLUME,175,34,0,NONE
+Botany,Plant Growth and Development,"Plant Growth Regulators (Auxins, Gibberellins, Cytokinins, Ethylene and ABA)",187,HIGH_VOLUME,187,30,0,NONE
+Botany,Plant Kingdom,"Algae (Chlorophyceae, Phaeophyceae, Rhodophyceae)",309,HIGH_VOLUME,309,28,0,NONE
+Botany,Plant Kingdom,Angiosperms and Plant Life Cycles (Alternation of Generations),102,HIGH_VOLUME,102,12,0,NONE
+Botany,Plant Kingdom,Bryophytes (Liverworts and Mosses),293,HIGH_VOLUME,293,13,0,NONE
+Botany,Plant Kingdom,Gymnosperms,130,HIGH_VOLUME,130,7,0,NONE
+Botany,Plant Kingdom,Pteridophytes,174,HIGH_VOLUME,174,17,0,NONE
+Botany,Plant Kingdom,"Systems of Classification (Artificial, Natural, Phylogenetic, Numerical and Chemotaxonomy)",52,ADEQUATE,52,3,0,NONE
+Botany,Principles of Inheritance and Variation,"Chromosomal Theory of Inheritance, Linkage and Crossing Over",150,HIGH_VOLUME,150,38,0,NONE
+Botany,Principles of Inheritance and Variation,Deviations from Mendelism (Incomplete Dominance and Co-dominance),12,LOW,12,1,0,MEDIUM
+Botany,Principles of Inheritance and Variation,Mendelian Genetics and Crosses,150,HIGH_VOLUME,150,41,0,NONE
+Botany,Principles of Inheritance and Variation,"Multiple Alleles, Pleiotropy and Polygenic Inheritance",19,LOW,19,1,0,MEDIUM
+Botany,Principles of Inheritance and Variation,Mutations and Genetic Disorders (Mendelian and Chromosomal),122,HIGH_VOLUME,122,18,0,NONE
+Botany,Principles of Inheritance and Variation,Pedigree Analysis,11,LOW,11,0,0,MEDIUM
+Botany,Principles of Inheritance and Variation,Sex Determination,10,LOW,10,0,0,MEDIUM
+Botany,Respiration in Plants,Cellular Respiration Basics and Respiratory Substrates,41,MODERATE,41,3,0,LOW
+Botany,Respiration in Plants,ETS and Oxidative Phosphorylation,137,HIGH_VOLUME,137,5,0,NONE
+Botany,Respiration in Plants,Fermentation (Anaerobic Respiration),67,ADEQUATE,67,2,0,NONE
+Botany,Respiration in Plants,Glycolysis (EMP Pathway),75,ADEQUATE,75,6,0,NONE
+Botany,Respiration in Plants,Respiratory Quotient and Amphibolic Pathway,102,HIGH_VOLUME,101,4,1,NONE
+Botany,Respiration in Plants,TCA Cycle (Krebs Cycle) and Link Reaction,81,ADEQUATE,81,4,0,NONE
+Botany,Sexual Reproduction in Flowering Plants,Apomixis and Polyembryony,213,HIGH_VOLUME,213,70,0,NONE
+Botany,Sexual Reproduction in Flowering Plants,Double Fertilization and Triple Fusion,68,ADEQUATE,68,10,0,NONE
+Botany,Sexual Reproduction in Flowering Plants,"Endosperm, Embryo and Seed Development",391,HIGH_VOLUME,391,64,0,NONE
+Botany,Sexual Reproduction in Flowering Plants,"Flower Structure, Microsporogenesis and Pollen Grain",96,ADEQUATE,96,44,0,NONE
+Botany,Sexual Reproduction in Flowering Plants,Megasporogenesis and Female Gametophyte (Embryo Sac),69,ADEQUATE,69,36,0,NONE
+Botany,Sexual Reproduction in Flowering Plants,Pollen-Pistil Interaction and Artificial Hybridization,23,MODERATE,23,10,0,LOW
+Botany,Sexual Reproduction in Flowering Plants,"Pollination (Types, Agents and Outbreeding Devices)",96,ADEQUATE,96,46,0,NONE
+Botany,The Living World,Binomial Nomenclature and Rules of Classification,41,MODERATE,41,0,0,LOW
+Botany,The Living World,Characteristics of Living Organisms and Biodiversity,29,MODERATE,29,0,0,LOW
+Botany,The Living World,Taxonomic Categories and Hierarchy,76,ADEQUATE,76,0,0,NONE
+Botany,The Living World,"Taxonomical Aids (Herbarium, Botanical Gardens, Museums, Zoological Parks and Keys)",63,ADEQUATE,63,0,0,NONE
+Chemistry,Atomic Structure,Bohr Model of Hydrogen Atom,51,ADEQUATE,51,0,0,NONE
+Chemistry,Atomic Structure,Dual Behaviour of Matter (de Broglie) and Heisenberg Uncertainty Principle,123,HIGH_VOLUME,123,0,0,NONE
+Chemistry,Atomic Structure,"Electronic Configuration (Aufbau, Pauli, Hund Rules)",104,HIGH_VOLUME,104,1,0,NONE
+Chemistry,Atomic Structure,Hydrogen Spectrum and Rydberg Formula,46,ADEQUATE,46,1,0,NONE
+Chemistry,Atomic Structure,"Orbital Shapes, Nodes and Radial Probability Distribution",103,HIGH_VOLUME,102,0,1,NONE
+Chemistry,Atomic Structure,Photoelectric Effect and Planck Quantum Theory,47,ADEQUATE,47,0,0,NONE
+Chemistry,Atomic Structure,Quantum Mechanical Model and Quantum Numbers,134,HIGH_VOLUME,134,1,0,NONE
+Chemistry,Biomolecules,"Carbohydrates: Monosaccharides (Glucose, Fructose)",120,HIGH_VOLUME,120,0,0,NONE
+Chemistry,Biomolecules,"Enzymes, Vitamins and Hormones",174,HIGH_VOLUME,174,0,0,NONE
+Chemistry,Biomolecules,Nucleic Acids (DNA and RNA),116,HIGH_VOLUME,116,0,0,NONE
+Chemistry,Biomolecules,"Proteins: Peptide Bond, Structure (1, 2, 3, 4) and Denaturation",121,HIGH_VOLUME,121,0,0,NONE
+Chemistry,Chemical Bonding and Molecular Structure,"Bond Parameters (Length, Angle, Enthalpy, Bond Order) and Resonance",114,HIGH_VOLUME,114,4,0,NONE
+Chemistry,Chemical Bonding and Molecular Structure,Dipole Moment and Polarity,64,ADEQUATE,64,0,0,NONE
+Chemistry,Chemical Bonding and Molecular Structure,Fajan Rules and Covalent Character,91,ADEQUATE,91,2,0,NONE
+Chemistry,Chemical Bonding and Molecular Structure,Hybridization,69,ADEQUATE,69,0,0,NONE
+Chemistry,Chemical Bonding and Molecular Structure,Hydrogen Bonding,76,ADEQUATE,76,0,0,NONE
+Chemistry,Chemical Bonding and Molecular Structure,"Ionic and Covalent Bonding (Lewis Structures, Formal Charge)",147,HIGH_VOLUME,147,1,0,NONE
+Chemistry,Chemical Bonding and Molecular Structure,Molecular Orbital Theory (MOT),75,ADEQUATE,75,0,0,NONE
+Chemistry,Chemical Bonding and Molecular Structure,Valence Bond Theory (VBT) and Orbital Overlapping,52,ADEQUATE,52,0,0,NONE
+Chemistry,Chemical Bonding and Molecular Structure,VSEPR Theory and Molecular Geometry,78,ADEQUATE,78,0,0,NONE
+Chemistry,Chemical Kinetics,Collision Theory of Chemical Reactions,80,ADEQUATE,80,0,0,NONE
+Chemistry,Chemical Kinetics,Integrated Rate Equations and Half-Life,308,HIGH_VOLUME,308,0,0,NONE
+Chemistry,Chemical Kinetics,Pseudo-First-Order Reactions,57,ADEQUATE,57,0,0,NONE
+Chemistry,Chemical Kinetics,"Rate Law, Order and Molecularity",125,HIGH_VOLUME,125,0,0,NONE
+Chemistry,Chemical Kinetics,Rate of Reaction and Factors Affecting Rate,150,HIGH_VOLUME,150,0,0,NONE
+Chemistry,Chemical Kinetics,Temperature Dependence and Arrhenius Equation,253,HIGH_VOLUME,250,1,3,NONE
+Chemistry,Chemical Thermodynamics,"Bond Enthalpy, Enthalpy of Combustion and Formation",91,ADEQUATE,91,0,0,NONE
+Chemistry,Chemical Thermodynamics,Enthalpy and Thermochemistry,87,ADEQUATE,86,0,1,NONE
+Chemistry,Chemical Thermodynamics,Entropy and Second Law of Thermodynamics,105,HIGH_VOLUME,105,0,0,NONE
+Chemistry,Chemical Thermodynamics,"First Law of Thermodynamics, Work and Heat",162,HIGH_VOLUME,160,1,2,NONE
+Chemistry,Chemical Thermodynamics,Gibbs Free Energy and Spontaneity,113,HIGH_VOLUME,113,1,0,NONE
+Chemistry,Chemical Thermodynamics,Hess Law of Constant Heat Summation,69,ADEQUATE,69,0,0,NONE
+Chemistry,Chemical Thermodynamics,"System, Surroundings and Thermodynamic Processes",48,ADEQUATE,48,2,0,NONE
+Chemistry,Classification of Elements and Periodicity in Properties,Atomic and Ionic Radii,58,ADEQUATE,58,0,0,NONE
+Chemistry,Classification of Elements and Periodicity in Properties,Electron Gain Enthalpy and Electronegativity,116,HIGH_VOLUME,116,1,0,NONE
+Chemistry,Classification of Elements and Periodicity in Properties,Ionization Enthalpy,61,ADEQUATE,61,0,0,NONE
+Chemistry,Classification of Elements and Periodicity in Properties,"Modern Periodic Law and Electronic Configuration (s, p, d, f Blocks)",136,HIGH_VOLUME,136,1,0,NONE
+Chemistry,Classification of Elements and Periodicity in Properties,"Nature of Oxides (Acidic, Basic, Amphoteric, Neutral)",59,ADEQUATE,59,0,0,NONE
+Chemistry,Classification of Elements and Periodicity in Properties,"Valency, Oxidation States and Anomalous Properties of Second-Period Elements",46,ADEQUATE,46,0,0,NONE
+Chemistry,Coordination Compounds,Crystal Field Theory (CFT) and Orbital Splitting,113,HIGH_VOLUME,113,0,0,NONE
+Chemistry,Coordination Compounds,Isomerism in Coordination Compounds (Structural and Stereoisomerism),153,HIGH_VOLUME,153,0,0,NONE
+Chemistry,Coordination Compounds,IUPAC Nomenclature of Coordination Compounds,81,ADEQUATE,81,0,0,NONE
+Chemistry,Coordination Compounds,"Ligands, Coordination Number and Denticity",217,HIGH_VOLUME,217,3,0,NONE
+Chemistry,Coordination Compounds,Stability and Applications of Coordination Compounds,81,ADEQUATE,81,0,0,NONE
+Chemistry,Coordination Compounds,Valence Bond Theory (VBT) in Coordination Compounds,267,HIGH_VOLUME,267,5,0,NONE
+Chemistry,Coordination Compounds,Werner Theory of Coordination Compounds,58,ADEQUATE,58,0,0,NONE
+Chemistry,d- and f-Block Elements,Actinoids,60,ADEQUATE,60,0,0,NONE
+Chemistry,d- and f-Block Elements,Colour and Magnetic Properties,65,ADEQUATE,65,0,0,NONE
+Chemistry,d- and f-Block Elements,Complex Formation,72,ADEQUATE,72,0,0,NONE
+Chemistry,d- and f-Block Elements,General Characteristics and Electronic Configurations of Transition Elements,108,HIGH_VOLUME,108,0,0,NONE
+Chemistry,d- and f-Block Elements,Interstitial Compounds and Alloys,220,HIGH_VOLUME,220,0,0,NONE
+Chemistry,d- and f-Block Elements,Lanthanoids and Lanthanoid Contraction,186,HIGH_VOLUME,186,8,0,NONE
+Chemistry,d- and f-Block Elements,Oxidation States and Catalytic Properties,53,ADEQUATE,53,0,0,NONE
+Chemistry,d- and f-Block Elements,Potassium Dichromate (K2Cr2O7) and Potassium Permanganate (KMnO4),66,ADEQUATE,66,0,0,NONE
+Chemistry,d- and f-Block Elements,Standard Electrode Potentials (E0) of 3d Series,46,ADEQUATE,46,0,0,NONE
+Chemistry,Electrochemistry,"Batteries, Fuel Cells and Corrosion",66,ADEQUATE,66,0,0,NONE
+Chemistry,Electrochemistry,"Conductance, Molar Conductivity and Kohlrausch Law",196,HIGH_VOLUME,196,0,0,NONE
+Chemistry,Electrochemistry,Electrolytic Cells and Faraday Laws of Electrolysis,132,HIGH_VOLUME,132,0,0,NONE
+Chemistry,Electrochemistry,Galvanic Cells and Electrode Potential,90,ADEQUATE,90,0,0,NONE
+Chemistry,Electrochemistry,Gibbs Energy and Cell Potential,77,ADEQUATE,76,0,1,NONE
+Chemistry,Electrochemistry,Nernst Equation and Concentration Cells,67,ADEQUATE,67,0,0,NONE
+Chemistry,Equilibrium,Buffer Solutions and Buffer Capacity,58,ADEQUATE,58,1,0,NONE
+Chemistry,Equilibrium,Degree of Dissociation and Vapour Density,91,ADEQUATE,91,0,0,NONE
+Chemistry,Equilibrium,"Law of Mass Action and Equilibrium Constants (Kp, Kc)",294,HIGH_VOLUME,292,3,2,NONE
+Chemistry,Equilibrium,Le Chatelier Principle,58,ADEQUATE,57,0,1,NONE
+Chemistry,Equilibrium,"pH Calculations, Polyprotic Acids and Common Ion Effect",59,ADEQUATE,59,1,0,NONE
+Chemistry,Equilibrium,Salt Hydrolysis,58,ADEQUATE,58,1,0,NONE
+Chemistry,Equilibrium,Solubility Product (Ksp) and Precipitation,59,ADEQUATE,59,1,0,NONE
+Chemistry,Hydrocarbons,"Alkanes: Conformations, Preparation and Free Radical Halogenation",193,HIGH_VOLUME,193,0,0,NONE
+Chemistry,Hydrocarbons,"Alkenes: Preparation, Electrophilic Addition and Markovnikov/Anti-Markovnikov Rules",117,HIGH_VOLUME,117,0,0,NONE
+Chemistry,Hydrocarbons,"Alkynes: Acidic Character, Preparation and Reactions",59,ADEQUATE,59,0,0,NONE
+Chemistry,Hydrocarbons,Electrophilic Aromatic Substitution and Directive Influence in Benzene,58,ADEQUATE,58,0,0,NONE
+Chemistry,Hydrocarbons,Ozonolysis and Oxidation of Alkenes,59,ADEQUATE,59,0,0,NONE
+Chemistry,Organic Chemistry: Some Basic Principles and Techniques,Acidic and Basic Strength in Organic Compounds,59,ADEQUATE,59,1,0,NONE
+Chemistry,Organic Chemistry: Some Basic Principles and Techniques,Classification and IUPAC Nomenclature of Organic Compounds,60,ADEQUATE,60,3,0,NONE
+Chemistry,Organic Chemistry: Some Basic Principles and Techniques,"Electronic Effects (Inductive, Resonance, Hyperconjugation, Electromeric)",116,HIGH_VOLUME,116,2,0,NONE
+Chemistry,Organic Chemistry: Some Basic Principles and Techniques,"Nucleophiles, Electrophiles and Types of Organic Reactions",249,HIGH_VOLUME,249,2,0,NONE
+Chemistry,Organic Chemistry: Some Basic Principles and Techniques,"Reactive Intermediates (Carbocations, Carbanions, Free Radicals)",101,HIGH_VOLUME,101,1,0,NONE
+Chemistry,Organic Chemistry: Some Basic Principles and Techniques,"Structural and Stereoisomerism (Geometrical, Optical, Tautomerism)",83,ADEQUATE,83,4,0,NONE
+Chemistry,Organic Compounds Containing Halogens,"Elimination Reactions (E1, E2 and Saytzeff Rule)",58,ADEQUATE,58,0,0,NONE
+Chemistry,Organic Compounds Containing Halogens,Nucleophilic Substitution in Haloarenes and Polyhalogen Compounds,116,HIGH_VOLUME,116,0,0,NONE
+Chemistry,Organic Compounds Containing Halogens,Nucleophilic Substitution Reactions (SN1 and SN2) and Stereochemistry,266,HIGH_VOLUME,266,0,0,NONE
+Chemistry,Organic Compounds Containing Nitrogen,Basicity of Amines (Gas Phase vs Aqueous Phase),58,ADEQUATE,58,0,0,NONE
+Chemistry,Organic Compounds Containing Nitrogen,Diazonium Salts and Coupling Reactions,136,HIGH_VOLUME,136,0,0,NONE
+Chemistry,Organic Compounds Containing Nitrogen,"Nitro Compounds, Cyanides and Isocyanides",116,HIGH_VOLUME,116,1,0,NONE
+Chemistry,Organic Compounds Containing Nitrogen,"Preparation of Amines (Reduction, Gabriel Phthalimide, Hoffmann Bromamide)",116,HIGH_VOLUME,116,1,0,NONE
+Chemistry,Organic Compounds Containing Oxygen,"Alcohols: Preparation, Properties and Distinction Tests (Lucas, Victor Meyer)",131,HIGH_VOLUME,131,0,0,NONE
+Chemistry,Organic Compounds Containing Oxygen,Aldehydes and Ketones: Nucleophilic Addition Reactions,145,HIGH_VOLUME,145,0,0,NONE
+Chemistry,Organic Compounds Containing Oxygen,Aldol and Cannizzaro Reactions,61,ADEQUATE,61,0,0,NONE
+Chemistry,Organic Compounds Containing Oxygen,"Carboxylic Acids: Preparation, Acidity and Reactions",116,HIGH_VOLUME,116,0,0,NONE
+Chemistry,Organic Compounds Containing Oxygen,Ethers: Preparation and Cleavage with HI,72,ADEQUATE,72,1,0,NONE
+Chemistry,Organic Compounds Containing Oxygen,Phenols: Acidity and Electrophilic Substitution Reactions,141,HIGH_VOLUME,141,0,0,NONE
+Chemistry,Organic Compounds Containing Oxygen,"Reduction and Oxidation of Carbonyls (Tollens, Fehling, Clemmensen, Wolff-Kishner)",6,VERY_LOW,6,0,0,HIGH
+Chemistry,Organic Name Reactions,Aldol Condensation,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Balz-Schiemann Reaction,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Beckmann Rearrangement,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Benzilic Acid Rearrangement,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Cannizzaro Reaction,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Carbylamine Reaction,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Clemmensen Reduction,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Coupling Reaction,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Curtius Rearrangement,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Diazotization Reaction,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Diels-Alder Reaction,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Etard Reaction,45,ADEQUATE,45,1,0,NONE
+Chemistry,Organic Name Reactions,Favorskii Rearrangement,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Finkelstein Reaction,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Fittig Reaction,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Friedel-Crafts Acylation,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Friedel-Crafts Alkylation,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Gabriel Phthalimide Synthesis,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Gattermann Reaction,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Haloform Reaction,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Hell-Volhard-Zelinsky (HVZ) Reaction,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Hinsberg Test,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Hoffmann Bromamide Degradation,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Hofmann-Martius Rearrangement,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Knoevenagel Condensation,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Kolbe's Reaction,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Meerwein-Ponndorf-Verley Reduction,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Michael Addition,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Oppenauer Oxidation,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Perkin Reaction,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Pinacol-Pinacolone Rearrangement,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Reformatsky Reaction,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Reimer-Tiemann Reaction,45,ADEQUATE,44,0,1,NONE
+Chemistry,Organic Name Reactions,Rosenmund Reduction,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Sandmeyer Reaction,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Schmidt Reaction,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Stephen Reaction,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Swarts Reaction,46,ADEQUATE,46,0,0,NONE
+Chemistry,Organic Name Reactions,Williamson Ether Synthesis,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Wolff-Kishner Reduction,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Wurtz Reaction,45,ADEQUATE,45,0,0,NONE
+Chemistry,Organic Name Reactions,Wurtz-Fittig Reaction,45,ADEQUATE,45,0,0,NONE
+Chemistry,P-Block Elements,"Group 13 (Boron Family: Borax, Boric Acid, Diborane)",135,HIGH_VOLUME,135,0,0,NONE
+Chemistry,P-Block Elements,"Group 14 (Carbon Family: Allotropes, Silicones, Silicates, Zeolites)",83,ADEQUATE,83,1,0,NONE
+Chemistry,P-Block Elements,"Group 15 (Nitrogen Family: Ammonia, Nitric Acid, Oxides, Phosphorus)",354,HIGH_VOLUME,354,7,0,NONE
+Chemistry,P-Block Elements,"Group 16 (Oxygen Family: Dioxygen, Ozone, Sulfur Allotropes, Sulfuric Acid)",78,ADEQUATE,78,0,0,NONE
+Chemistry,P-Block Elements,"Group 17 (Halogens: Chlorine, HCl, Interhalogens, Oxoacids)",141,HIGH_VOLUME,141,1,0,NONE
+Chemistry,P-Block Elements,Group 18 (Noble Gases: Xenon Fluorides and Oxides),65,ADEQUATE,65,0,0,NONE
+Chemistry,Principles Related to Practical Chemistry,Functional Group Detection Tests in Organic Compounds,47,ADEQUATE,47,0,0,NONE
+Chemistry,Principles Related to Practical Chemistry,Preparation of Inorganic and Organic Compounds,58,ADEQUATE,58,0,0,NONE
+Chemistry,Principles Related to Practical Chemistry,Qualitative Salt Analysis (Cation and Anion Systematic Detection),159,HIGH_VOLUME,159,0,0,NONE
+Chemistry,Principles Related to Practical Chemistry,Volumetric Titration (Acid-Base and Redox Titrations),59,ADEQUATE,59,0,0,NONE
+Chemistry,Purification and Characterisation of Organic Compounds,Empirical and Molecular Formula Determination from Analysis,58,ADEQUATE,58,0,0,NONE
+Chemistry,Purification and Characterisation of Organic Compounds,"Purification Methods (Crystallisation, Sublimation, Distillation, Chromatography)",119,HIGH_VOLUME,119,1,0,NONE
+Chemistry,Purification and Characterisation of Organic Compounds,Qualitative Analysis of Elements (Lassaigne Test),117,HIGH_VOLUME,117,0,0,NONE
+Chemistry,Purification and Characterisation of Organic Compounds,"Quantitative Estimation (C, H, N Dumas & Kjeldahl, Halogens, S, P)",63,ADEQUATE,63,0,0,NONE
+Chemistry,Redox Reactions,Balancing Redox Reactions,71,ADEQUATE,71,0,0,NONE
+Chemistry,Redox Reactions,Oxidation Number and Types of Redox Reactions,137,HIGH_VOLUME,136,0,1,NONE
+Chemistry,Redox Reactions,Redox Stoichiometry and Equivalent Concept,54,ADEQUATE,54,0,0,NONE
+Chemistry,Solid State,Classification of Solids and Crystal Lattices,20,MODERATE,20,19,0,LOW
+Chemistry,Solutions,"Colligative Properties (RLVP, Elevation in BP, Depression in FP, Osmotic Pressure)",216,HIGH_VOLUME,216,1,0,NONE
+Chemistry,Solutions,Concentration of Solutions and Solubility,122,HIGH_VOLUME,122,1,0,NONE
+Chemistry,Solutions,Henry Law and Vapour Pressure,83,ADEQUATE,83,0,0,NONE
+Chemistry,Solutions,Ideal and Non-Ideal Solutions (Azeotropes),94,ADEQUATE,94,0,0,NONE
+Chemistry,Solutions,Raoult Law,103,HIGH_VOLUME,103,0,0,NONE
+Chemistry,Solutions,Van t Hoff Factor and Abnormal Molar Mass,180,HIGH_VOLUME,180,0,0,NONE
+Chemistry,Some Basic Concepts in Chemistry,"Concentration Terms (Molarity, Molality, Mole Fraction)",58,ADEQUATE,58,0,0,NONE
+Chemistry,Some Basic Concepts in Chemistry,Empirical and Molecular Formula,51,ADEQUATE,51,0,0,NONE
+Chemistry,Some Basic Concepts in Chemistry,Laws of Chemical Combination,46,ADEQUATE,46,0,0,NONE
+Chemistry,Some Basic Concepts in Chemistry,Limiting Reagent and Percentage Yield,46,ADEQUATE,46,0,0,NONE
+Chemistry,Some Basic Concepts in Chemistry,"Mole Concept, Atomic & Molar Mass",359,HIGH_VOLUME,359,0,0,NONE
+Chemistry,Some Basic Concepts in Chemistry,Stoichiometry and Stoichiometric Calculations,59,ADEQUATE,59,0,0,NONE
+Chemistry,States of Matter,Ideal Gas Equation and Dalton Law of Partial Pressures,20,MODERATE,20,19,0,LOW
+Chemistry,Surface Chemistry,"Adsorption (Physisorption, Chemisorption and Freundlich Isotherm)",20,MODERATE,20,19,0,LOW
+English Proficiency,Grammar,Applied Usage,246,HIGH_VOLUME,246,0,0,NONE
+English Proficiency,Grammar,Grammar Essentials,25,MODERATE,25,0,0,LOW
+English Proficiency,Grammar,Prepositional & Verbal Concord,25,MODERATE,25,0,0,LOW
+English Proficiency,Reading Comprehension,Short passages,20,MODERATE,20,19,0,LOW
+English Proficiency,Sentence Skills,Para Jumbles,2,CRITICALLY_LOW,2,0,0,CRITICAL
+English Proficiency,Sentence Skills,Phrase Replacement,10,LOW,10,0,0,MEDIUM
+English Proficiency,Sentence Skills,Sentence Correction,10,LOW,10,0,0,MEDIUM
+English Proficiency,Vocabulary,Academic Vocabulary,492,HIGH_VOLUME,492,0,0,NONE
+English Proficiency,Vocabulary,Applied Idioms,10,LOW,10,0,0,MEDIUM
+English Proficiency,Vocabulary,Contextual Definitions,20,MODERATE,20,0,0,LOW
+English Proficiency,Vocabulary,Contextual Vocabulary,60,ADEQUATE,60,0,0,NONE
+English Proficiency,Vocabulary,Definitive Expressions,20,MODERATE,20,0,0,LOW
+English Proficiency,Vocabulary,Direct Synonyms,60,ADEQUATE,60,0,0,NONE
+English Proficiency,Vocabulary,Idiomatic Expressions,10,LOW,10,0,0,MEDIUM
+English Proficiency,Vocabulary,Opposites in Context,60,ADEQUATE,60,0,0,NONE
+Logical Reasoning,Analytical Reasoning,Symbolic Operators,351,HIGH_VOLUME,351,0,0,NONE
+Logical Reasoning,Non-Verbal & Pattern Reasoning,Alphabet Sequences,100,HIGH_VOLUME,100,0,0,NONE
+Logical Reasoning,Non-Verbal & Pattern Reasoning,Grid Number Puzzles,351,HIGH_VOLUME,351,0,0,NONE
+Logical Reasoning,Non-Verbal & Pattern Reasoning,Multiplicative Sequences,70,ADEQUATE,70,0,0,NONE
+Logical Reasoning,Non-Verbal & Pattern Reasoning,Power Sequences,70,ADEQUATE,70,0,0,NONE
+Logical Reasoning,Non-Verbal & Pattern Reasoning,Progressive Differences,70,ADEQUATE,70,0,0,NONE
+Logical Reasoning,Non-Verbal Reasoning,Arrangement,20,MODERATE,20,19,0,LOW
+Logical Reasoning,Non-Verbal Reasoning,Figure-based reasoning,20,MODERATE,20,19,0,LOW
+Logical Reasoning,Non-Verbal Reasoning,Letter series,20,MODERATE,20,19,0,LOW
+Logical Reasoning,Non-Verbal Reasoning,Matrix/pattern problems,20,MODERATE,20,19,0,LOW
+Logical Reasoning,Non-Verbal Reasoning,Missing number,20,MODERATE,20,19,0,LOW
+Logical Reasoning,Non-Verbal Reasoning,Mixed series,20,MODERATE,20,19,0,LOW
+Logical Reasoning,Non-Verbal Reasoning,Number series,20,MODERATE,20,19,0,LOW
+Logical Reasoning,Non-Verbal Reasoning,Odd one out,20,MODERATE,20,19,0,LOW
+Logical Reasoning,Non-Verbal Reasoning,Pattern recognition,20,MODERATE,20,19,0,LOW
+Logical Reasoning,Verbal Reasoning,Conceptual Relations,10,LOW,10,0,0,MEDIUM
+Logical Reasoning,Verbal Reasoning,Family Tree Deduction,4,CRITICALLY_LOW,4,0,0,CRITICAL
+Logical Reasoning,Verbal Reasoning,Scientific Analogy,10,LOW,10,0,0,MEDIUM
+Logical Reasoning,Verbal Reasoning,Spatial Displacement,4,CRITICALLY_LOW,4,0,0,CRITICAL
+Logical Reasoning,Verbal Reasoning,Statement-based Relations,4,CRITICALLY_LOW,4,0,0,CRITICAL
+Logical Reasoning,Verbal Reasoning,Syllogisms,3,CRITICALLY_LOW,3,0,0,CRITICAL
+Logical Reasoning,Verbal Reasoning,Vector Navigation,4,CRITICALLY_LOW,4,0,0,CRITICAL
+Mathematics,3D Geometry,"Angle Between Lines, Distance Between Parallel and Skew Lines (Foot/Image of Point)",113,HIGH_VOLUME,113,0,0,NONE
+Mathematics,3D Geometry,Direction Cosines and Direction Ratios,58,ADEQUATE,58,0,0,NONE
+Mathematics,3D Geometry,"Planes: Equation of a Plane, Angle, Distance from Point and Intersection of Planes",50,ADEQUATE,50,0,0,NONE
+Mathematics,3D Geometry,Vector and Cartesian Equations of Lines in Space,62,ADEQUATE,62,2,0,NONE
+Mathematics,Application of Derivatives,Increasing/Decreasing Functions and Monotonicity,93,ADEQUATE,92,1,1,NONE
+Mathematics,Application of Derivatives,"Maxima, Minima, Optimization, Concavity and Points of Inflection",155,HIGH_VOLUME,154,0,1,NONE
+Mathematics,Application of Derivatives,Rate of Change,51,ADEQUATE,51,0,0,NONE
+Mathematics,Areas,"Area Between Two Curves (Lines, Parabolas, Circles)",64,ADEQUATE,63,0,1,NONE
+Mathematics,Areas,Area Under a Curve (Horizontal Strips and x = f(y)),98,ADEQUATE,97,0,1,NONE
+Mathematics,Areas,Symmetrical Areas and Piecewise Integration,67,ADEQUATE,65,2,2,NONE
+Mathematics,Binomial Theorem,Binomial Identities and Sum of Coefficients,62,ADEQUATE,62,0,0,NONE
+Mathematics,Binomial Theorem,Coefficient Estimation and Multinomial Theorem,122,HIGH_VOLUME,122,2,0,NONE
+Mathematics,Binomial Theorem,Divisibility and Remainder Problems,42,MODERATE,42,4,0,LOW
+Mathematics,Binomial Theorem,"General Term, Middle Term and Greatest Term",186,HIGH_VOLUME,185,0,1,NONE
+Mathematics,Circles,"Position of Point/Line, Chord of Contact, Midpoint Chord and Director Circle",96,ADEQUATE,96,0,0,NONE
+Mathematics,Circles,"Standard, General, Parametric Equations and Circle Through Three Points",207,HIGH_VOLUME,202,0,5,NONE
+Mathematics,Complex Numbers,Algebra of Complex Numbers and Conjugates,41,MODERATE,40,0,1,LOW
+Mathematics,Complex Numbers,"Argand Plane, Modulus and Argument",129,HIGH_VOLUME,124,0,5,NONE
+Mathematics,Complex Numbers,Cube Roots and nth Roots of Unity (De Moivre Theorem),53,ADEQUATE,49,1,4,NONE
+Mathematics,Complex Numbers,Euler Form and Rotation of Complex Numbers,63,ADEQUATE,62,0,1,NONE
+Mathematics,Complex Numbers,Geometry in Complex Plane,60,ADEQUATE,60,0,0,NONE
+Mathematics,Complex Numbers,Square Roots and Triangle Inequality,104,HIGH_VOLUME,102,0,2,NONE
+Mathematics,Conic Sections,Chord of Contact and Chord with Given Midpoint,53,ADEQUATE,53,1,0,NONE
+Mathematics,Conic Sections,Ellipse (Standard Forms and Properties),52,ADEQUATE,52,0,0,NONE
+Mathematics,Conic Sections,"Focus, Directrix and Eccentricity of Conics",85,ADEQUATE,85,0,0,NONE
+Mathematics,Conic Sections,"Hyperbola (Standard Forms, Rectangular Hyperbola and Asymptotes)",94,ADEQUATE,94,0,0,NONE
+Mathematics,Conic Sections,Parabola (Standard Forms and Properties),51,ADEQUATE,50,0,1,NONE
+Mathematics,Conic Sections,"Parametric Equations, Tangents, Normals and Condition of Tangency",41,MODERATE,40,1,1,LOW
+Mathematics,Differential Equations,Homogeneous Differential Equations,53,ADEQUATE,52,0,1,NONE
+Mathematics,Differential Equations,"Linear, Exact and Bernoulli Differential Equations (Integrating Factors)",103,HIGH_VOLUME,103,0,0,NONE
+Mathematics,Differential Equations,"Order, Degree and Formation of Differential Equations",94,ADEQUATE,94,0,0,NONE
+Mathematics,Differential Equations,Variable Separable Method,52,ADEQUATE,52,0,0,NONE
+Mathematics,Integrals,Definite Integrals and Their Properties (Fundamental Theorem of Calculus),196,HIGH_VOLUME,181,2,15,NONE
+Mathematics,Integrals,"Indefinite Integration (Substitution, Parts, Partial Fractions, Algebraic/Trigonometric/Irrational)",136,HIGH_VOLUME,136,3,0,NONE
+Mathematics,Integrals,Leibniz Rule and Definite Integral as Limit of a Sum,68,ADEQUATE,67,1,1,NONE
+Mathematics,Inverse Trigonometric Functions,"Domain, Range, Graphs and Principal Values",110,HIGH_VOLUME,103,0,7,NONE
+Mathematics,Inverse Trigonometric Functions,Equations Involving Inverse Trigonometric Functions,52,ADEQUATE,52,0,0,NONE
+Mathematics,Inverse Trigonometric Functions,Properties and Inter-Conversion of Inverse Trigonometric Functions,76,ADEQUATE,69,2,7,NONE
+Mathematics,Inverse Trigonometric Functions,Sum and Difference Formulas,67,ADEQUATE,59,6,8,NONE
+Mathematics,"Limits, Continuity and Differentiability",Continuity,58,ADEQUATE,56,0,2,NONE
+Mathematics,"Limits, Continuity and Differentiability",Differentiability,67,ADEQUATE,67,0,0,NONE
+Mathematics,"Limits, Continuity and Differentiability","Differentiation Rules (Implicit, Parametric, Logarithmic, Inverse and Higher-Order)",52,ADEQUATE,52,0,0,NONE
+Mathematics,"Limits, Continuity and Differentiability","Standard Limits, Indeterminate Forms, L Hospital Rule, Series Expansion and Sandwich Theorem",103,HIGH_VOLUME,96,3,7,NONE
+Mathematics,Matrices and Determinants,Adjoint and Inverse of a Matrix,60,ADEQUATE,60,0,0,NONE
+Mathematics,Matrices and Determinants,Cayley-Hamilton Theorem and Characteristic Equation,53,ADEQUATE,53,0,0,NONE
+Mathematics,Matrices and Determinants,"Determinant Properties, Area of Triangle and Collinearity",67,ADEQUATE,66,0,1,NONE
+Mathematics,Matrices and Determinants,"System of Linear Equations (Consistency, Rank, Solution and Cramer Rule)",156,HIGH_VOLUME,155,0,1,NONE
+Mathematics,Matrices and Determinants,"Types of Matrices (Symmetric, Skew-Symmetric, Orthogonal)",102,HIGH_VOLUME,102,0,0,NONE
+Mathematics,Permutations and Combinations,Combinations and Geometrical Applications of P&C,59,ADEQUATE,59,0,0,NONE
+Mathematics,Permutations and Combinations,Derangements and Grid Problems,50,ADEQUATE,50,0,0,NONE
+Mathematics,Permutations and Combinations,Division into Groups and Distribution Problems,52,ADEQUATE,52,0,0,NONE
+Mathematics,Permutations and Combinations,Fundamental Principles and Linear Permutations,133,HIGH_VOLUME,133,0,0,NONE
+Mathematics,Permutations and Combinations,Permutations of Objects Not All Distinct and Circular Permutations,119,HIGH_VOLUME,119,0,0,NONE
+Mathematics,Probability,"Bernoulli Trials, Binomial Distribution and Geometric Probability",67,ADEQUATE,67,0,0,NONE
+Mathematics,Probability,"Conditional Probability, Multiplication Theorem and Independent Events",120,HIGH_VOLUME,120,0,0,NONE
+Mathematics,Probability,"Probability Distribution, Random Variables, Expectation and Variance",94,ADEQUATE,94,0,0,NONE
+Mathematics,Probability,Total Probability Theorem and Bayes Theorem,112,HIGH_VOLUME,112,0,0,NONE
+Mathematics,Quadratic Equations,Common Roots and Transformation of Equations,66,ADEQUATE,66,1,0,NONE
+Mathematics,Quadratic Equations,Discriminant and Nature of Roots,138,HIGH_VOLUME,138,0,0,NONE
+Mathematics,Quadratic Equations,Location of Roots,67,ADEQUATE,67,1,0,NONE
+Mathematics,Quadratic Equations,"Maximum, Minimum Values and Quadratic Inequalities",105,HIGH_VOLUME,105,0,0,NONE
+Mathematics,Quadratic Equations,"Roots of Polynomials, Identity vs Equation and Descartes Rule of Signs",52,ADEQUATE,52,0,0,NONE
+Mathematics,Quadratic Equations,Sum and Product of Roots (Symmetric Functions),52,ADEQUATE,52,0,0,NONE
+Mathematics,Sequences and Series,"AM, GM, HM Insertion and Inequalities",62,ADEQUATE,62,0,0,NONE
+Mathematics,Sequences and Series,Geometric Progression (GP) and Infinite Geometric Series,179,HIGH_VOLUME,177,0,2,NONE
+Mathematics,Sequences and Series,Harmonic Progression (HP) and Harmonic Mean,76,ADEQUATE,76,0,0,NONE
+Mathematics,Sequences and Series,Special Series and Method of Differences,53,ADEQUATE,52,1,1,NONE
+Mathematics,"Sets, Relations, and Functions","Functions (Domain, Codomain and Range)",108,HIGH_VOLUME,106,1,2,NONE
+Mathematics,"Sets, Relations, and Functions","Logarithmic, Exponential, Modulus and Greatest Integer Functions",41,MODERATE,40,0,1,LOW
+Mathematics,"Sets, Relations, and Functions",Set Operations,60,ADEQUATE,58,0,2,NONE
+Mathematics,"Sets, Relations, and Functions","Sets, Subsets, Power Set and Venn Diagrams",62,ADEQUATE,61,0,1,NONE
+Mathematics,"Sets, Relations, and Functions",Types of Functions and Inverse of a Function,110,HIGH_VOLUME,110,0,0,NONE
+Mathematics,"Sets, Relations, and Functions","Types of Relations (Reflexive, Symmetric, Transitive, Equivalence)",69,ADEQUATE,69,0,0,NONE
+Mathematics,Statistics,"Change of Origin/Scale, Combined Mean and Combined Variance",53,ADEQUATE,53,0,0,NONE
+Mathematics,Statistics,Grouped Frequency Distributions and Coefficient of Variation,51,ADEQUATE,51,0,0,NONE
+Mathematics,Statistics,Mean Deviation,68,ADEQUATE,68,0,0,NONE
+Mathematics,Statistics,"Mean, Median and Mode",62,ADEQUATE,62,0,0,NONE
+Mathematics,Statistics,Variance and Standard Deviation,120,HIGH_VOLUME,120,0,0,NONE
+Mathematics,Straight Lines,"Angle Between Lines, Perpendicular Distance and Distance Between Parallel Lines",163,HIGH_VOLUME,162,0,1,NONE
+Mathematics,Straight Lines,"Cartesian and Polar Coordinate Systems, Distance and Section Formulas",57,ADEQUATE,57,0,0,NONE
+Mathematics,Straight Lines,"Centers of Triangle (Centroid, Orthocenter, Circumcenter, Incenter)",53,ADEQUATE,53,0,0,NONE
+Mathematics,Straight Lines,"Concurrent Lines, Family of Lines and Angular Bisectors",104,HIGH_VOLUME,104,0,0,NONE
+Mathematics,Straight Lines,"Equations of Straight Lines (Slope, Intercept and Normal Forms)",52,ADEQUATE,52,0,0,NONE
+Mathematics,Trigonometric Identities,"Compound Angles, Multiple/Submultiple Angles and Sum/Product Formulas",88,ADEQUATE,86,2,2,NONE
+Mathematics,Trigonometric Identities,Maximum and Minimum Values of Trigonometric Expressions,50,ADEQUATE,50,1,0,NONE
+Mathematics,Trigonometric Identities,Trigonometric Equations and General Solutions,51,ADEQUATE,50,1,1,NONE
+Mathematics,Trigonometric Identities,"Trigonometric Ratios, Fundamental Identities and Allied Angles",41,MODERATE,41,1,0,LOW
+Mathematics,Vectors,"Position Vectors, Vector Addition and Unit Vectors",94,ADEQUATE,92,0,2,NONE
+Mathematics,Vectors,Scalar (Dot) Product and Projection of Vectors,50,ADEQUATE,50,1,0,NONE
+Mathematics,Vectors,Scalar and Vector Triple Products,33,MODERATE,33,2,0,LOW
+Mathematics,Vectors,Section Formula and Linear Combinations (Collinearity and Coplanarity),50,ADEQUATE,50,1,0,NONE
+Mathematics,Vectors,Vector (Cross) Product and Geometrical Applications,69,ADEQUATE,69,0,0,NONE
+Physics,Atoms and Nuclei,Atomic Models and Rutherford Scattering,225,HIGH_VOLUME,224,0,1,NONE
+Physics,Atoms and Nuclei,"Bohr Quantization Model, Hydrogen Spectrum and Rydberg Formula",235,HIGH_VOLUME,235,0,0,NONE
+Physics,Atoms and Nuclei,"Nuclear Reactions, Fission and Fusion",227,HIGH_VOLUME,225,0,2,NONE
+Physics,Atoms and Nuclei,"Nuclear Size, Mass Defect, Nuclear Force and Binding Energy",228,HIGH_VOLUME,228,0,0,NONE
+Physics,Atoms and Nuclei,"Radioactivity (Alpha, Beta, Gamma Decay, Half-Life and Mean Life)",46,ADEQUATE,43,0,3,NONE
+Physics,Current Electricity,Electrical Energy and Power,115,HIGH_VOLUME,115,0,0,NONE
+Physics,Current Electricity,Kirchhoff Laws,113,HIGH_VOLUME,113,0,0,NONE
+Physics,Current Electricity,"Ohm Law, Drift Velocity, Mobility and Resistivity",368,HIGH_VOLUME,367,0,1,NONE
+Physics,Current Electricity,"Series and Parallel Combination of Resistors and Cells (EMF, Internal Resistance)",115,HIGH_VOLUME,115,0,0,NONE
+Physics,Current Electricity,Wheatstone Bridge and Meter Bridge,230,HIGH_VOLUME,230,0,0,NONE
+Physics,Dual Nature of Radiation and Matter,de Broglie Wavelength and Wave-Particle Duality,223,HIGH_VOLUME,220,0,3,NONE
+Physics,Dual Nature of Radiation and Matter,Photoelectric Effect and Einstein Photoelectric Equation (Work Function),368,HIGH_VOLUME,368,0,0,NONE
+Physics,Electromagnetic Induction and Alternating Currents,AC Circuits and RMS Values,373,HIGH_VOLUME,373,0,0,NONE
+Physics,Electromagnetic Induction and Alternating Currents,Faraday Law and Lenz Law,227,HIGH_VOLUME,227,0,0,NONE
+Physics,Electromagnetic Induction and Alternating Currents,LC Oscillations,114,HIGH_VOLUME,113,0,1,NONE
+Physics,Electromagnetic Induction and Alternating Currents,Motional EMF and Eddy Currents,46,ADEQUATE,46,0,0,NONE
+Physics,Electromagnetic Induction and Alternating Currents,Self-Inductance and Mutual Inductance,115,HIGH_VOLUME,114,0,1,NONE
+Physics,Electromagnetic Induction and Alternating Currents,"Series LCR Circuits, Impedance, Resonance and Q-Factor",48,ADEQUATE,45,1,3,NONE
+Physics,Electromagnetic Induction and Alternating Currents,Transformers and AC Generators,114,HIGH_VOLUME,114,0,0,NONE
+Physics,Electromagnetic Waves,Displacement Current,136,HIGH_VOLUME,135,0,1,NONE
+Physics,Electromagnetic Waves,Electromagnetic Spectrum,136,HIGH_VOLUME,136,0,0,NONE
+Physics,Electromagnetic Waves,Energy Density and Poynting Vector,124,HIGH_VOLUME,124,0,0,NONE
+Physics,Electromagnetic Waves,Transverse Nature of Electromagnetic Waves,125,HIGH_VOLUME,124,1,1,NONE
+Physics,Electronic Devices,"Energy Bands, Intrinsic and Extrinsic Semiconductors",138,HIGH_VOLUME,138,0,0,NONE
+Physics,Electronic Devices,Logic Gates,69,ADEQUATE,69,0,0,NONE
+Physics,Electronic Devices,p-n Junction (Forward/Reverse Biasing and I-V Characteristics),69,ADEQUATE,69,0,0,NONE
+Physics,Electronic Devices,Rectifiers,46,ADEQUATE,46,1,0,NONE
+Physics,Electronic Devices,"Special Purpose Diodes (Zener Diode, Solar Cells, Photodiodes, LEDs)",137,HIGH_VOLUME,137,0,0,NONE
+Physics,Electronic Devices,Transistors (Retained PYQ Content),46,ADEQUATE,45,0,1,NONE
+Physics,Electrostatics,"Capacitors, Combination of Capacitors and Energy Stored",372,HIGH_VOLUME,372,0,0,NONE
+Physics,Electrostatics,Coulomb Law and Electric Field,119,HIGH_VOLUME,119,0,0,NONE
+Physics,Electrostatics,Dielectrics in Capacitors,114,HIGH_VOLUME,113,0,1,NONE
+Physics,Electrostatics,Electric Dipole and Dipole Moment,116,HIGH_VOLUME,116,0,0,NONE
+Physics,Electrostatics,Electric Flux and Gauss Law,230,HIGH_VOLUME,229,0,1,NONE
+Physics,Electrostatics,"Electric Potential, Equipotential Surfaces and Potential Energy",236,HIGH_VOLUME,236,0,0,NONE
+Physics,Experimental Skills,Focal Length of Concave Mirror and Convex Lens,66,ADEQUATE,66,0,0,NONE
+Physics,Experimental Skills,"Ohm Law, Metre Bridge and Galvanometer Resistance/Figure of Merit",118,HIGH_VOLUME,118,0,0,NONE
+Physics,Experimental Skills,Simple Pendulum and Metre Scale (Principle of Moments),65,ADEQUATE,65,0,0,NONE
+Physics,Experimental Skills,Vernier Calipers and Screw Gauge,221,HIGH_VOLUME,221,0,0,NONE
+Physics,Gravitation,"Acceleration Due to Gravity and Variation (Height, Depth, Latitude)",119,HIGH_VOLUME,118,0,1,NONE
+Physics,Gravitation,Escape Velocity and Orbital Velocity,233,HIGH_VOLUME,233,0,0,NONE
+Physics,Gravitation,Gravitational Field Intensity and Potential,48,ADEQUATE,48,3,0,NONE
+Physics,Gravitation,Gravitational Potential Energy,116,HIGH_VOLUME,115,0,1,NONE
+Physics,Gravitation,Kepler Laws of Planetary Motion,121,HIGH_VOLUME,120,0,1,NONE
+Physics,Gravitation,Newton Law of Gravitation,115,HIGH_VOLUME,115,0,0,NONE
+Physics,Kinematics,Calculus-Based Kinematics,46,ADEQUATE,46,0,0,NONE
+Physics,Kinematics,Motion Under Gravity,47,ADEQUATE,47,0,0,NONE
+Physics,Kinematics,Position-Time and Velocity-Time Graphs,116,HIGH_VOLUME,115,0,1,NONE
+Physics,Kinematics,Projectile Motion,266,HIGH_VOLUME,265,0,1,NONE
+Physics,Kinematics,"Relative Velocity, River-Boat and Rain-Man Problems",118,HIGH_VOLUME,118,0,0,NONE
+Physics,Kinematics,Uniform Circular Motion,116,HIGH_VOLUME,115,0,1,NONE
+Physics,Kinematics,Uniformly Accelerated Motion and Equations of Motion,122,HIGH_VOLUME,122,0,0,NONE
+Physics,Kinematics,Vectors and Motion in a Plane,314,HIGH_VOLUME,314,0,0,NONE
+Physics,Kinetic Theory of Gases,Degrees of Freedom and Equipartition of Energy,265,HIGH_VOLUME,262,0,3,NONE
+Physics,Kinetic Theory of Gases,Equation of State of Ideal Gas,135,HIGH_VOLUME,134,0,1,NONE
+Physics,Kinetic Theory of Gases,Kinetic Interpretation of Temperature and Pressure,134,HIGH_VOLUME,133,0,1,NONE
+Physics,Kinetic Theory of Gases,Mean Free Path,134,HIGH_VOLUME,131,0,3,NONE
+Physics,Kinetic Theory of Gases,"RMS, Average and Most Probable Speeds",47,ADEQUATE,47,1,0,NONE
+Physics,Kinetic Theory of Gases,"Specific Heat Capacity of Monoatomic, Diatomic and Polyatomic Gases (Mixtures)",48,ADEQUATE,48,0,0,NONE
+Physics,Laws of Motion,Circular Motion on Level Roads and Banking of Roads,115,HIGH_VOLUME,114,0,1,NONE
+Physics,Laws of Motion,Connected Motion and Pulley Problems,120,HIGH_VOLUME,120,0,0,NONE
+Physics,Laws of Motion,Equilibrium of Concurrent Forces,113,HIGH_VOLUME,113,0,0,NONE
+Physics,Laws of Motion,Friction,118,HIGH_VOLUME,113,0,5,NONE
+Physics,Laws of Motion,Impulse and Conservation of Momentum,229,HIGH_VOLUME,229,0,0,NONE
+Physics,Laws of Motion,Newton Laws of Motion,140,HIGH_VOLUME,140,0,0,NONE
+Physics,Magnetic Effects of Current and Magnetism,Ampere Circuital Law,113,HIGH_VOLUME,113,0,0,NONE
+Physics,Magnetic Effects of Current and Magnetism,Biot-Savart Law and Magnetic Field Calculations,372,HIGH_VOLUME,371,0,1,NONE
+Physics,Magnetic Effects of Current and Magnetism,"Diamagnetism, Paramagnetism and Ferromagnetism",113,HIGH_VOLUME,112,0,1,NONE
+Physics,Magnetic Effects of Current and Magnetism,Force Between Parallel Currents and Torque on Current Loop,114,HIGH_VOLUME,114,0,0,NONE
+Physics,Magnetic Effects of Current and Magnetism,"Lorentz Force, Helical Paths and Velocity Selector",113,HIGH_VOLUME,112,0,1,NONE
+Physics,Magnetic Effects of Current and Magnetism,Magnetic Dipole Moment and Bar Magnet as Equivalent Solenoid,47,ADEQUATE,47,0,0,NONE
+Physics,Magnetic Effects of Current and Magnetism,Moving Coil Galvanometer (Conversion to Ammeter and Voltmeter),114,HIGH_VOLUME,114,0,0,NONE
+Physics,Mechanical Properties of Fluids,Excess Pressure in Drops/Bubbles and Capillarity,131,HIGH_VOLUME,131,11,0,NONE
+Physics,Mechanical Properties of Fluids,Fluid Pressure and Pascal Law,46,ADEQUATE,46,0,0,NONE
+Physics,Mechanical Properties of Fluids,"Surface Tension, Surface Energy and Angle of Contact",46,ADEQUATE,46,0,0,NONE
+Physics,Mechanical Properties of Fluids,Torricelli Theorem and Venturimeter,46,ADEQUATE,46,0,0,NONE
+Physics,Mechanical Properties of Fluids,"Viscosity, Stokes Law and Terminal Velocity",128,HIGH_VOLUME,128,6,0,NONE
+Physics,Mechanical Properties of Solids,Elastic Potential Energy,46,ADEQUATE,44,0,2,NONE
+Physics,Mechanical Properties of Solids,Elasticity and Hooke Law,47,ADEQUATE,46,1,1,NONE
+Physics,Mechanical Properties of Solids,"Young Modulus, Bulk Modulus and Shear Modulus",129,HIGH_VOLUME,128,11,1,NONE
+Physics,Optics,Combination of Lenses,115,HIGH_VOLUME,115,0,0,NONE
+Physics,Optics,Diffraction,115,HIGH_VOLUME,113,0,2,NONE
+Physics,Optics,Huygens Principle and Interference (YDSE),230,HIGH_VOLUME,228,0,2,NONE
+Physics,Optics,Optical Instruments (Microscope and Telescope),125,HIGH_VOLUME,125,0,0,NONE
+Physics,Optics,Polarization (Brewster Law and Malus Law),114,HIGH_VOLUME,113,0,1,NONE
+Physics,Optics,"Refraction at Spherical Surfaces, Lens Formula and Lens Maker Formula",117,HIGH_VOLUME,117,0,0,NONE
+Physics,Optics,"Refraction, Total Internal Reflection and Prisms",232,HIGH_VOLUME,228,0,4,NONE
+Physics,Oscillations and Waves,Simple Harmonic Motion (SHM) and Energy in SHM,272,HIGH_VOLUME,266,0,6,NONE
+Physics,Oscillations and Waves,Spring-Mass Combinations and Simple/Compound Pendulum,50,ADEQUATE,50,0,0,NONE
+Physics,Oscillations and Waves,Standing Waves in Strings and Organ Pipes,130,HIGH_VOLUME,128,0,2,NONE
+Physics,Oscillations and Waves,Superposition of Waves and Beats,258,HIGH_VOLUME,254,1,4,NONE
+Physics,Oscillations and Waves,Wave Motion and Transverse/Longitudinal Wave Speeds,123,HIGH_VOLUME,119,0,4,NONE
+Physics,System of Particles and Rotational Motion,Angular Momentum Conservation,114,HIGH_VOLUME,112,0,2,NONE
+Physics,System of Particles and Rotational Motion,Center of Mass and Motion of Center of Mass,115,HIGH_VOLUME,115,0,0,NONE
+Physics,System of Particles and Rotational Motion,Moment of Inertia and Parallel/Perpendicular Axes Theorems,371,HIGH_VOLUME,371,0,0,NONE
+Physics,System of Particles and Rotational Motion,Rolling Motion,46,ADEQUATE,45,0,1,NONE
+Physics,System of Particles and Rotational Motion,Torque and Equilibrium of Rigid Bodies (Toppling),117,HIGH_VOLUME,115,0,2,NONE
+Physics,Thermal Properties of Matter,"Blackbody Radiation, Stefan Law and Wien Displacement Law",128,HIGH_VOLUME,127,4,1,NONE
+Physics,Thermal Properties of Matter,Calorimetry and Change of State,128,HIGH_VOLUME,126,4,2,NONE
+Physics,Thermal Properties of Matter,Thermal Expansion,17,LOW,17,0,0,MEDIUM
+Physics,Thermodynamics,"Carnot Engine, Heat Engines and Refrigerators (Efficiency and COP)",49,ADEQUATE,49,1,0,NONE
+Physics,Thermodynamics,First Law of Thermodynamics and Specific Heat Capacities,46,ADEQUATE,44,0,2,NONE
+Physics,Thermodynamics,Thermal Equilibrium and Zeroth Law,271,HIGH_VOLUME,270,0,1,NONE
+Physics,Thermodynamics,"Thermodynamic Processes (Isothermal, Adiabatic, Isobaric, Isochoric, Polytropic)",402,HIGH_VOLUME,397,0,5,NONE
+Physics,Units and Measurements,Dimensional Analysis and Applications,176,HIGH_VOLUME,176,0,0,NONE
+Physics,Units and Measurements,Error Analysis,177,HIGH_VOLUME,177,0,0,NONE
+Physics,Units and Measurements,Least Count and Precision,169,HIGH_VOLUME,169,0,0,NONE
+Physics,Units and Measurements,Screw Gauge,7,VERY_LOW,7,0,0,HIGH
+Physics,Units and Measurements,Significant Figures,172,HIGH_VOLUME,171,1,1,NONE
+Physics,Units and Measurements,Units and Dimensions,227,HIGH_VOLUME,227,4,0,NONE
+Physics,Units and Measurements,Vernier Calipers,6,VERY_LOW,6,0,0,HIGH
+Physics,"Work, Energy and Power",Conservative Forces and Conservation of Mechanical Energy,181,HIGH_VOLUME,181,0,0,NONE
+Physics,"Work, Energy and Power","Elastic, Inelastic and Oblique Collisions (Coefficient of Restitution)",120,HIGH_VOLUME,119,0,1,NONE
+Physics,"Work, Energy and Power",Kinetic and Potential Energy,119,HIGH_VOLUME,119,0,0,NONE
+Physics,"Work, Energy and Power",Power,124,HIGH_VOLUME,123,2,1,NONE
+Physics,"Work, Energy and Power",Vertical Circular Motion,117,HIGH_VOLUME,116,0,1,NONE
+Physics,"Work, Energy and Power",Work Done by Constant and Variable Forces,48,ADEQUATE,48,0,0,NONE
+Physics,"Work, Energy and Power",Work-Energy Theorem,264,HIGH_VOLUME,264,0,0,NONE
+Zoology,Animal Kingdom,Basis of Animal Classification,202,HIGH_VOLUME,202,0,0,NONE
+Zoology,Animal Kingdom,"Chordata: Protochordata, Cyclostomata and Pisces",166,HIGH_VOLUME,166,0,0,NONE
+Zoology,Animal Kingdom,"Chordata: Tetrapoda (Amphibia, Reptilia, Aves and Mammalia)",232,HIGH_VOLUME,232,1,0,NONE
+Zoology,Animal Kingdom,Non-Chordates (Porifera to Hemichordata),180,HIGH_VOLUME,180,1,0,NONE
+Zoology,Biomolecules,Amino Acids and Proteins (Structure and Function),46,ADEQUATE,46,0,0,NONE
+Zoology,Biomolecules,Carbohydrates and Lipids,71,ADEQUATE,71,1,0,NONE
+Zoology,Biomolecules,Chemical Analysis of Living Tissues and Primary/Secondary Metabolites,10,LOW,10,0,0,MEDIUM
+Zoology,Biomolecules,"Enzymes (Nature, Mechanism, Factors, Classification and Cofactors)",146,HIGH_VOLUME,146,17,0,NONE
+Zoology,Biomolecules,Metabolism and Dynamic State of Body Constituents,49,ADEQUATE,49,0,0,NONE
+Zoology,Biomolecules,Nucleic Acids (DNA and RNA),110,HIGH_VOLUME,110,0,0,NONE
+Zoology,Biotechnology and Its Applications,Biotechnological Applications in Agriculture (Bt Crops and RNA Interference),123,HIGH_VOLUME,123,0,0,NONE
+Zoology,Biotechnology and Its Applications,"Biotechnological Applications in Medicine (Recombinant Insulin, Gene Therapy and Molecular Diagnosis)",28,MODERATE,28,0,0,LOW
+Zoology,Biotechnology and Its Applications,"Transgenic Animals, Ethical Issues, Biopiracy and GEAC",55,ADEQUATE,55,0,0,NONE
+Zoology,Biotechnology: Principles and Processes,Bioreactors and Downstream Processing,19,LOW,19,0,0,MEDIUM
+Zoology,Biotechnology: Principles and Processes,Cloning Vectors and Competent Hosts,76,ADEQUATE,76,0,0,NONE
+Zoology,Biotechnology: Principles and Processes,PCR and Recombinant DNA Technology,91,ADEQUATE,91,0,0,NONE
+Zoology,Biotechnology: Principles and Processes,Principles of Biotechnology and Tools of rDNA Technology,68,ADEQUATE,68,0,0,NONE
+Zoology,Biotechnology: Principles and Processes,"Restriction Endonucleases, Gel Electrophoresis and DNA Isolation",50,ADEQUATE,50,0,0,NONE
+Zoology,Body Fluids and Circulation,"Cardiac Cycle, Cardiac Output and ECG",89,ADEQUATE,89,8,0,NONE
+Zoology,Body Fluids and Circulation,"Composition of Blood, Formed Elements, ABO/Rh Grouping and Coagulation",90,ADEQUATE,90,7,0,NONE
+Zoology,Body Fluids and Circulation,"Human Heart Structure, Conducting System and Double Circulation",53,ADEQUATE,53,2,0,NONE
+Zoology,Body Fluids and Circulation,Lymph and Tissue Fluid,75,ADEQUATE,75,0,0,NONE
+Zoology,Body Fluids and Circulation,Regulation of Cardiac Activity and Circulatory Disorders,54,ADEQUATE,54,0,0,NONE
+Zoology,Breathing and Exchange of Gases,Exchange of Gases and Partial Pressures,15,LOW,15,8,0,MEDIUM
+Zoology,Breathing and Exchange of Gases,Human Respiratory System Anatomy and Mechanism of Breathing,79,ADEQUATE,79,19,0,NONE
+Zoology,Breathing and Exchange of Gases,Regulation of Respiration and Respiratory Disorders,30,MODERATE,30,0,0,LOW
+Zoology,Breathing and Exchange of Gases,Respiratory Volumes and Capacities,50,ADEQUATE,50,5,0,NONE
+Zoology,Breathing and Exchange of Gases,Transport of Gases and Oxygen-Haemoglobin Dissociation Curve,96,ADEQUATE,96,1,0,NONE
+Zoology,Chemical Coordination and Integration,Adrenal Gland and Pancreas,59,ADEQUATE,59,11,0,NONE
+Zoology,Chemical Coordination and Integration,"Endocrine Glands, Hypothalamus and Pituitary Gland",52,ADEQUATE,52,2,0,NONE
+Zoology,Chemical Coordination and Integration,"Gonads and Hormones of Heart, Kidney and GI Tract",32,MODERATE,32,0,0,LOW
+Zoology,Chemical Coordination and Integration,Mechanism of Hormone Action (Membrane-Bound and Intracellular Receptors),42,MODERATE,42,2,0,LOW
+Zoology,Chemical Coordination and Integration,"Pineal, Thyroid, Parathyroid and Thymus Glands",37,MODERATE,37,4,0,LOW
+Zoology,Evolution,"Adaptive Radiation, Speciation and Geological Time Scale",364,HIGH_VOLUME,364,1,0,NONE
+Zoology,Evolution,"Darwin Theory of Natural Selection, Lamarckism and Modern Synthetic Theory",99,ADEQUATE,99,0,0,NONE
+Zoology,Evolution,Evidences of Evolution,137,HIGH_VOLUME,137,0,0,NONE
+Zoology,Evolution,Hardy-Weinberg Equilibrium,199,HIGH_VOLUME,199,0,0,NONE
+Zoology,Evolution,Human Evolution,183,HIGH_VOLUME,183,0,0,NONE
+Zoology,Evolution,Origin of Life and Biochemical Evolution (Miller-Urey Experiment),122,HIGH_VOLUME,122,0,0,NONE
+Zoology,Excretory Products and their Elimination,Counter-Current Mechanism,81,ADEQUATE,81,3,0,NONE
+Zoology,Excretory Products and their Elimination,"Micturition, Role of Other Organs and Excretory Disorders",37,MODERATE,37,1,0,LOW
+Zoology,Excretory Products and their Elimination,"Modes of Excretion, Human Excretory System and Nephron Structure",118,HIGH_VOLUME,118,32,0,NONE
+Zoology,Excretory Products and their Elimination,"Regulation of Kidney Function (RAAS, ADH and ANF)",66,ADEQUATE,66,0,0,NONE
+Zoology,Excretory Products and their Elimination,"Urine Formation (Glomerular Filtration, Reabsorption and Secretion)",26,MODERATE,26,8,0,LOW
+Zoology,Human Health and Disease,"Adolescence, Drug and Alcohol Abuse",266,HIGH_VOLUME,266,25,0,NONE
+Zoology,Human Health and Disease,"AIDS (HIV Structure, Transmission, Life Cycle and Prevention)",186,HIGH_VOLUME,186,3,0,NONE
+Zoology,Human Health and Disease,"Cancer (Causes, Detection, Diagnosis and Treatment)",205,HIGH_VOLUME,205,9,0,NONE
+Zoology,Human Health and Disease,Common Human Diseases and Life Cycle of Plasmodium,295,HIGH_VOLUME,295,19,0,NONE
+Zoology,Human Health and Disease,"Innate and Acquired Immunity, Lymphoid Organs and Vaccination",239,HIGH_VOLUME,239,14,0,NONE
+Zoology,Human Reproduction,Female Reproductive System,79,ADEQUATE,79,0,0,NONE
+Zoology,Human Reproduction,Fertilization and Implantation,85,ADEQUATE,85,0,0,NONE
+Zoology,Human Reproduction,Gametogenesis (Spermatogenesis and Oogenesis),105,HIGH_VOLUME,105,0,0,NONE
+Zoology,Human Reproduction,Male Reproductive System,152,HIGH_VOLUME,152,0,0,NONE
+Zoology,Human Reproduction,Menstrual Cycle and Hormonal Regulation,156,HIGH_VOLUME,156,0,0,NONE
+Zoology,Human Reproduction,"Pregnancy, Embryonic Development, Parturition and Lactation",381,HIGH_VOLUME,381,0,0,NONE
+Zoology,Locomotion and Movement,Human Skeletal System (Axial and Appendicular),49,ADEQUATE,49,4,0,NONE
+Zoology,Locomotion and Movement,Mechanism of Muscle Contraction (Sliding Filament Theory) and Muscle Fibres,37,MODERATE,37,2,0,LOW
+Zoology,Locomotion and Movement,Structure of Skeletal Muscle and Contractile Proteins,25,MODERATE,24,3,1,LOW
+Zoology,Locomotion and Movement,Types of Joints and Disorders of Muscular and Skeletal Systems,59,ADEQUATE,59,4,0,NONE
+Zoology,Locomotion and Movement,"Types of Movement (Amoeboid, Ciliary and Muscular)",19,LOW,19,0,0,MEDIUM
+Zoology,Neural Control and Coordination,"Central Nervous System (Forebrain, Midbrain, Hindbrain and Spinal Cord)",68,ADEQUATE,68,2,0,NONE
+Zoology,Neural Control and Coordination,"Neuron Structure, Generation and Conduction of Nerve Impulse",28,MODERATE,28,3,0,LOW
+Zoology,Neural Control and Coordination,Peripheral Nervous System and Reflex Action,108,HIGH_VOLUME,108,1,0,NONE
+Zoology,Neural Control and Coordination,Sensory Reception: Eye and Ear (Retained Historical PYQs),148,HIGH_VOLUME,148,4,0,NONE
+Zoology,Neural Control and Coordination,Synaptic Transmission,21,MODERATE,21,6,0,LOW
+Zoology,Reproductive Health,"Assisted Reproductive Technologies (IVF, ZIFT, GIFT) and Amniocentesis",147,HIGH_VOLUME,147,0,0,NONE
+Zoology,Reproductive Health,Contraceptive Methods and Medical Termination of Pregnancy (MTP),7,VERY_LOW,7,0,0,HIGH
+Zoology,Reproductive Health,"Reproductive Health Problems, Strategies and Population Stabilization",41,MODERATE,41,0,0,LOW
+Zoology,Reproductive Health,Sexually Transmitted Infections (STIs),81,ADEQUATE,81,0,0,NONE
+Zoology,Structural Organisation in Animals,"Animal Tissues (Epithelial, Connective, Muscular and Neural)",269,HIGH_VOLUME,269,0,0,NONE
+Zoology,Structural Organisation in Animals,Cockroach Morphology and Anatomy,156,HIGH_VOLUME,156,0,0,NONE
+Zoology,Structural Organisation in Animals,Frog Morphology and Anatomy,148,HIGH_VOLUME,148,0,0,NONE

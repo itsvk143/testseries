@@ -1,0 +1,1217 @@
+[
+  {
+    "groupId": "DUP-EXACT-0001",
+    "q": "Which of the following is NOT a colligative property?",
+    "records": [
+      {
+        "id": "6a72f96bb0179203eda83884",
+        "subj": "Chemistry",
+        "ans": 3,
+        "text": "Surface tension",
+        "hasExp": true
+      },
+      {
+        "id": "6a9e21376947c9168a0a6eb6",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "Optical activity",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0002",
+    "q": "Which of the following complexes exhibits optical isomerism?",
+    "records": [
+      {
+        "id": "6a72f981b0179203eda839b3",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$cis\\text{-}[\\text{Co(en)}_2\\text{Cl}_2]^+$",
+        "hasExp": true
+      },
+      {
+        "id": "6b1fb8a9c4d24744eeb58fc9",
+        "subj": "Chemistry",
+        "ans": 1,
+        "text": "cis-$\\mathrm{[Co(en)_2Cl_2]^+}$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0004",
+    "q": "Which of the following statements about quantum numbers is INCORRECT?",
+    "records": [
+      {
+        "id": "6a72f993b0179203eda83acb",
+        "subj": "Chemistry",
+        "ans": 3,
+        "text": "The principal quantum number, n, determines the shape of the orbital.",
+        "hasExp": true
+      },
+      {
+        "id": "6a98ffb83f04f6b32d4984d0",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "The value of $m_l$ can be greater than $l$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0005",
+    "q": "A 5 m long wire is stretched by 1 cm when a load of 100 kg is applied. If the diameter of ",
+    "records": [
+      {
+        "id": "6a98e3c2910bb37b0e557f64",
+        "subj": "Physics",
+        "ans": 0,
+        "text": "$1.96 \\times 10^{11} \\text{ N/m}^2$",
+        "hasExp": true
+      },
+      {
+        "id": "6b0e17d43a2109cfea1e5330",
+        "subj": "Physics",
+        "ans": 0,
+        "text": "$6.24 \\times 10^{11}\\,\\text{N/m}^2$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0008",
+    "q": "The Third Law of Thermodynamics states that:",
+    "records": [
+      {
+        "id": "6a98e3ca910bb37b0e557f7f",
+        "subj": "Physics",
+        "ans": 3,
+        "text": "The entropy of a perfect crystal approaches zero as the absolute temperature approaches zero",
+        "hasExp": true
+      },
+      {
+        "id": "6a98ffb93f04f6b32d49862f",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "The entropy of a perfectly crystalline substance approaches zero at absolute zero ($0\\text{ K}$)",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0010",
+    "q": "Which of the following has the smallest bond angle?",
+    "records": [
+      {
+        "id": "6a98e5a0910bb37b0e558247",
+        "subj": "Chemistry",
+        "ans": 2,
+        "text": "H2O",
+        "hasExp": true
+      },
+      {
+        "id": "6b2118322b3e74dbb1b58e8b",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\ce{PF3}$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0011",
+    "q": "The equilibrium constant ($K_c$) for the reaction $A + B \\rightleftharpoons C + D$ is 0.5.",
+    "records": [
+      {
+        "id": "6a98e5b5910bb37b0e5582ba",
+        "subj": "Chemistry",
+        "ans": 3,
+        "text": "0.035 M",
+        "hasExp": true
+      },
+      {
+        "id": "6b0f67dc94aa8fe8456e6534",
+        "subj": "Chemistry",
+        "ans": 3,
+        "text": "0.041 M",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0012",
+    "q": "Consider the equilibrium $PCl_5(g) \\rightleftharpoons PCl_3(g) + Cl_2(g)$. If the volume o",
+    "records": [
+      {
+        "id": "6a98e5b5910bb37b0e5582bd",
+        "subj": "Chemistry",
+        "ans": 1,
+        "text": "to the right",
+        "hasExp": true
+      },
+      {
+        "id": "6b0f66cf668ca4acdddde2c7",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "to the left",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0015",
+    "q": "Which of the following ions is diamagnetic?",
+    "records": [
+      {
+        "id": "6a98e5fc910bb37b0e558396",
+        "subj": "Chemistry",
+        "ans": 2,
+        "text": "Cu^{+}",
+        "hasExp": true
+      },
+      {
+        "id": "6a98ffb83f04f6b32d4984b4",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\text{Sc}^{3+}$ ($Z = 21$)",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0016",
+    "q": "According to Valence Bond Theory (VBT), the hybridization of the central metal ion in $\\ce",
+    "records": [
+      {
+        "id": "6a98e608910bb37b0e5583fc",
+        "subj": "Chemistry",
+        "ans": 1,
+        "text": "d^2sp^3",
+        "hasExp": true
+      },
+      {
+        "id": "6a98fac4b89acd4c6047d37d",
+        "subj": "Chemistry",
+        "ans": 1,
+        "text": "d²sp³",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0017",
+    "q": "What is the IUPAC name of the following molecule: Cl-CH2-CH2-Br?",
+    "records": [
+      {
+        "id": "6a98e60e910bb37b0e558414",
+        "subj": "Chemistry",
+        "ans": 2,
+        "text": "1-chloro-2-bromoethane",
+        "hasExp": true
+      },
+      {
+        "id": "6b0f68c202225fe9a84a275c",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "1-bromo-2-chloroethane",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0018",
+    "q": "Which of the following techniques is most suitable for separating a mixture of two miscibl",
+    "records": [
+      {
+        "id": "6a98e60e910bb37b0e558418",
+        "subj": "Chemistry",
+        "ans": 1,
+        "text": "Fractional distillation",
+        "hasExp": true
+      },
+      {
+        "id": "6b0f69c49c9fe08d61dc203b",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "Simple distillation",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0020",
+    "q": "The value of $\\cos 20^{\\circ} \\cos 40^{\\circ} \\cos 80^{\\circ}$ is equal to:",
+    "records": [
+      {
+        "id": "6a98e8c2910bb37b0e5586e4",
+        "subj": "Mathematics",
+        "ans": 2,
+        "text": "$\\frac{1}{8}$",
+        "hasExp": true
+      },
+      {
+        "id": "6aa234e7b013bbea9b1e66d6",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$\\sqrt{3}$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0021",
+    "q": "The value of $\\tan 15^{\\circ} + \\cot 15^{\\circ}$ is equal to:",
+    "records": [
+      {
+        "id": "6a98e8c6910bb37b0e5586f3",
+        "subj": "Mathematics",
+        "ans": 2,
+        "text": "$4$",
+        "hasExp": true
+      },
+      {
+        "id": "6a98ffd03f04f6b32d499789",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$\\frac{1}{\\sqrt{2}}$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0022",
+    "q": "Evaluate the limit: $\\lim_{x \\to 0^+} x \\ln(x)$",
+    "records": [
+      {
+        "id": "6a98e8f7910bb37b0e55873b",
+        "subj": "Mathematics",
+        "ans": 1,
+        "text": "0",
+        "hasExp": true
+      },
+      {
+        "id": "6a98e8f7910bb37b0e558741",
+        "subj": "Mathematics",
+        "ans": 1,
+        "text": "1",
+        "hasExp": true
+      },
+      {
+        "id": "6a98ffd23f04f6b32d49992d",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "1",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0023",
+    "q": "Evaluate the limit: $\\lim_{x \\to 0} \\frac{x - \\sin(x)}{x^3}$",
+    "records": [
+      {
+        "id": "6a98e8f7910bb37b0e55873f",
+        "subj": "Mathematics",
+        "ans": 2,
+        "text": "$\\frac{1}{6}$",
+        "hasExp": true
+      },
+      {
+        "id": "6a98ffd23f04f6b32d4998f5",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$\\frac{1}{3}$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0246",
+    "q": "If the surface tension of a liquid is T, the work done in forming a spherical drop of radi",
+    "records": [
+      {
+        "id": "6a98f9f0b89acd4c6047d097",
+        "subj": "Physics",
+        "ans": 2,
+        "text": "$8 \\pi r^2 T$",
+        "hasExp": true
+      },
+      {
+        "id": "6b0f7970b5b64f95a2283342",
+        "subj": "Physics",
+        "ans": 0,
+        "text": "$4 \\pi r^2 T$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0251",
+    "q": "The Ksp of PbCl2 is $ 1.7 \\times 10^{-5} $. What is the solubility of PbCl2 in a 0.1 M NaC",
+    "records": [
+      {
+        "id": "6a98faa4b89acd4c6047d2be",
+        "subj": "Chemistry",
+        "ans": 2,
+        "text": "$ 2.3 \\times 10^{-3} \\text{ M} $",
+        "hasExp": true
+      },
+      {
+        "id": "6b0f7a4e08a29db90ad25fd8",
+        "subj": "Chemistry",
+        "ans": 3,
+        "text": "$ 1.7 \\times 10^{-3} \\text{ M} $",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0254",
+    "q": "According to Fajan's rules, covalent character in an ionic bond is favored by:",
+    "records": [
+      {
+        "id": "6a98ffb93f04f6b32d49859c",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "Small cation, large anion, and high charges on both ions",
+        "hasExp": true
+      },
+      {
+        "id": "6b20f55f0dc3360cc88b2d6c",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "Small cation, large anion, and high charge on both cation and anion",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0255",
+    "q": "Which of the following compounds has the lowest boiling point?",
+    "records": [
+      {
+        "id": "6a98ffb93f04f6b32d4985c5",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\text{H}_2\\text{S}$",
+        "hasExp": true
+      },
+      {
+        "id": "6a9e27bcd22f5162baf18e58",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "Ethoxyethane ($M = 74\\text{ g/mol}$)",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0259",
+    "q": "The correct order of boiling points for Group 15 hydrides is:",
+    "records": [
+      {
+        "id": "6a98ffbe3f04f6b32d4989ce",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\text{BiH}_3$ > $\\text{SbH}_3$ > $\\text{NH}_3$ > $\\text{AsH}_3$ > $\\text{PH}_3$",
+        "hasExp": true
+      },
+      {
+        "id": "6a9905bbb0967d6404333154",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\text{PH}_3 < \\text{AsH}_3 < \\text{NH}_3 < \\text{SbH}_3 < \\text{BiH}_3$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0260",
+    "q": "Which of the following species has the highest electronegativity?",
+    "records": [
+      {
+        "id": "6a98ffbe3f04f6b32d4989ef",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\text{Mn}^{7+}$",
+        "hasExp": true
+      },
+      {
+        "id": "6a98ffbe3f04f6b32d4989fd",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\text{CH}_3^+$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0262",
+    "q": "The number of solutions of the equation $z^2 + |z| = 0$ is:",
+    "records": [
+      {
+        "id": "6a98ffca3f04f6b32d4992e1",
+        "subj": "Mathematics",
+        "ans": "3",
+        "text": "3",
+        "hasExp": true
+      },
+      {
+        "id": "6b212896a6e5ef772914e05f",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$4$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0268",
+    "q": "The number of solutions of the equation $\\sin 5x \\cos 3x = \\sin 6x \\cos 2x$ in the interva",
+    "records": [
+      {
+        "id": "6a98ffd03f04f6b32d4997a7",
+        "subj": "Mathematics",
+        "ans": 2,
+        "text": "$9$",
+        "hasExp": true
+      },
+      {
+        "id": "6aa234e7b013bbea9b1e66d9",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$3$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0269",
+    "q": "In any triangle $ABC$, the maximum value of $\\sin A + \\sin B + \\sin C$ is:",
+    "records": [
+      {
+        "id": "6a98ffd03f04f6b32d4997b9",
+        "subj": "Mathematics",
+        "ans": 1,
+        "text": "$\\frac{3\\sqrt{3}}{2}$",
+        "hasExp": true
+      },
+      {
+        "id": "6a98ffd03f04f6b32d4997ba",
+        "subj": "Mathematics",
+        "ans": 1,
+        "text": "$\\frac{1}{8}$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0271",
+    "q": "The value of $\\tan^{-1}(\\sqrt{3}) - \\sec^{-1}(-2)$ is:",
+    "records": [
+      {
+        "id": "6a98ffd03f04f6b32d4997cb",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$-\\frac{\\pi}{3}$",
+        "hasExp": true
+      },
+      {
+        "id": "6b214e8c731fdde9f7c0d26a",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$\\tan^{-1}\\left(\\frac{1}{7}\\right)$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0276",
+    "q": "The value of $\\int x^2 \\ln x \\, dx$ is:",
+    "records": [
+      {
+        "id": "6a98ffd43f04f6b32d499a21",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$\\frac{x^3}{3}\\ln x - \\frac{x^3}{9} + C$",
+        "hasExp": true
+      },
+      {
+        "id": "6a98ffd43f04f6b32d499a28",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$x \\tan x + \\ln|\\cos x| + C$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0277",
+    "q": "The integral $\\int \\arcsin(x) dx$ is equal to:",
+    "records": [
+      {
+        "id": "6a98ffd43f04f6b32d499a22",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$x \\arcsin(x) + \\sqrt{1 - x^2} + C$",
+        "hasExp": true
+      },
+      {
+        "id": "6a98ffd43f04f6b32d499a27",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$\\frac{x}{2} (\\cos(\\ln x) + \\sin(\\ln x)) + C$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0278",
+    "q": "The value of $\\int_1^e \\ln x \\, dx$ is:",
+    "records": [
+      {
+        "id": "6a98ffd43f04f6b32d499a26",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$1$",
+        "hasExp": true
+      },
+      {
+        "id": "6b13f269e9494f43b36324f9",
+        "subj": "Mathematics",
+        "ans": 2,
+        "text": "$\\frac{e(\\cos 1 + \\sin 1) - 1}{2}$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0279",
+    "q": "The value of $\\int_0^{\\pi/2} x \\sin x \\, dx$ is:",
+    "records": [
+      {
+        "id": "6a98ffd43f04f6b32d499a35",
+        "subj": "Mathematics",
+        "ans": "1",
+        "text": "1",
+        "hasExp": true
+      },
+      {
+        "id": "6b13f269e9494f43b36324e2",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$\\pi \\ln 2$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0281",
+    "q": "The area bounded by the curves $y = e^x$, $y = e^{-x}$, and the line $x = 1$ is:",
+    "records": [
+      {
+        "id": "6a98ffd63f04f6b32d499b71",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$e + \\frac{1}{e} - 2\\,\\text{sq units}$",
+        "hasExp": true
+      },
+      {
+        "id": "6b214e8c731fdde9f7c0d250",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$e + \\frac{1}{e} - 2$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0285",
+    "q": "A reaction having $\\Delta H > 0$ and $\\Delta S > 0$ will be spontaneous at:",
+    "records": [
+      {
+        "id": "6a990182204545fcda1d8c77",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "High temperatures ($T > \\Delta H / \\Delta S$)",
+        "hasExp": true
+      },
+      {
+        "id": "6a990182204545fcda1d8c7a",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "Low temperatures ($T < \\Delta H / \\Delta S$)",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0287",
+    "q": "What is the basicity of orthophosphorous acid ($\\text{H}_3\\text{PO}_3$)?",
+    "records": [
+      {
+        "id": "6a990188204545fcda1d90c3",
+        "subj": "Chemistry",
+        "ans": "2",
+        "text": "2",
+        "hasExp": true
+      },
+      {
+        "id": "6a9905bbb0967d64043331cf",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "2 (dibasic)",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0288",
+    "q": "What is the basicity of hypophosphorous acid ($\\text{H}_3\\text{PO}_2$)?",
+    "records": [
+      {
+        "id": "6a990188204545fcda1d90c4",
+        "subj": "Chemistry",
+        "ans": "1",
+        "text": "1",
+        "hasExp": true
+      },
+      {
+        "id": "6a9905bbb0967d64043331ce",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "1 (monobasic)",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0289",
+    "q": "What is the basicity of pyrophosphoric acid ($\\text{H}_4\\text{P}_2\\text{O}_7$)?",
+    "records": [
+      {
+        "id": "6a990188204545fcda1d90c5",
+        "subj": "Chemistry",
+        "ans": "4",
+        "text": "4",
+        "hasExp": true
+      },
+      {
+        "id": "6a9905bbb0967d64043331d0",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "4 (tetrabasic)",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0296",
+    "q": "What is the total number of $\\sigma$ bonds in one molecule of methyl isocyanate ($\\text{CH",
+    "records": [
+      {
+        "id": "6a990191204545fcda1d96bc",
+        "subj": "Chemistry",
+        "ans": "6",
+        "text": "6",
+        "hasExp": true
+      },
+      {
+        "id": "6a990191204545fcda1d96c2",
+        "subj": "Chemistry",
+        "ans": "2",
+        "text": "2",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0639",
+    "q": "Gause's Competitive Exclusion Principle states that:",
+    "records": [
+      {
+        "id": "6a9903649eed8a8c04bd3537",
+        "subj": "Botany",
+        "ans": 0,
+        "text": "Two closely related species competing for the exact same limiting resource cannot coexist indefinitely",
+        "hasExp": true
+      },
+      {
+        "id": "6a99036d9eed8a8c04bd4e26",
+        "subj": "Zoology",
+        "ans": 0,
+        "text": "Two closely related species competing for the exact same limiting ecological resource cannot coexist indefinitely in a stable environment",
+        "hasExp": true
+      },
+      {
+        "id": "6aaf478f1b7d961aa4e7e4ca",
+        "subj": "Botany",
+        "ans": 0,
+        "text": "Two closely related species competing for the exact same limiting resource cannot coexist indefinitely",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0755",
+    "q": "Atrial Natriuretic Factor (ANF) secreted by the heart acts to:",
+    "records": [
+      {
+        "id": "6a9903699eed8a8c04bd42b6",
+        "subj": "Zoology",
+        "ans": 0,
+        "text": "Dilate blood vessels and decrease blood pressure",
+        "hasExp": true
+      },
+      {
+        "id": "6aaf478f1b7d961aa4e7e329",
+        "subj": "Zoology",
+        "ans": 0,
+        "text": "Dilate blood vessels and decrease blood pressure",
+        "hasExp": true
+      },
+      {
+        "id": "6aaf478f1b7d961aa4e7e32a",
+        "subj": "Zoology",
+        "ans": 0,
+        "text": "Cause vasodilation and decrease blood pressure, checking RAAS",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0838",
+    "q": "Which of the following pairs represents coordination isomers?",
+    "records": [
+      {
+        "id": "6a990573810b910a10a391c7",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$[\\text{Pt}(\\text{NH}_3)_4][\\text{CuCl}_4]$ and $[\\text{Cu}(\\text{NH}_3)_4][\\text{PtCl}_4]$",
+        "hasExp": true
+      },
+      {
+        "id": "6b1fb906e9d70ece7328b83a",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\mathrm{[Pt(NH_3)_4][PtCl_4]}$ and $\\mathrm{[Pt(NH_3)_3Cl][Pt(NH_3)Cl_3]}$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0839",
+    "q": "Which of the following hydrides has the highest boiling point?",
+    "records": [
+      {
+        "id": "6a9905bbb0967d6404333107",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\text{H}_2\\text{O}$",
+        "hasExp": true
+      },
+      {
+        "id": "6a9e2176c1092c02aa2d6033",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\text{SbH}_3$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0852",
+    "q": "If $\\text{p}K_a < \\text{p}K_b$ for a salt of a weak acid and a weak base, its aqueous solu",
+    "records": [
+      {
+        "id": "6a9e21376947c9168a0a6ed7",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "Acidic ($\\text{pH} < 7$)",
+        "hasExp": true
+      },
+      {
+        "id": "6a9e2179c1092c02aa2d6069",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "Basic ($\\text{pH} > 7$)",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0868",
+    "q": "Which of the following molecules has a bond angle of $180^\\circ$?",
+    "records": [
+      {
+        "id": "6a9e27bcd22f5162baf18d10",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\text{HCN}$",
+        "hasExp": true
+      },
+      {
+        "id": "6b211ed94ea1a60df015e90e",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\ce{I3-}$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0876",
+    "q": "Gravitational potential is a:",
+    "records": [
+      {
+        "id": "6aa20f83f50cd1851d640d36",
+        "subj": "Physics",
+        "ans": 1,
+        "text": "Scalar quantity with SI unit $\\text{J/kg}$",
+        "hasExp": true
+      },
+      {
+        "id": "6b20e0d385cd66d368a637b6",
+        "subj": "Physics",
+        "ans": 0,
+        "text": "Scalar quantity, always negative (with zero at infinity)",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0877",
+    "q": "Why does the Moon have no atmosphere?",
+    "records": [
+      {
+        "id": "6aa215a13ca1c50f40593803",
+        "subj": "Physics",
+        "ans": 2,
+        "text": "The rms speed of gas molecules at lunar surface temperatures exceeds the lunar escape velocity",
+        "hasExp": true
+      },
+      {
+        "id": "6b20e44c0717dc9761a1b87c",
+        "subj": "Physics",
+        "ans": 0,
+        "text": "The RMS speeds of gas molecules exceed the escape velocity from the Moon's surface ($2.38\\,\\text{km/s}$)",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0881",
+    "q": "The breaking stress of a wire depends upon:",
+    "records": [
+      {
+        "id": "6aa22faba7a10367ba65e946",
+        "subj": "Physics",
+        "ans": 1,
+        "text": "The material of the wire only",
+        "hasExp": true
+      },
+      {
+        "id": "6b20e44c0717dc9761a1b8a1",
+        "subj": "Physics",
+        "ans": 0,
+        "text": "Nature of the material of the wire",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0897",
+    "q": "Which of the following numbers has 3 significant figures?",
+    "records": [
+      {
+        "id": "6aa2318648383cbdc28bc7be",
+        "subj": "Physics",
+        "ans": 1,
+        "text": "$0.0402$",
+        "hasExp": true
+      },
+      {
+        "id": "6afac9c5df5bbf0f2e3cc28a",
+        "subj": "Physics",
+        "ans": 1,
+        "text": "$0.0300$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0904",
+    "q": "The value of $[\\vec{a} + \\vec{b}, \\; \\vec{b} + \\vec{c}, \\; \\vec{c} + \\vec{a}]$ is equal to",
+    "records": [
+      {
+        "id": "6aa234f2b013bbea9b1e67a8",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$2[\\vec{a} \\; \\vec{b} \\; \\vec{c}]$",
+        "hasExp": true
+      },
+      {
+        "id": "6b214694683e44513df6cf6b",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$[\\vec{a}\\ \\vec{b}\\ \\vec{c}]^2$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0922",
+    "q": "Evaluate the definite integral: $I = \\int_0^{\\pi/2} \\frac{\\sqrt{\\sin x}}{\\sqrt{\\sin x} + \\",
+    "records": [
+      {
+        "id": "6acbd76ceabf6ba18f1c0ec6",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$\\frac{\\pi}{4}$",
+        "hasExp": true
+      },
+      {
+        "id": "6acbee5378a1cd664288e670",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$\\frac{\\pi}{2\\sqrt{2}} \\ln(\\sqrt{2} + 1)$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0923",
+    "q": "Sclereids are commonly found in all of the following EXCEPT:",
+    "records": [
+      {
+        "id": "6ad4343aacc1bbcd9e25ec67",
+        "subj": "Botany",
+        "ans": 3,
+        "text": "Petioles of young growing dicot herbaceous seedlings",
+        "hasExp": true
+      },
+      {
+        "id": "6b1ed197a2745fd342aa4ba2",
+        "subj": "Botany",
+        "ans": 3,
+        "text": "Hypodermis of young dicot stems",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0924",
+    "q": "Select the correct statement:",
+    "records": [
+      {
+        "id": "6adee79d91cd80f5882e3a8a",
+        "subj": "Botany",
+        "ans": 1,
+        "text": "Both vessels and tracheids are dead, lignified, and devoid of protoplasm at maturity",
+        "hasExp": true
+      },
+      {
+        "id": "6adeed2ac71719f86492a778",
+        "subj": "Zoology",
+        "ans": 0,
+        "text": "All the neurons possess different types of ion channels on their membrane",
+        "hasExp": true
+      },
+      {
+        "id": "6b1ecf22b63b7605c5f331f5",
+        "subj": "Zoology",
+        "ans": 0,
+        "text": "Crocodile and penguin are similar to whale and dogfish in having gill slits at some stage.",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0925",
+    "q": "Choose the incorrect statement:",
+    "records": [
+      {
+        "id": "6adee79e91cd80f5882e3a91",
+        "subj": "Botany",
+        "ans": 2,
+        "text": "Cuticle is present on the epidermis of roots to prevent water absorption",
+        "hasExp": true
+      },
+      {
+        "id": "6adeed2bc71719f86492a77f",
+        "subj": "Zoology",
+        "ans": 3,
+        "text": "In myelinated nerve fibres, depolarisation of axonal membrane occurs along the whole axon, but not at nodes of Ranvier",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0926",
+    "q": "Assertion",
+    "records": [
+      {
+        "id": "6af70ad39c640a5081d6bc50",
+        "subj": "Botany",
+        "ans": 2,
+        "text": "(A) is true but (R) is false.",
+        "hasExp": true
+      },
+      {
+        "id": "6b1fb8a9c4d24744eeb58fe0",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": ":} The $\\mathrm{M-C}$ bond in metal carbonyls possesses both $\\sigma$ and $\\pi$ character.\nReason (R): The $\\sigma$ bond is formed by donation of a lone pair from carbonyl carbon into a vacant orbital of the metal, and the $\\pi$ bond is formed by back-donation from filled $d$-orbitals of the metal into the vacant antibonding $\\pi^*$ orbital of $\\mathrm{CO}$.\n(A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+        "hasExp": true
+      },
+      {
+        "id": "6b20cf147d3269f641291e7f",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": ":} A positive catalyst increases the rate of a chemical reaction.\nReason (R): A catalyst lowers the activation energy ($E_a$) by providing an alternate reaction pathway without changing $\\Delta G$ or the equilibrium constant $K$.\n(A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0927",
+    "q": "Almost all enzymes are chemically:",
+    "records": [
+      {
+        "id": "6b10d35a48a4dd30c24df22e",
+        "subj": "Chemistry",
+        "ans": 1,
+        "text": "globular proteins",
+        "hasExp": true
+      },
+      {
+        "id": "6b10d39348a4dd30c24df385",
+        "subj": "Zoology",
+        "ans": 1,
+        "text": "Proteins",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0928",
+    "q": "Which of the following alkenes exhibits geometrical (cis-trans) isomerism?",
+    "records": [
+      {
+        "id": "6b1179e0a80fa4d3ca4c399c",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "Pent-$2$-ene",
+        "hasExp": true
+      },
+      {
+        "id": "6b2124e77a83760064c07a25",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "But-2-ene",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0932",
+    "q": "The exact value of $\\sec^{-1}(\\sec 4) - \\csc^{-1}(\\csc 4)$ (where $4$ is in radians) is:",
+    "records": [
+      {
+        "id": "6b13f269e9494f43b363252c",
+        "subj": "Mathematics",
+        "ans": 3,
+        "text": "$\\pi$",
+        "hasExp": true
+      },
+      {
+        "id": "6b13f269e9494f43b3632518",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$8 - 2\\pi$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0936",
+    "q": "Choose the mismatch.",
+    "records": [
+      {
+        "id": "6b1ecf21b63b7605c5f331e3",
+        "subj": "Zoology",
+        "ans": 2,
+        "text": "Ctenoid scales — *Scoliodon*",
+        "hasExp": true
+      },
+      {
+        "id": "6b1ecf457465f87ff90f56bb",
+        "subj": "Zoology",
+        "ans": 0,
+        "text": "*Ancylostoma* - Filarial worm",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0937",
+    "q": "Which of the following halides has the LOWEST melting point?",
+    "records": [
+      {
+        "id": "6b20f55f0dc3360cc88b2d97",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\text{BeI}_2$",
+        "hasExp": true
+      },
+      {
+        "id": "6b210a9a54b8b2cfcfb0f962",
+        "subj": "Chemistry",
+        "ans": 3,
+        "text": "$\\text{CaI}_2$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0939",
+    "q": "Which of the following molecules exhibits resonance?",
+    "records": [
+      {
+        "id": "6b2118322b3e74dbb1b58e93",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\ce{SO2}$",
+        "hasExp": true
+      },
+      {
+        "id": "6b211ed94ea1a60df015e91b",
+        "subj": "Chemistry",
+        "ans": 0,
+        "text": "$\\ce{N2O}$",
+        "hasExp": true
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0940",
+    "q": "The sum of the series $\\frac{1}{2!} + \\frac{2}{3!} + \\frac{3}{4!} + \\dots + \\frac{n}{(n + ",
+    "records": [
+      {
+        "id": "6b21329c930de646b1594cd4",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$\\frac{(n + 1)! - 1}{(n + 1)!}$",
+        "hasExp": true
+      },
+      {
+        "id": "6b21329c930de646b1594ceb",
+        "subj": "Mathematics",
+        "ans": 0,
+        "text": "$1 - \\frac{1}{(n+1)!}$",
+        "hasExp": true
+      }
+    ]
+  }
+]

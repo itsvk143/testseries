@@ -1,0 +1,2773 @@
+[
+  {
+    "groupId": "DUP-EXACT-0001",
+    "questionPreview": "Which of the following is NOT a colligative property?",
+    "records": [
+      {
+        "id": "6a72f96bb0179203eda83884",
+        "subject": "Chemistry",
+        "chapter": "Solutions",
+        "subtopic": "Colligative Properties (RLVP, Elevation in BP, Depression in FP, Osmotic Pressure)",
+        "type": "MCQ",
+        "correctAnswer": 3,
+        "answerText": "Surface tension",
+        "options": [
+          "Relative lowering of vapour pressure",
+          "Osmotic pressure",
+          "Elevation in boiling point",
+          "Surface tension"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Colligative properties depend only on the number of solute particles in a given volume of solvent and not on the nature ",
+        "usedInTests": [
+          "neet-CHAPTER-Chemistry-Solutions-12",
+          "jee-mains-CHAPTER-Chemistry-Solutions-12"
+        ]
+      },
+      {
+        "id": "6a9e21376947c9168a0a6eb6",
+        "subject": "Chemistry",
+        "chapter": "Solutions",
+        "subtopic": "Colligative Properties (RLVP, Elevation in BP, Depression in FP, Osmotic Pressure)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Optical activity",
+        "options": [
+          "Optical activity",
+          "Relative lowering of vapour pressure",
+          "Elevation of boiling point",
+          "Depression of freezing point"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Optical activity depends on molecular asymmetry and chiral structure, not purely on particle count.",
+        "usedInTests": [
+          "bitsat-SUBTOPIC-Chemistry-Colligative-properties"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0002",
+    "questionPreview": "Which of the following complexes exhibits optical isomerism?",
+    "records": [
+      {
+        "id": "6a72f981b0179203eda839b3",
+        "subject": "Chemistry",
+        "chapter": "Coordination Compounds",
+        "subtopic": "Isomerism in Coordination Compounds (Structural and Stereoisomerism)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$cis\\text{-}[\\text{Co(en)}_2\\text{Cl}_2]^+$",
+        "options": [
+          "$cis\\text{-}[\\text{Co(en)}_2\\text{Cl}_2]^+$",
+          "$[\\text{Co(NH}_3)_4\\text{Cl}_2]^+$",
+          "$trans\\text{-}[\\text{Co(en)}_2\\text{Cl}_2]^+$",
+          "$[\\text{Co(en)(NH}_3)_4]^{3+}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "The cis-isomer of [Co(en)2Cl2]+ is chiral and thus optically active.",
+        "usedInTests": [
+          "jee-mains-PART-8"
+        ]
+      },
+      {
+        "id": "6b1fb8a9c4d24744eeb58fc9",
+        "subject": "Chemistry",
+        "chapter": "Coordination Compounds",
+        "subtopic": "Valence Bond Theory (VBT) in Coordination Compounds",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "cis-$\\mathrm{[Co(en)_2Cl_2]^+}$",
+        "options": [
+          "trans-$\\mathrm{[Co(en)_2Cl_2]^+}$",
+          "cis-$\\mathrm{[Co(en)_2Cl_2]^+}$",
+          "$\\mathrm{[Co(NH_3)_4Cl_2]^+}$",
+          "$\\mathrm{[Pt(NH_3)_2Cl_2]}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "cis-$\\mathrm{[Co(en)_2Cl_2]^+}$ lacks a plane/centre of symmetry and is optically active; the trans isomer has a symmetr",
+        "usedInTests": [
+          "neet-CHAPTER-Chemistry-Coordination-Compounds-12-TEST-2"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0004",
+    "questionPreview": "Which of the following statements about quantum numbers is INCORRECT?",
+    "records": [
+      {
+        "id": "6a72f993b0179203eda83acb",
+        "subject": "Chemistry",
+        "chapter": "Atomic Structure",
+        "subtopic": "Quantum Mechanical Model and Quantum Numbers",
+        "type": "MCQ",
+        "correctAnswer": 3,
+        "answerText": "The principal quantum number, n, determines the shape of the orbital.",
+        "options": [
+          "The azimuthal quantum number, $l$, can take values from 0 to $n-1$.",
+          "The magnetic quantum number, $m_l$, can take values from $+l$ to $-l$, including 0.",
+          "The spin quantum number, $m_s$, can have values of $+\\frac{1}{2}$ and $-\\frac{1}{2}$, irrespective of the values of n, l, and $m_l$.",
+          "The principal quantum number, n, determines the shape of the orbital."
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "The principal quantum number, n, determines the energy level and size of the orbital. The shape of the orbital is determ",
+        "usedInTests": [
+          "neet-PART-1"
+        ]
+      },
+      {
+        "id": "6a98ffb83f04f6b32d4984d0",
+        "subject": "Chemistry",
+        "chapter": "Atomic Structure",
+        "subtopic": "Quantum Mechanical Model and Quantum Numbers",
+        "type": "multiple-choice",
+        "correctAnswer": 0,
+        "answerText": "The value of $m_l$ can be greater than $l$",
+        "options": [
+          "The value of $m_l$ can be greater than $l$",
+          "Principal quantum number $n$ can have any positive integer value from $1$ to $\\infty$",
+          "Azimuthal quantum number defines the shape of the orbital",
+          "Spin quantum number has two values: $+1/2$ and $-1/2$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "The magnetic quantum number $m_l$ is restricted to $-l \\le m_l \\le +l$, so $|m_l|$ can never exceed $l$.",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0005",
+    "questionPreview": "A 5 m long wire is stretched by 1 cm when a load of 100 kg is applied. If the diameter of the wire is 1 mm, what is the Young's modulus of t",
+    "records": [
+      {
+        "id": "6a98e3c2910bb37b0e557f64",
+        "subject": "Physics",
+        "chapter": "Mechanical Properties of Solids",
+        "subtopic": "Young Modulus, Bulk Modulus and Shear Modulus",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$1.96 \\times 10^{11} \\text{ N/m}^2$",
+        "options": [
+          "$1.96 \\times 10^{11} \\text{ N/m}^2$",
+          "$1.57 \\times 10^{11} \\text{ N/m}^2$",
+          "$2.45 \\times 10^{11} \\text{ N/m}^2$",
+          "$0.98 \\times 10^{11} \\text{ N/m}^2$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Using the formula $Y = \\frac{FL}{A\\Delta L}$, where F = 100 $\\times$ 9.8 N, L = 5 m, A = $\\pi$ $\\times$ (0.5 $\\times$ 10",
+        "usedInTests": [
+          "bitsat-MOCK-12",
+          "neet-SUBTOPIC-Physics-Elasticity-(Hooke's-law,-Young's-modulus)",
+          "bitsat-MOCK-4"
+        ]
+      },
+      {
+        "id": "6b0e17d43a2109cfea1e5330",
+        "subject": "Physics",
+        "chapter": "Mechanical Properties of Solids",
+        "subtopic": "Young Modulus, Bulk Modulus and Shear Modulus",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$6.24 \\times 10^{11}\\,\\text{N/m}^2$",
+        "options": [
+          "$6.24 \\times 10^{11}\\,\\text{N/m}^2$",
+          "$1.57 \\times 10^{11} \\text{ N/m}^2$",
+          "$2.45 \\times 10^{11} \\text{ N/m}^2$",
+          "$0.98 \\times 10^{11} \\text{ N/m}^2$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Radius $r = 0.5\\,\\text{mm} = 0.5 \\times 10^{-3}\\,\\text{m}$, so $A = \\pi r^2 = \\pi (0.5 \\times 10^{-3})^2 = 2.5\\pi \\times",
+        "usedInTests": [
+          "bitsat-MOCK-12",
+          "neet-SUBTOPIC-Physics-Elasticity-(Hooke's-law,-Young's-modulus)",
+          "bitsat-MOCK-4"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0008",
+    "questionPreview": "The Third Law of Thermodynamics states that:",
+    "records": [
+      {
+        "id": "6a98e3ca910bb37b0e557f7f",
+        "subject": "Physics",
+        "chapter": "Thermodynamics",
+        "subtopic": "Thermal Equilibrium and Zeroth Law",
+        "type": "MCQ",
+        "correctAnswer": 3,
+        "answerText": "The entropy of a perfect crystal approaches zero as the absolute temperature approaches zero",
+        "options": [
+          "Thermal equilibrium is transitive",
+          "Energy cannot be created or destroyed",
+          "The entropy of the universe is constant",
+          "The entropy of a perfect crystal approaches zero as the absolute temperature approaches zero"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "According to the Nernst-Planck statement of the Third Law of Thermodynamics, the entropy of a pure, perfectly crystallin",
+        "usedInTests": []
+      },
+      {
+        "id": "6a98ffb93f04f6b32d49862f",
+        "subject": "Chemistry",
+        "chapter": "Chemical Thermodynamics",
+        "subtopic": "First Law of Thermodynamics, Work and Heat",
+        "type": "multiple-choice",
+        "correctAnswer": 0,
+        "answerText": "The entropy of a perfectly crystalline substance approaches zero at absolute zero ($0\\text{ K}$)",
+        "options": [
+          "The entropy of a perfectly crystalline substance approaches zero at absolute zero ($0\\text{ K}$)",
+          "Energy cannot be created or destroyed",
+          "Entropy of the universe always increases",
+          "Absolute zero temperature can be attained in finite steps"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "According to the Nernst heat theorem / Planck's formulation: $\\lim_{T \\to 0} S = 0$ for a perfectly ordered crystalline ",
+        "usedInTests": [
+          "bitsat-SUBTOPIC-Chemistry-Entropy-S"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0010",
+    "questionPreview": "Which of the following has the smallest bond angle?",
+    "records": [
+      {
+        "id": "6a98e5a0910bb37b0e558247",
+        "subject": "Chemistry",
+        "chapter": "Chemical Bonding and Molecular Structure",
+        "subtopic": "Bond Parameters (Length, Angle, Enthalpy, Bond Order) and Resonance",
+        "type": "MCQ",
+        "correctAnswer": 2,
+        "answerText": "H2O",
+        "options": [
+          "CH4",
+          "NH3",
+          "H2O",
+          "BF3"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Water (H2O) has two lone pairs on the oxygen atom, which exert greater repulsion than bonding pairs, compressing the H-O",
+        "usedInTests": [
+          "neet-CHAPTER-Chemistry-Chemical-Bonding-and-Molecular-Structure-11",
+          "jee-mains-CHAPTER-Chemistry-Chemical-Bonding-and-Molecular-Structure-11"
+        ]
+      },
+      {
+        "id": "6b2118322b3e74dbb1b58e8b",
+        "subject": "Chemistry",
+        "chapter": "Chemical Bonding and Molecular Structure",
+        "subtopic": "Bond Parameters (Length, Angle, Enthalpy, Bond Order) and Resonance",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\ce{PF3}$",
+        "options": [
+          "$\\ce{PF3}$",
+          "$\\ce{PCl3}$",
+          "$\\ce{PBr3}$",
+          "$\\ce{PI3}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Fluorine is the most electronegative halogen, drawing shared electron pairs away from P toward F, which reduces bp–bp re",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0011",
+    "questionPreview": "The equilibrium constant ($K_c$) for the reaction $A + B \\rightleftharpoons C + D$ is 0.5. If the initial concentrations of A and B are both",
+    "records": [
+      {
+        "id": "6a98e5b5910bb37b0e5582ba",
+        "subject": "Chemistry",
+        "chapter": "Equilibrium",
+        "subtopic": "Law of Mass Action and Equilibrium Constants (Kp, Kc)",
+        "type": "MCQ",
+        "correctAnswer": 3,
+        "answerText": "0.035 M",
+        "options": [
+          "0.05 M",
+          "0.1 M",
+          "0.02 M",
+          "0.035 M"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Let x be the change in concentration. $K_c = \\frac{[C][D]}{[A][B]} = \\frac{x^2}{(0.1-x)^2} = 0.5$. Solving for x gives a",
+        "usedInTests": [
+          "neet-CHAPTER-Chemistry-Equilibrium-11",
+          "jee-mains-CHAPTER-Chemistry-Equilibrium-11"
+        ]
+      },
+      {
+        "id": "6b0f67dc94aa8fe8456e6534",
+        "subject": "Chemistry",
+        "chapter": "Equilibrium",
+        "subtopic": "Law of Mass Action and Equilibrium Constants (Kp, Kc)",
+        "type": "MCQ",
+        "correctAnswer": 3,
+        "answerText": "0.041 M",
+        "options": [
+          "0.05 M",
+          "0.1 M",
+          "0.02 M",
+          "0.041 M"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Let $x$ be the equilibrium concentration of $C$ and $D$. Then $K_c = \\frac{x^2}{(0.1 - x)^2} = 0.5 \\implies \\frac{x}{0.1",
+        "usedInTests": [
+          "neet-CHAPTER-Chemistry-Equilibrium-11",
+          "jee-mains-CHAPTER-Chemistry-Equilibrium-11"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0012",
+    "questionPreview": "Consider the equilibrium $PCl_5(g) \\rightleftharpoons PCl_3(g) + Cl_2(g)$. If the volume of the container is decreased, the equilibrium will",
+    "records": [
+      {
+        "id": "6a98e5b5910bb37b0e5582bd",
+        "subject": "Chemistry",
+        "chapter": "Equilibrium",
+        "subtopic": "Law of Mass Action and Equilibrium Constants (Kp, Kc)",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "to the right",
+        "options": [
+          "to the left",
+          "to the right",
+          "not change",
+          "depend on the temperature"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Decreasing the volume increases the pressure. The forward reaction produces more moles of gas (1 + 1 = 2 moles) than the",
+        "usedInTests": [
+          "bitsat-SUBJECT-Chemistry-3"
+        ]
+      },
+      {
+        "id": "6b0f66cf668ca4acdddde2c7",
+        "subject": "Chemistry",
+        "chapter": "Equilibrium",
+        "subtopic": "Law of Mass Action and Equilibrium Constants (Kp, Kc)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "to the left",
+        "options": [
+          "to the left",
+          "to the right",
+          "not change",
+          "depend on the temperature"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Decreasing the volume increases the pressure of the system. By Le Chatelier's principle, the equilibrium shifts toward t",
+        "usedInTests": [
+          "bitsat-SUBJECT-Chemistry-3"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0015",
+    "questionPreview": "Which of the following ions is diamagnetic?",
+    "records": [
+      {
+        "id": "6a98e5fc910bb37b0e558396",
+        "subject": "Chemistry",
+        "chapter": "d- and f-Block Elements",
+        "subtopic": "Interstitial Compounds and Alloys",
+        "type": "MCQ",
+        "correctAnswer": 2,
+        "answerText": "Cu^{+}",
+        "options": [
+          "Ti^{3+}",
+          "V^{2+}",
+          "Cu^{+}",
+          "Cr^{3+}"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Cu^{+} has an electronic configuration of [Ar] 3d^{10}, meaning all its d-orbitals are filled, resulting in no unpaired ",
+        "usedInTests": [
+          "jee-mains-PART-7"
+        ]
+      },
+      {
+        "id": "6a98ffb83f04f6b32d4984b4",
+        "subject": "Chemistry",
+        "chapter": "Atomic Structure",
+        "subtopic": "Electronic Configuration (Aufbau, Pauli, Hund Rules)",
+        "type": "multiple-choice",
+        "correctAnswer": 0,
+        "answerText": "$\\text{Sc}^{3+}$ ($Z = 21$)",
+        "options": [
+          "$\\text{Sc}^{3+}$ ($Z = 21$)",
+          "$\\text{Cr}^{3+}$ ($Z = 24$)",
+          "$\\text{Fe}^{3+}$ ($Z = 26$)",
+          "$\\text{Mn}^{2+}$ ($Z = 25$)"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "$\\text{Sc}^{3+}$ is $[\\text{Ar}]$, having all completely filled electron shells with 0 unpaired electrons, making it dia",
+        "usedInTests": [
+          "jee-mains-PART-1"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0016",
+    "questionPreview": "According to Valence Bond Theory (VBT), the hybridization of the central metal ion in $\\ce{[Co(NH3)6]^{3+}}$ is:",
+    "records": [
+      {
+        "id": "6a98e608910bb37b0e5583fc",
+        "subject": "Chemistry",
+        "chapter": "Coordination Compounds",
+        "subtopic": "Valence Bond Theory (VBT) in Coordination Compounds",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "d^2sp^3",
+        "options": [
+          "sp^3d^2",
+          "d^2sp^3",
+          "sp^3",
+          "d^2sp"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Ammonia is a strong field ligand, causing pairing of electrons. Cobalt(III) is in the +3 oxidation state and has an octa",
+        "usedInTests": [
+          "bitsat-MOCK-22",
+          "bitsat-BIO-FULL-24"
+        ]
+      },
+      {
+        "id": "6a98fac4b89acd4c6047d37d",
+        "subject": "Chemistry",
+        "chapter": "Coordination Compounds",
+        "subtopic": "Valence Bond Theory (VBT) in Coordination Compounds",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "d²sp³",
+        "options": [
+          "sp³d²",
+          "d²sp³",
+          "sp³",
+          "d²sp²"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "In [Co(NH₃)₆]³⁺, cobalt has an oxidation state of +3. Ammonia is a strong field ligand, causing pairing of electrons. Th",
+        "usedInTests": [
+          "bitsat-MOCK-22"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0017",
+    "questionPreview": "What is the IUPAC name of the following molecule: Cl-CH2-CH2-Br?",
+    "records": [
+      {
+        "id": "6a98e60e910bb37b0e558414",
+        "subject": "Chemistry",
+        "chapter": "Organic Chemistry: Some Basic Principles and Techniques",
+        "subtopic": "Classification and IUPAC Nomenclature of Organic Compounds",
+        "type": "MCQ",
+        "correctAnswer": 2,
+        "answerText": "1-chloro-2-bromoethane",
+        "options": [
+          "1-bromo-2-chloroethane",
+          "2-bromo-1-chloroethane",
+          "1-chloro-2-bromoethane",
+          "Bromo-chloroethane"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "The longest carbon chain is ethane. Substituents are named alphabetically: bromo comes before chloro. The lowest possibl",
+        "usedInTests": []
+      },
+      {
+        "id": "6b0f68c202225fe9a84a275c",
+        "subject": "Chemistry",
+        "chapter": "Organic Chemistry: Some Basic Principles and Techniques",
+        "subtopic": "Classification and IUPAC Nomenclature of Organic Compounds",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "1-bromo-2-chloroethane",
+        "options": [
+          "1-bromo-2-chloroethane",
+          "2-bromo-1-chloroethane",
+          "1-chloro-2-bromoethane",
+          "Bromo-chloroethane"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "The longest carbon chain is ethane. Since substituents at positions 1 and 2 give the same locant set {1, 2}, alphabetica",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0018",
+    "questionPreview": "Which of the following techniques is most suitable for separating a mixture of two miscible liquids with significantly different boiling poi",
+    "records": [
+      {
+        "id": "6a98e60e910bb37b0e558418",
+        "subject": "Chemistry",
+        "chapter": "Purification and Characterisation of Organic Compounds",
+        "subtopic": "Purification Methods (Crystallisation, Sublimation, Distillation, Chromatography)",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "Fractional distillation",
+        "options": [
+          "Simple distillation",
+          "Fractional distillation",
+          "Sublimation",
+          "Crystallization"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Fractional distillation is used to separate miscible liquids with close boiling points. Simple distillation is for liqui",
+        "usedInTests": []
+      },
+      {
+        "id": "6b0f69c49c9fe08d61dc203b",
+        "subject": "Chemistry",
+        "chapter": "Purification and Characterisation of Organic Compounds",
+        "subtopic": "Purification Methods (Crystallisation, Sublimation, Distillation, Chromatography)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Simple distillation",
+        "options": [
+          "Simple distillation",
+          "Fractional distillation",
+          "Sublimation",
+          "Crystallization"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Simple distillation is used to separate miscible liquids that have significantly different boiling points (typically > 2",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0020",
+    "questionPreview": "The value of $\\cos 20^{\\circ} \\cos 40^{\\circ} \\cos 80^{\\circ}$ is equal to:",
+    "records": [
+      {
+        "id": "6a98e8c2910bb37b0e5586e4",
+        "subject": "Mathematics",
+        "chapter": "Trigonometric Identities",
+        "subtopic": "Compound Angles, Multiple/Submultiple Angles and Sum/Product Formulas",
+        "type": "MCQ",
+        "correctAnswer": 2,
+        "answerText": "$\\frac{1}{8}$",
+        "options": [
+          "$\\frac{1}{2}$",
+          "$\\frac{1}{4}$",
+          "$\\frac{1}{8}$",
+          "$\\frac{1}{16}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Using the standard identity $\\cos \\theta \\cos(60^{\\circ} - \\theta) \\cos(60^{\\circ} + \\theta) = \\frac{1}{4} \\cos 3\\theta$",
+        "usedInTests": [
+          "jee-mains-CHAPTER-Mathematics-Trigonometric-Functions-11",
+          "jee-mains-CHAPTER-Mathematics-Trigonometric-Identities-11"
+        ]
+      },
+      {
+        "id": "6aa234e7b013bbea9b1e66d6",
+        "subject": "Mathematics",
+        "chapter": "Trigonometric Identities",
+        "subtopic": "Compound Angles, Multiple/Submultiple Angles and Sum/Product Formulas",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\sqrt{3}$",
+        "options": [
+          "$\\sqrt{3}$",
+          "$\\frac{1}{\\sqrt{3}}$",
+          "$1$",
+          "$3$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Using the identity $\\tan\\theta \\tan(60^\\circ - \\theta) \\tan(60^\\circ + \\theta) = \\tan 3\\theta$ with $\\theta = 20^\\circ$:",
+        "usedInTests": [
+          "bitsat-SUBTOPIC-Mathematics-Trigonometric-equations-and-general-solutions"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0021",
+    "questionPreview": "The value of $\\tan 15^{\\circ} + \\cot 15^{\\circ}$ is equal to:",
+    "records": [
+      {
+        "id": "6a98e8c6910bb37b0e5586f3",
+        "subject": "Mathematics",
+        "chapter": "Trigonometric Identities",
+        "subtopic": "Compound Angles, Multiple/Submultiple Angles and Sum/Product Formulas",
+        "type": "MCQ",
+        "correctAnswer": 2,
+        "answerText": "$4$",
+        "options": [
+          "$2$",
+          "$2\\sqrt{3}$",
+          "$4$",
+          "$4\\sqrt{3}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "We know that $\\tan 15^{\\circ} = 2 - \\sqrt{3}$ and $\\cot 15^{\\circ} = 2 + \\sqrt{3}$.\nTherefore:\n$$\\tan 15^{\\circ} + \\cot ",
+        "usedInTests": [
+          "jee-mains-CHAPTER-Mathematics-Trigonometric-Functions-11",
+          "jee-mains-CHAPTER-Mathematics-Trigonometric-Identities-11"
+        ]
+      },
+      {
+        "id": "6a98ffd03f04f6b32d499789",
+        "subject": "Mathematics",
+        "chapter": "Trigonometric Identities",
+        "subtopic": "Compound Angles, Multiple/Submultiple Angles and Sum/Product Formulas",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\frac{1}{\\sqrt{2}}$",
+        "options": [
+          "$\\frac{1}{\\sqrt{2}}$",
+          "$\\frac{\\sqrt{3}}{2}$",
+          "$\\frac{1}{2}$",
+          "$\\frac{\\sqrt{2}}{\\sqrt{3}}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "$$\\cos 15^{\\circ} - \\sin 15^{\\circ} = \\sqrt{2}\\left(\\frac{1}{\\sqrt{2}}\\cos 15^{\\circ} - \\frac{1}{\\sqrt{2}}\\sin 15^{\\circ",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0022",
+    "questionPreview": "Evaluate the limit: $\\lim_{x \\to 0^+} x \\ln(x)$",
+    "records": [
+      {
+        "id": "6a98e8f7910bb37b0e55873b",
+        "subject": "Mathematics",
+        "chapter": "Limits, Continuity and Differentiability",
+        "subtopic": "Standard Limits, Indeterminate Forms, L Hospital Rule, Series Expansion and Sandwich Theorem",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "0",
+        "options": [
+          "1",
+          "0",
+          "$\\infty$",
+          "-1"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Rewrite the expression in the form $\\frac{\\infty}{\\infty}$:\n$$\\lim_{x \\to 0^+} x\\ln(x) = \\lim_{x \\to 0^+} \\frac{\\ln x}{1",
+        "usedInTests": [
+          "bitsat-MOCK-14",
+          "bitsat-SUBTOPIC-Mathematics-Standard-limits-and-evaluation-of-indeterminate-forms",
+          "jee-mains-CHAPTER-Mathematics-Limits-and-Derivatives-11",
+          "jee-mains-CHAPTER-Mathematics-Continuity-and-Differentiability-12",
+          "jee-mains-CHAPTER-Mathematics-Limits,-Continuity-&-Differentiability-12",
+          "jee-mains-PART-4",
+          "bitsat-MOCK-1",
+          "bitsat-SUBJECT-Mathematics-2"
+        ]
+      },
+      {
+        "id": "6a98e8f7910bb37b0e558741",
+        "subject": "Mathematics",
+        "chapter": "Limits, Continuity and Differentiability",
+        "subtopic": "Standard Limits, Indeterminate Forms, L Hospital Rule, Series Expansion and Sandwich Theorem",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "1",
+        "options": [
+          "0",
+          "1",
+          "$\\infty$",
+          "$\\pi$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "This is an indeterminate form of type $\\frac{0}{0}$. Applying L'Hospital's rule:\n$$\\lim_{x \\to 0} \\frac{\\frac{1}{1+x^2}}",
+        "usedInTests": [
+          "bitsat-MOCK-14",
+          "jee-mains-PART-4",
+          "bitsat-MOCK-1",
+          "bitsat-SUBJECT-Mathematics-2"
+        ]
+      },
+      {
+        "id": "6a98ffd23f04f6b32d49992d",
+        "subject": "Mathematics",
+        "chapter": "Limits, Continuity and Differentiability",
+        "subtopic": "Standard Limits, Indeterminate Forms, L Hospital Rule, Series Expansion and Sandwich Theorem",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "1",
+        "options": [
+          "1",
+          "0",
+          "$\\infty$",
+          "$e$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Form $\\infty^0$. Let $y = (\\cot x)^{\\sin x}$:\n$$\\ln y = \\sin x \\ln(\\cot x) = \\frac{\\ln(\\cot x)}{\\csc x}.$$\nThis is an in",
+        "usedInTests": [
+          "bitsat-MOCK-14"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0023",
+    "questionPreview": "Evaluate the limit: $\\lim_{x \\to 0} \\frac{x - \\sin(x)}{x^3}$",
+    "records": [
+      {
+        "id": "6a98e8f7910bb37b0e55873f",
+        "subject": "Mathematics",
+        "chapter": "Limits, Continuity and Differentiability",
+        "subtopic": "Standard Limits, Indeterminate Forms, L Hospital Rule, Series Expansion and Sandwich Theorem",
+        "type": "MCQ",
+        "correctAnswer": 2,
+        "answerText": "$\\frac{1}{6}$",
+        "options": [
+          "0",
+          "1",
+          "$\\frac{1}{6}$",
+          "$\\frac{1}{3}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Using the Taylor expansion $\\sin x = x - \\frac{x^3}{6} + O(x^5)$:\n$$\\lim_{x \\to 0} \\frac{x - \\left(x - \\frac{x^3}{6} + \\",
+        "usedInTests": [
+          "bitsat-MOCK-14",
+          "bitsat-SUBTOPIC-Mathematics-L-Hospital-rule",
+          "jee-mains-PART-4",
+          "bitsat-MOCK-3",
+          "bitsat-SUBJECT-Mathematics-3"
+        ]
+      },
+      {
+        "id": "6a98ffd23f04f6b32d4998f5",
+        "subject": "Mathematics",
+        "chapter": "Limits, Continuity and Differentiability",
+        "subtopic": "Standard Limits, Indeterminate Forms, L Hospital Rule, Series Expansion and Sandwich Theorem",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\frac{1}{3}$",
+        "options": [
+          "$\\frac{1}{3}$",
+          "$\\frac{1}{6}$",
+          "1",
+          "$\\frac{2}{3}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Applying L'Hospital's rule:\n$$\\lim_{x \\to 0} \\frac{\\sec^2 x - 1}{3x^2} = \\lim_{x \\to 0} \\frac{\\tan^2 x}{3x^2} = \\frac{1}",
+        "usedInTests": [
+          "bitsat-MOCK-14",
+          "jee-mains-PART-4"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0246",
+    "questionPreview": "If the surface tension of a liquid is T, the work done in forming a spherical drop of radius r is:",
+    "records": [
+      {
+        "id": "6a98f9f0b89acd4c6047d097",
+        "subject": "Physics",
+        "chapter": "Mechanical Properties of Fluids",
+        "subtopic": "Excess Pressure in Drops/Bubbles and Capillarity",
+        "type": "MCQ",
+        "correctAnswer": 2,
+        "answerText": "$8 \\pi r^2 T$",
+        "options": [
+          "$4 \\pi r^2 T$",
+          "$2 \\pi r^2 T$",
+          "$8 \\pi r^2 T$",
+          "$\\pi r^2 T$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "The surface area of a sphere is 4 $\\pi$ r^2. To form the drop, this entire area is created from bulk liquid, meaning the",
+        "usedInTests": [
+          "bitsat-SUBTOPIC-Physics-Surface-tension-surface-energy-and-capillarity",
+          "neet-CHAPTER-Physics-Mechanical-Properties-of-Solids-11",
+          "neet-CHAPTER-Physics-Mechanical-Properties-of-Fluids-11",
+          "jee-mains-CHAPTER-Physics-Mechanical-Properties-of-Solids-11",
+          "jee-mains-CHAPTER-Physics-Mechanical-Properties-of-Fluids-11",
+          "neet-CHAPTER-Physics-Properties-of-Solids-and-Liquids-11",
+          "jee-mains-CHAPTER-Physics-Properties-of-Solids-and-Liquids-11",
+          "jee-mains-CHAPTER-Physics-Properties-of-Solids-and-Liquids",
+          "jee-mains-CHAPTER-Physics-Properties-of-Solids-and-Liquids-All-Test",
+          "neet-CHAPTER-Physics-Properties-of-Solids-and-Liquids",
+          "neet-CHAPTER-Physics-Properties-of-Solids-and-Liquids-All-Test"
+        ]
+      },
+      {
+        "id": "6b0f7970b5b64f95a2283342",
+        "subject": "Physics",
+        "chapter": "Mechanical Properties of Fluids",
+        "subtopic": "Excess Pressure in Drops/Bubbles and Capillarity",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$4 \\pi r^2 T$",
+        "options": [
+          "$4 \\pi r^2 T$",
+          "$2 \\pi r^2 T$",
+          "$8 \\pi r^2 T$",
+          "$\\pi r^2 T$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "A spherical liquid drop has only one free surface of area $4\\pi r^2$ (unlike a soap bubble, which has two surfaces). The",
+        "usedInTests": [
+          "bitsat-SUBTOPIC-Physics-Surface-tension-surface-energy-and-capillarity",
+          "neet-CHAPTER-Physics-Mechanical-Properties-of-Solids-11",
+          "neet-CHAPTER-Physics-Mechanical-Properties-of-Fluids-11",
+          "jee-mains-CHAPTER-Physics-Mechanical-Properties-of-Solids-11",
+          "jee-mains-CHAPTER-Physics-Mechanical-Properties-of-Fluids-11",
+          "neet-CHAPTER-Physics-Properties-of-Solids-and-Liquids-11",
+          "jee-mains-CHAPTER-Physics-Properties-of-Solids-and-Liquids-11",
+          "jee-mains-CHAPTER-Physics-Properties-of-Solids-and-Liquids",
+          "jee-mains-CHAPTER-Physics-Properties-of-Solids-and-Liquids-All-Test",
+          "neet-CHAPTER-Physics-Properties-of-Solids-and-Liquids",
+          "neet-CHAPTER-Physics-Properties-of-Solids-and-Liquids-All-Test"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0251",
+    "questionPreview": "The Ksp of PbCl2 is $ 1.7 \\times 10^{-5} $. What is the solubility of PbCl2 in a 0.1 M NaCl solution?",
+    "records": [
+      {
+        "id": "6a98faa4b89acd4c6047d2be",
+        "subject": "Chemistry",
+        "chapter": "Equilibrium",
+        "subtopic": "Solubility Product (Ksp) and Precipitation",
+        "type": "MCQ",
+        "correctAnswer": 2,
+        "answerText": "$ 2.3 \\times 10^{-3} \\text{ M} $",
+        "options": [
+          "$ 1.7 \\times 10^{-5} \\text{ M} $",
+          "$ 1.3 \\times 10^{-2} \\text{ M} $",
+          "$ 2.3 \\times 10^{-3} \\text{ M} $",
+          "$ 1.7 \\times 10^{-3} \\text{ M} $"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Let s be the molar solubility of PbCl2. Then $ [Pb^{2+}] = s $ and $ [Cl^-] = 2s + 0.1 $. Ksp = $ [Pb^{2+}][Cl^-]^2 = s(",
+        "usedInTests": [
+          "jee-mains-PART-3"
+        ]
+      },
+      {
+        "id": "6b0f7a4e08a29db90ad25fd8",
+        "subject": "Chemistry",
+        "chapter": "Equilibrium",
+        "subtopic": "Solubility Product (Ksp) and Precipitation",
+        "type": "MCQ",
+        "correctAnswer": 3,
+        "answerText": "$ 1.7 \\times 10^{-3} \\text{ M} $",
+        "options": [
+          "$ 1.7 \\times 10^{-5} \\text{ M} $",
+          "$ 1.3 \\times 10^{-2} \\text{ M} $",
+          "$ 2.3 \\times 10^{-3} \\text{ M} $",
+          "$ 1.7 \\times 10^{-3} \\text{ M} $"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Let $s$ be the molar solubility of $\\text{PbCl}_2$ in $0.1\\text{ M NaCl}$. Then $[\\text{Pb}^{2+}] = s$ and $[\\text{Cl}^-",
+        "usedInTests": [
+          "jee-mains-PART-3"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0254",
+    "questionPreview": "According to Fajan's rules, covalent character in an ionic bond is favored by:",
+    "records": [
+      {
+        "id": "6a98ffb93f04f6b32d49859c",
+        "subject": "Chemistry",
+        "chapter": "Chemical Bonding and Molecular Structure",
+        "subtopic": "Ionic and Covalent Bonding (Lewis Structures, Formal Charge)",
+        "type": "multiple-choice",
+        "correctAnswer": 0,
+        "answerText": "Small cation, large anion, and high charges on both ions",
+        "options": [
+          "Small cation, large anion, and high charges on both ions",
+          "Large cation, small anion, and low charges",
+          "Large cation and low charge",
+          "Small anion and large cation"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "High polarizing power of a small, highly charged cation combined with high polarizability of a large anion distorts the ",
+        "usedInTests": [
+          "bitsat-MOCK-22",
+          "bitsat-BIO-FULL-13",
+          "bitsat-MOCK-3"
+        ]
+      },
+      {
+        "id": "6b20f55f0dc3360cc88b2d6c",
+        "subject": "Chemistry",
+        "chapter": "Chemical Bonding and Molecular Structure",
+        "subtopic": "Fajan Rules and Covalent Character",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Small cation, large anion, and high charge on both cation and anion",
+        "options": [
+          "Small cation, large anion, and high charge on both cation and anion",
+          "Large cation, small anion, and low charge on both ions",
+          "Small anion and large cation with $+1$ charge",
+          "Zero polarizability of the anion"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Small, highly charged cations and large, highly charged anions maximize polarization and covalent character.",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0255",
+    "questionPreview": "Which of the following compounds has the lowest boiling point?",
+    "records": [
+      {
+        "id": "6a98ffb93f04f6b32d4985c5",
+        "subject": "Chemistry",
+        "chapter": "Chemical Bonding and Molecular Structure",
+        "subtopic": "Ionic and Covalent Bonding (Lewis Structures, Formal Charge)",
+        "type": "multiple-choice",
+        "correctAnswer": 0,
+        "answerText": "$\\text{H}_2\\text{S}$",
+        "options": [
+          "$\\text{H}_2\\text{S}$",
+          "$\\text{H}_2\\text{O}$",
+          "$\\text{H}_2\\text{Se}$",
+          "$\\text{H}_2\\text{Te}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "$\\text{H}_2\\text{S}$ lacks hydrogen bonding and has small molecular weight, boiling at -$60^\\circ$$\\text{C}$.",
+        "usedInTests": [
+          "jee-mains-PART-2"
+        ]
+      },
+      {
+        "id": "6a9e27bcd22f5162baf18e58",
+        "subject": "Chemistry",
+        "chapter": "Organic Compounds Containing Oxygen",
+        "subtopic": "Ethers: Preparation and Cleavage with HI",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Ethoxyethane ($M = 74\\text{ g/mol}$)",
+        "options": [
+          "Ethoxyethane ($M = 74\\text{ g/mol}$)",
+          "Butan-1-ol ($M = 74\\text{ g/mol}$)",
+          "Butan-2-ol ($M = 74\\text{ g/mol}$)",
+          "2-Methylpropan-1-ol ($M = 74\\text{ g/mol}$)"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Ethoxyethane (diethyl ether) cannot form intermolecular hydrogen bonds with itself and boils at only $35^\\circ\\text{C}$,",
+        "usedInTests": [
+          "neet-PART-9"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0259",
+    "questionPreview": "The correct order of boiling points for Group 15 hydrides is:",
+    "records": [
+      {
+        "id": "6a98ffbe3f04f6b32d4989ce",
+        "subject": "Chemistry",
+        "chapter": "Classification of Elements and Periodicity in Properties",
+        "subtopic": "Modern Periodic Law and Electronic Configuration (s, p, d, f Blocks)",
+        "type": "multiple-choice",
+        "correctAnswer": 0,
+        "answerText": "$\\text{BiH}_3$ > $\\text{SbH}_3$ > $\\text{NH}_3$ > $\\text{AsH}_3$ > $\\text{PH}_3$",
+        "options": [
+          "$\\text{BiH}_3$ > $\\text{SbH}_3$ > $\\text{NH}_3$ > $\\text{AsH}_3$ > $\\text{PH}_3$",
+          "$\\text{NH}_3$ > $\\text{PH}_3$ > $\\text{AsH}_3$ > $\\text{SbH}_3$ > $\\text{BiH}_3$",
+          "$\\text{BiH}_3$ > $\\text{NH}_3$ > $\\text{SbH}_3$ > $\\text{AsH}_3$ > $\\text{PH}_3$",
+          "$\\text{PH}_3$ < $\\text{AsH}_3$ < $\\text{NH}_3$ < $\\text{SbH}_3$ < $\\text{BiH}_3$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "$\\text{NH}_3$ has intermolecular H-bonding, raising its boiling point above $\\text{PH}_3$ and $\\text{AsH}_3$. However, m",
+        "usedInTests": [
+          "neet-PART-2"
+        ]
+      },
+      {
+        "id": "6a9905bbb0967d6404333154",
+        "subject": "Chemistry",
+        "chapter": "P-Block Elements",
+        "subtopic": "Group 15 (Nitrogen Family: Ammonia, Nitric Acid, Oxides, Phosphorus)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\text{PH}_3 < \\text{AsH}_3 < \\text{NH}_3 < \\text{SbH}_3 < \\text{BiH}_3$",
+        "options": [
+          "$\\text{PH}_3 < \\text{AsH}_3 < \\text{NH}_3 < \\text{SbH}_3 < \\text{BiH}_3$",
+          "$\\text{NH}_3 < \\text{PH}_3 < \\text{AsH}_3 < \\text{SbH}_3 < \\text{BiH}_3$",
+          "$\\text{BiH}_3 < \\text{SbH}_3 < \\text{AsH}_3 < \\text{PH}_3 < \\text{NH}_3$",
+          "$\\text{PH}_3 < \\text{NH}_3 < \\text{AsH}_3 < \\text{SbH}_3 < \\text{BiH}_3$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Due to intermolecular hydrogen bonding, $\\text{NH}_3$ has a higher boiling point than $\\text{PH}_3$ and $\\text{AsH}_3$. ",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0260",
+    "questionPreview": "Which of the following species has the highest electronegativity?",
+    "records": [
+      {
+        "id": "6a98ffbe3f04f6b32d4989ef",
+        "subject": "Chemistry",
+        "chapter": "Classification of Elements and Periodicity in Properties",
+        "subtopic": "Electron Gain Enthalpy and Electronegativity",
+        "type": "multiple-choice",
+        "correctAnswer": 0,
+        "answerText": "$\\text{Mn}^{7+}$",
+        "options": [
+          "$\\text{Mn}^{7+}$",
+          "$\\text{Mn}^{4+}$",
+          "$\\text{Mn}^{2+}$",
+          "$\\text{Mn}^{0}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "With increasing positive oxidation state, the effective nuclear charge on valence electrons increases dramatically. Thus",
+        "usedInTests": []
+      },
+      {
+        "id": "6a98ffbe3f04f6b32d4989fd",
+        "subject": "Chemistry",
+        "chapter": "Classification of Elements and Periodicity in Properties",
+        "subtopic": "Electron Gain Enthalpy and Electronegativity",
+        "type": "multiple-choice",
+        "correctAnswer": 0,
+        "answerText": "$\\text{CH}_3^+$",
+        "options": [
+          "$\\text{CH}_3^+$",
+          "$\\text{CH}_3^-$",
+          "$\\text{CH}_3$^\\bullet",
+          "$\\text{CH}_4$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "The positively charged carbocation carbon ($\\text{CH}_3^+$) has an empty orbital, severe electron deficiency, and highes",
+        "usedInTests": [
+          "neet-PART-2"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0262",
+    "questionPreview": "The number of solutions of the equation $z^2 + |z| = 0$ is:",
+    "records": [
+      {
+        "id": "6a98ffca3f04f6b32d4992e1",
+        "subject": "Mathematics",
+        "chapter": "Complex Numbers",
+        "subtopic": "Square Roots and Triangle Inequality",
+        "type": "numerical",
+        "correctAnswer": "3",
+        "answerText": "3",
+        "options": [],
+        "hasExplanation": true,
+        "explanationPreview": "Let $z = x + iy$. Then $z^2 = -|z|$.\\nSince $-|z|$ is real and $\\le 0$, $z^2$ is real and $\\le 0$, which implies $x = 0$",
+        "usedInTests": []
+      },
+      {
+        "id": "6b212896a6e5ef772914e05f",
+        "subject": "Mathematics",
+        "chapter": "Complex Numbers",
+        "subtopic": "Cube Roots and nth Roots of Unity (De Moivre Theorem)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$4$",
+        "options": [
+          "$4$",
+          "$3$",
+          "$2$",
+          "$1$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Taking modulus gives $|z|^2 = |z|$, so $|z| = 0$ ($z = 0$) or $|z| = 1$. When $|z| = 1$, $\\bar{z} = 1/z$, so $z^3 = -1$,",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0267",
+    "questionPreview": "The coefficient of $x^7$ in the expansion of $\\left(1 - x - x^2 + x^3\\right)^6$ is:",
+    "records": [
+      {
+        "id": "6a98ffcd3f04f6b32d499586",
+        "subject": "Mathematics",
+        "chapter": "Binomial Theorem",
+        "subtopic": "Coefficient Estimation and Multinomial Theorem",
+        "type": "Numerical",
+        "correctAnswer": -144,
+        "answerText": "-144",
+        "options": [],
+        "hasExplanation": true,
+        "explanationPreview": "Factor: $1 - x - x^2 + x^3 = (1-x)(1-x^2)$. Then $\\left(1 - x - x^2 + x^3\\right)^6 = (1-x)^6 (1-x^2)^6$. We need $r + 2k",
+        "usedInTests": [
+          "jee-mains-PART-3"
+        ]
+      },
+      {
+        "id": "6aa234e2b013bbea9b1e666d",
+        "subject": "Mathematics",
+        "chapter": "Binomial Theorem",
+        "subtopic": "Coefficient Estimation and Multinomial Theorem",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "$-144$",
+        "options": [
+          "$-132$",
+          "$-144$",
+          "$144$",
+          "$132$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Factor the expression: $1 - x - x^2 + x^3 = (1 - x) - x^2(1 - x) = (1 - x)(1 - x^2) = (1 - x)^2 (1 + x)$. Thus $(1 - x -",
+        "usedInTests": [
+          "bitsat-SUBTOPIC-Mathematics-Coefficient-estimation"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0268",
+    "questionPreview": "The number of solutions of the equation $\\sin 5x \\cos 3x = \\sin 6x \\cos 2x$ in the interval $[0, 2\\pi]$ is:",
+    "records": [
+      {
+        "id": "6a98ffd03f04f6b32d4997a7",
+        "subject": "Mathematics",
+        "chapter": "Trigonometric Identities",
+        "subtopic": "Trigonometric Equations and General Solutions",
+        "type": "MCQ",
+        "correctAnswer": 2,
+        "answerText": "$9$",
+        "options": [
+          "$5$",
+          "$7$",
+          "$9$",
+          "$11$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Multiply both sides by $2$ and use product-to-sum identities:\n$$2\\sin 5x \\cos 3x = 2\\sin 6x \\cos 2x$$\n$$\\sin 8x + \\sin 2",
+        "usedInTests": []
+      },
+      {
+        "id": "6aa234e7b013bbea9b1e66d9",
+        "subject": "Mathematics",
+        "chapter": "Trigonometric Identities",
+        "subtopic": "Trigonometric Equations and General Solutions",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$3$",
+        "options": [
+          "$3$",
+          "$4$",
+          "$5$",
+          "$6$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Multiplying both sides by 2: $2\\sin 5x \\cos 3x = 2\\sin 6x \\cos 2x \\implies \\sin 8x + \\sin 2x = \\sin 8x + \\sin 4x \\implie",
+        "usedInTests": [
+          "bitsat-SUBTOPIC-Mathematics-Multiple-and-sub-multiple-angles",
+          "bitsat-SUBTOPIC-Mathematics-Trigonometric-equations-and-general-solutions",
+          "jee-mains-CHAPTER-Mathematics-Trigonometric-Functions-11",
+          "jee-mains-CHAPTER-Mathematics-Trigonometric-Identities-11"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0269",
+    "questionPreview": "In any triangle $ABC$, the maximum value of $\\sin A + \\sin B + \\sin C$ is:",
+    "records": [
+      {
+        "id": "6a98ffd03f04f6b32d4997b9",
+        "subject": "Mathematics",
+        "chapter": "Trigonometric Identities",
+        "subtopic": "Maximum and Minimum Values of Trigonometric Expressions",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "$\\frac{3\\sqrt{3}}{2}$",
+        "options": [
+          "$\\frac{3}{2}$",
+          "$\\frac{3\\sqrt{3}}{2}$",
+          "$3$",
+          "$\\frac{\\sqrt{3}}{2}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "The sine function is strictly concave on $(0, \\pi)$. By Jensen's inequality:\n$$\\frac{\\sin A + \\sin B + \\sin C}{3} \\le \\s",
+        "usedInTests": []
+      },
+      {
+        "id": "6a98ffd03f04f6b32d4997ba",
+        "subject": "Mathematics",
+        "chapter": "Trigonometric Identities",
+        "subtopic": "Maximum and Minimum Values of Trigonometric Expressions",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "$\\frac{1}{8}$",
+        "options": [
+          "$\\frac{1}{4}$",
+          "$\\frac{1}{8}$",
+          "$\\frac{3}{8}$",
+          "$\\frac{1}{16}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "For an acute triangle, using the AM-GM inequality along with Jensen's inequality:\n$$\\cos A \\cos B \\cos C \\le \\left(\\frac",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0271",
+    "questionPreview": "The value of $\\tan^{-1}(\\sqrt{3}) - \\sec^{-1}(-2)$ is:",
+    "records": [
+      {
+        "id": "6a98ffd03f04f6b32d4997cb",
+        "subject": "Mathematics",
+        "chapter": "Inverse Trigonometric Functions",
+        "subtopic": "Domain, Range, Graphs and Principal Values",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$-\\frac{\\pi}{3}$",
+        "options": [
+          "$-\\frac{\\pi}{3}$",
+          "$\\frac{\\pi}{3}$",
+          "$\\frac{2\\pi}{3}$",
+          "$-\\frac{2\\pi}{3}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "We evaluate each term: $\\tan^{-1}(\\sqrt{3}) = \\frac{\\pi}{3}$. For $\\sec^{-1}(-2)$, since $\\sec^{-1}(-x) = \\pi - \\sec^{-1",
+        "usedInTests": []
+      },
+      {
+        "id": "6b214e8c731fdde9f7c0d26a",
+        "subject": "Mathematics",
+        "chapter": "Inverse Trigonometric Functions",
+        "subtopic": "Sum and Difference Formulas",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\tan^{-1}\\left(\\frac{1}{7}\\right)$",
+        "options": [
+          "$\\tan^{-1}\\left(\\frac{1}{7}\\right)$",
+          "$\\tan^{-1}(1)$",
+          "$\\tan^{-1}\\left(\\frac{5}{7}\\right)$",
+          "$\\cot^{-1}(6)$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "$\\tan^{-1}\\left(\\frac{3 - 2}{1 + 6}\\right) = \\tan^{-1}\\left(\\frac{1}{7}\\right)$.",
+        "usedInTests": [
+          "jee-mains-SUBTOPIC-Mathematics-Sum-and-difference-formulas-for-inverse-trig-functions"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0276",
+    "questionPreview": "The value of $\\int x^2 \\ln x \\, dx$ is:",
+    "records": [
+      {
+        "id": "6a98ffd43f04f6b32d499a21",
+        "subject": "Mathematics",
+        "chapter": "Integrals",
+        "subtopic": "Indefinite Integration (Substitution, Parts, Partial Fractions, Algebraic/Trigonometric/Irrational)",
+        "type": "single_choice",
+        "correctAnswer": 0,
+        "answerText": "$\\frac{x^3}{3}\\ln x - \\frac{x^3}{9} + C$",
+        "options": [
+          "$\\frac{x^3}{3}\\ln x - \\frac{x^3}{9} + C$",
+          "$\\frac{x^3}{3}\\ln x - \\frac{x^3}{6} + C$",
+          "$\\frac{x^3}{3}\\ln x + \\frac{x^3}{9} + C$",
+          "$x^3 \\ln x - \\frac{x^3}{3} + C$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Integrate by parts with $u = \\ln x$ and $dv = x^2 dx$. Then $du = \\frac{1}{x}dx$ and $v = \\frac{x^3}{3}$. Thus $\\int x^2",
+        "usedInTests": []
+      },
+      {
+        "id": "6a98ffd43f04f6b32d499a28",
+        "subject": "Mathematics",
+        "chapter": "Integrals",
+        "subtopic": "Indefinite Integration (Substitution, Parts, Partial Fractions, Algebraic/Trigonometric/Irrational)",
+        "type": "single_choice",
+        "correctAnswer": 0,
+        "answerText": "$x \\tan x + \\ln|\\cos x| + C$",
+        "options": [
+          "$x \\tan x + \\ln|\\cos x| + C$",
+          "$x \\tan x - \\ln|\\cos x| + C$",
+          "$x \\tan x + \\ln|\\sec x| + C$",
+          "$\\tan x + x\\ln|\\cos x| + C$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Integrate by parts: $u = x, dv = \\sec^2 x dx \\implies du = dx, v = \\tan x$. Then $\\int x\\sec^2 x dx = x\\tan x - \\int \\ta",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0277",
+    "questionPreview": "The integral $\\int \\arcsin(x) dx$ is equal to:",
+    "records": [
+      {
+        "id": "6a98ffd43f04f6b32d499a22",
+        "subject": "Mathematics",
+        "chapter": "Integrals",
+        "subtopic": "Indefinite Integration (Substitution, Parts, Partial Fractions, Algebraic/Trigonometric/Irrational)",
+        "type": "single_choice",
+        "correctAnswer": 0,
+        "answerText": "$x \\arcsin(x) + \\sqrt{1 - x^2} + C$",
+        "options": [
+          "$x \\arcsin(x) + \\sqrt{1 - x^2} + C$",
+          "$x \\arcsin(x) - \\sqrt{1 - x^2} + C$",
+          "$\\frac{\\arcsin(x)}{\\sqrt{1 - x^2}} + C$",
+          "$x \\arcsin(x) + \\frac{1}{\\sqrt{1 - x^2}} + C$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Let $u = \\arcsin x, dv = dx$. Then $du = \\frac{dx}{\\sqrt{1 - x^2}}, v = x$. Thus $\\int \\arcsin x dx = x\\arcsin x - \\int ",
+        "usedInTests": []
+      },
+      {
+        "id": "6a98ffd43f04f6b32d499a27",
+        "subject": "Mathematics",
+        "chapter": "Integrals",
+        "subtopic": "Indefinite Integration (Substitution, Parts, Partial Fractions, Algebraic/Trigonometric/Irrational)",
+        "type": "single_choice",
+        "correctAnswer": 0,
+        "answerText": "$\\frac{x}{2} (\\cos(\\ln x) + \\sin(\\ln x)) + C$",
+        "options": [
+          "$\\frac{x}{2} (\\cos(\\ln x) + \\sin(\\ln x)) + C$",
+          "$\\frac{x}{2} (\\cos(\\ln x) - \\sin(\\ln x)) + C$",
+          "$x \\cos(\\ln x) + C$",
+          "$x \\sin(\\ln x) + C$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Substitute $t = \\ln x \\implies x = e^t, dx = e^t dt$. The integral becomes $\\int e^t \\cos t dt = \\frac{e^t}{2}(\\cos t + ",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0278",
+    "questionPreview": "The value of $\\int_1^e \\ln x \\, dx$ is:",
+    "records": [
+      {
+        "id": "6a98ffd43f04f6b32d499a26",
+        "subject": "Mathematics",
+        "chapter": "Integrals",
+        "subtopic": "Indefinite Integration (Substitution, Parts, Partial Fractions, Algebraic/Trigonometric/Irrational)",
+        "type": "single_choice",
+        "correctAnswer": 0,
+        "answerText": "$1$",
+        "options": [
+          "$1$",
+          "$e - 1$",
+          "$e$",
+          "$0$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Antiderivative of $\\ln x$ is $x\\ln x - x$. Evaluating from $1$ to $e$: $(e\\ln e - e) - (1\\ln 1 - 1) = (e - e) - (0 - 1) ",
+        "usedInTests": []
+      },
+      {
+        "id": "6b13f269e9494f43b36324f9",
+        "subject": "Mathematics",
+        "chapter": "Integrals",
+        "subtopic": "Indefinite Integration (Substitution, Parts, Partial Fractions, Algebraic/Trigonometric/Irrational)",
+        "type": "MCQ",
+        "correctAnswer": 2,
+        "answerText": "$\\frac{e(\\cos 1 + \\sin 1) - 1}{2}$",
+        "options": [
+          "$\\frac{e(\\cos 1 - \\sin 1) - 1}{2}$",
+          "$\\frac{e(\\cos 1 + \\sin 1) + 1}{2}$",
+          "$\\frac{e(\\cos 1 + \\sin 1) - 1}{2}$",
+          "$e(\\cos 1 + \\sin 1) - 1$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Let $I = \\int \\cos(\\ln x)\\,dx$. Integrating by parts with $u = \\cos(\\ln x)$ and $dv = dx$ gives $I = x\\cos(\\ln x) + \\int",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0279",
+    "questionPreview": "The value of $\\int_0^{\\pi/2} x \\sin x \\, dx$ is:",
+    "records": [
+      {
+        "id": "6a98ffd43f04f6b32d499a35",
+        "subject": "Mathematics",
+        "chapter": "Integrals",
+        "subtopic": "Indefinite Integration (Substitution, Parts, Partial Fractions, Algebraic/Trigonometric/Irrational)",
+        "type": "numerical",
+        "correctAnswer": "1",
+        "answerText": "1",
+        "options": [],
+        "hasExplanation": true,
+        "explanationPreview": "Antiderivative is $-x\\cos x + \\sin x$. Evaluating from $0$ to $\\pi/2$: $(-\\frac{\\pi}{2}\\cos(\\pi/2) + \\sin(\\pi/2)) - (0 +",
+        "usedInTests": []
+      },
+      {
+        "id": "6b13f269e9494f43b36324e2",
+        "subject": "Mathematics",
+        "chapter": "Integrals",
+        "subtopic": "Definite Integrals and Their Properties (Fundamental Theorem of Calculus)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\pi \\ln 2$",
+        "options": [
+          "$\\pi \\ln 2$",
+          "$\\frac{\\pi}{2}\\ln 2$",
+          "$-\\pi \\ln 2$",
+          "$2\\pi \\ln 2$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "We have $\\tan x + \\cot x = \\frac{\\sin^2 x + \\cos^2 x}{\\sin x\\cos x} = \\frac{2}{\\sin 2x}$. Thus $I = \\int_0^{\\pi/2} \\ln 2",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0281",
+    "questionPreview": "The area bounded by the curves $y = e^x$, $y = e^{-x}$, and the line $x = 1$ is:",
+    "records": [
+      {
+        "id": "6a98ffd63f04f6b32d499b71",
+        "subject": "Mathematics",
+        "chapter": "Areas",
+        "subtopic": "Area Between Two Curves (Lines, Parabolas, Circles)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$e + \\frac{1}{e} - 2\\,\\text{sq units}$",
+        "options": [
+          "$e + \\frac{1}{e} - 2\\,\\text{sq units}$",
+          "$e - \\frac{1}{e}\\,\\text{sq units}$",
+          "$e + \\frac{1}{e}\\,\\text{sq units}$",
+          "$2(e - 1)\\,\\text{sq units}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "For $x \\in [0, 1]$, $e^x \\ge e^{-x}$. $\\text{Area} = \\int_0^1 (e^x - e^{-x})\\,dx = [e^x + e^{-x}]_0^1 = (e + e^{-1}) - (",
+        "usedInTests": []
+      },
+      {
+        "id": "6b214e8c731fdde9f7c0d250",
+        "subject": "Mathematics",
+        "chapter": "Areas",
+        "subtopic": "Symmetrical Areas and Piecewise Integration",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$e + \\frac{1}{e} - 2$",
+        "options": [
+          "$e + \\frac{1}{e} - 2$",
+          "$e - \\frac{1}{e} - 2$",
+          "$e + \\frac{1}{e}$",
+          "$e - \\frac{1}{e}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "$\\int_0^1 (e^x - e^{-x})\\,dx = [e^x + e^{-x}]_0^1 = e + \\frac{1}{e} - 2$.",
+        "usedInTests": [
+          "jee-mains-SUBTOPIC-Mathematics-Symmetrical-areas-and-piecewise-integrations"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0285",
+    "questionPreview": "A reaction having $\\Delta H > 0$ and $\\Delta S > 0$ will be spontaneous at:",
+    "records": [
+      {
+        "id": "6a990182204545fcda1d8c77",
+        "subject": "Chemistry",
+        "chapter": "Chemical Thermodynamics",
+        "subtopic": "Gibbs Free Energy and Spontaneity",
+        "type": "multiple-choice",
+        "correctAnswer": 0,
+        "answerText": "High temperatures ($T > \\Delta H / \\Delta S$)",
+        "options": [
+          "High temperatures ($T > \\Delta H / \\Delta S$)",
+          "Low temperatures ($T < \\Delta H / \\Delta S$)",
+          "All temperatures",
+          "No temperature"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "At high temperatures, the positive $T\\Delta S$ term exceeds the positive $\\Delta H$, making $\\Delta G = \\Delta H - T\\Del",
+        "usedInTests": [
+          "bitsat-MOCK-14",
+          "bitsat-SUBTOPIC-Chemistry-Spontaneity"
+        ]
+      },
+      {
+        "id": "6a990182204545fcda1d8c7a",
+        "subject": "Chemistry",
+        "chapter": "Chemical Thermodynamics",
+        "subtopic": "Gibbs Free Energy and Spontaneity",
+        "type": "multiple-choice",
+        "correctAnswer": 0,
+        "answerText": "Low temperatures ($T < \\Delta H / \\Delta S$)",
+        "options": [
+          "Low temperatures ($T < \\Delta H / \\Delta S$)",
+          "High temperatures ($T > \\Delta H / \\Delta S$)",
+          "All temperatures",
+          "No temperature"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "At low temperatures, the favorable negative $\\Delta H$ outweighs the unfavorable $-T\\Delta S > 0$, making $\\Delta G < 0$",
+        "usedInTests": [
+          "bitsat-MOCK-14",
+          "bitsat-MOCK-19"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0287",
+    "questionPreview": "What is the basicity of orthophosphorous acid ($\\text{H}_3\\text{PO}_3$)?",
+    "records": [
+      {
+        "id": "6a990188204545fcda1d90c3",
+        "subject": "Chemistry",
+        "chapter": "P-Block Elements",
+        "subtopic": "Group 15 (Nitrogen Family: Ammonia, Nitric Acid, Oxides, Phosphorus)",
+        "type": "NUMERICAL",
+        "correctAnswer": "2",
+        "answerText": "2",
+        "options": [],
+        "hasExplanation": true,
+        "explanationPreview": "$\\text{H}_3\\text{PO}_3$ has two ionizable $-\\text{OH}$ groups, making it dibasic.",
+        "usedInTests": []
+      },
+      {
+        "id": "6a9905bbb0967d64043331cf",
+        "subject": "Chemistry",
+        "chapter": "P-Block Elements",
+        "subtopic": "Group 15 (Nitrogen Family: Ammonia, Nitric Acid, Oxides, Phosphorus)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "2 (dibasic)",
+        "options": [
+          "2 (dibasic)",
+          "1 (monobasic)",
+          "3 (tribasic)",
+          "4 (tetrabasic)"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "$\\text{H}_3\\text{PO}_3$ contains two ionizable $-\\text{OH}$ groups and one non-ionizable $\\text{P}-\\text{H}$ bond, makin",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0288",
+    "questionPreview": "What is the basicity of hypophosphorous acid ($\\text{H}_3\\text{PO}_2$)?",
+    "records": [
+      {
+        "id": "6a990188204545fcda1d90c4",
+        "subject": "Chemistry",
+        "chapter": "P-Block Elements",
+        "subtopic": "Group 15 (Nitrogen Family: Ammonia, Nitric Acid, Oxides, Phosphorus)",
+        "type": "NUMERICAL",
+        "correctAnswer": "1",
+        "answerText": "1",
+        "options": [],
+        "hasExplanation": true,
+        "explanationPreview": "$\\text{H}_3\\text{PO}_2$ has one ionizable $-\\text{OH}$ group, making it monobasic.",
+        "usedInTests": []
+      },
+      {
+        "id": "6a9905bbb0967d64043331ce",
+        "subject": "Chemistry",
+        "chapter": "P-Block Elements",
+        "subtopic": "Group 15 (Nitrogen Family: Ammonia, Nitric Acid, Oxides, Phosphorus)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "1 (monobasic)",
+        "options": [
+          "1 (monobasic)",
+          "2 (dibasic)",
+          "3 (tribasic)",
+          "4 (tetrabasic)"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "$\\text{H}_3\\text{PO}_2$ has only one ionizable $-\\text{OH}$ group attached to phosphorus, making it a monobasic acid.",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0289",
+    "questionPreview": "What is the basicity of pyrophosphoric acid ($\\text{H}_4\\text{P}_2\\text{O}_7$)?",
+    "records": [
+      {
+        "id": "6a990188204545fcda1d90c5",
+        "subject": "Chemistry",
+        "chapter": "P-Block Elements",
+        "subtopic": "Group 15 (Nitrogen Family: Ammonia, Nitric Acid, Oxides, Phosphorus)",
+        "type": "NUMERICAL",
+        "correctAnswer": "4",
+        "answerText": "4",
+        "options": [],
+        "hasExplanation": true,
+        "explanationPreview": "Pyrophosphoric acid has four ionizable $-\\text{OH}$ groups, making it tetrabasic.",
+        "usedInTests": []
+      },
+      {
+        "id": "6a9905bbb0967d64043331d0",
+        "subject": "Chemistry",
+        "chapter": "P-Block Elements",
+        "subtopic": "Group 15 (Nitrogen Family: Ammonia, Nitric Acid, Oxides, Phosphorus)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "4 (tetrabasic)",
+        "options": [
+          "4 (tetrabasic)",
+          "2 (dibasic)",
+          "3 (tribasic)",
+          "1 (monobasic)"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Pyrophosphoric acid contains four ionizable $-\\text{OH}$ groups, making it a tetrabasic acid.",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0296",
+    "questionPreview": "What is the total number of $\\sigma$ bonds in one molecule of methyl isocyanate ($\\text{CH}_3-\\text{N}=\\text{C}=\\text{O}$)?",
+    "records": [
+      {
+        "id": "6a990191204545fcda1d96bc",
+        "subject": "Chemistry",
+        "chapter": "Organic Compounds Containing Nitrogen",
+        "subtopic": "Preparation of Amines (Reduction, Gabriel Phthalimide, Hoffmann Bromamide)",
+        "type": "NUMERICAL",
+        "correctAnswer": "6",
+        "answerText": "6",
+        "options": [],
+        "hasExplanation": true,
+        "explanationPreview": "In $\\text{CH}_3-\\text{N}=\\text{C}=\\text{O}$:\n- Three $\\text{C}-\\text{H}$ $\\sigma$ bonds.\n- One $\\text{C}-\\text{N}$ $\\sig",
+        "usedInTests": []
+      },
+      {
+        "id": "6a990191204545fcda1d96c2",
+        "subject": "Chemistry",
+        "chapter": "Organic Compounds Containing Nitrogen",
+        "subtopic": "Preparation of Amines (Reduction, Gabriel Phthalimide, Hoffmann Bromamide)",
+        "type": "NUMERICAL",
+        "correctAnswer": "2",
+        "answerText": "2",
+        "options": [],
+        "hasExplanation": true,
+        "explanationPreview": "The cumulative double bond system $-\\text{N}=\\text{C}=\\text{O}$ has one $\\pi$ bond in the $\\text{N}=\\text{C}$ double bon",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0639",
+    "questionPreview": "Gause's Competitive Exclusion Principle states that:",
+    "records": [
+      {
+        "id": "6a9903649eed8a8c04bd3537",
+        "subject": "Botany",
+        "chapter": "Organisms and Populations",
+        "subtopic": "Population Interactions (Mutualism, Competition, Predation, Parasitism, Commensalism, Amensalism)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Two closely related species competing for the exact same limiting resource cannot coexist indefinitely",
+        "options": [
+          "Two closely related species competing for the exact same limiting resource cannot coexist indefinitely",
+          "Predators always eliminate their prey entirely",
+          "Parasites never harm their natural hosts",
+          "Species diversity always increases with increasing area"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Gause's principle states that two species with identical niche requirements cannot stably coexist under limiting resourc",
+        "usedInTests": []
+      },
+      {
+        "id": "6a99036d9eed8a8c04bd4e26",
+        "subject": "Zoology",
+        "chapter": "Evolution",
+        "subtopic": "Adaptive Radiation, Speciation and Geological Time Scale",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Two closely related species competing for the exact same limiting ecological resource cannot coexist indefinitely in a stable environment",
+        "options": [
+          "Two closely related species competing for the exact same limiting ecological resource cannot coexist indefinitely in a stable environment",
+          "All species live together in complete harmony without competing",
+          "The smaller animal always kills the larger animal",
+          "Predators never eat prey"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Gause's principle dictates that complete ecological competitors cannot coexist; the species with even a slight advantage",
+        "usedInTests": []
+      },
+      {
+        "id": "6aaf478f1b7d961aa4e7e4ca",
+        "subject": "Botany",
+        "chapter": "Organisms and Populations",
+        "subtopic": "Population Interactions (Mutualism, Competition, Predation, Parasitism, Commensalism, Amensalism)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Two closely related species competing for the exact same limiting resource cannot coexist indefinitely",
+        "options": [
+          "Two closely related species competing for the exact same limiting resource cannot coexist indefinitely",
+          "Predators always eliminate their prey entirely",
+          "Parasites never harm their natural hosts",
+          "Species diversity always increases with increasing area"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Gause's principle states that two species with identical niche requirements cannot stably coexist under limiting resourc",
+        "usedInTests": [
+          "bitsat-BIO-FULL-14"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0755",
+    "questionPreview": "Atrial Natriuretic Factor (ANF) secreted by the heart acts to:",
+    "records": [
+      {
+        "id": "6a9903699eed8a8c04bd42b6",
+        "subject": "Zoology",
+        "chapter": "Chemical Coordination and Integration",
+        "subtopic": "Gonads and Hormones of Heart, Kidney and GI Tract",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Dilate blood vessels and decrease blood pressure",
+        "options": [
+          "Dilate blood vessels and decrease blood pressure",
+          "Constrict arterioles and increase blood pressure",
+          "Stimulate aldosterone secretion",
+          "Inhibit erythropoiesis"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "ANF is released when atrial blood pressure is high; it causes vasodilation and natriuresis, effectively reducing blood p",
+        "usedInTests": []
+      },
+      {
+        "id": "6aaf478f1b7d961aa4e7e329",
+        "subject": "Zoology",
+        "chapter": "Chemical Coordination and Integration",
+        "subtopic": "Adrenal Gland and Pancreas",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Dilate blood vessels and decrease blood pressure",
+        "options": [
+          "Dilate blood vessels and decrease blood pressure",
+          "Constrict arterioles and increase blood pressure",
+          "Stimulate aldosterone secretion",
+          "Inhibit erythropoiesis"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "ANF is released when atrial blood pressure is high; it causes vasodilation and natriuresis, effectively reducing blood p",
+        "usedInTests": []
+      },
+      {
+        "id": "6aaf478f1b7d961aa4e7e32a",
+        "subject": "Zoology",
+        "chapter": "Excretory Products and their Elimination",
+        "subtopic": "Modes of Excretion, Human Excretory System and Nephron Structure",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Cause vasodilation and decrease blood pressure, checking RAAS",
+        "options": [
+          "Cause vasodilation and decrease blood pressure, checking RAAS",
+          "Increase renin secretion from JGA",
+          "Stimulate aldosterone secretion",
+          "Constrict renal afferent arterioles"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "ANF is released in response to atrial stretch; it dilates vessels and promotes natriuresis to reduce BP, checking RAAS.",
+        "usedInTests": [
+          "bitsat-BIO-FULL-14"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0838",
+    "questionPreview": "Which of the following pairs represents coordination isomers?",
+    "records": [
+      {
+        "id": "6a990573810b910a10a391c7",
+        "subject": "Chemistry",
+        "chapter": "Coordination Compounds",
+        "subtopic": "Isomerism in Coordination Compounds (Structural and Stereoisomerism)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$[\\text{Pt}(\\text{NH}_3)_4][\\text{CuCl}_4]$ and $[\\text{Cu}(\\text{NH}_3)_4][\\text{PtCl}_4]$",
+        "options": [
+          "$[\\text{Pt}(\\text{NH}_3)_4][\\text{CuCl}_4]$ and $[\\text{Cu}(\\text{NH}_3)_4][\\text{PtCl}_4]$",
+          "$[\\text{Co}(\\text{NH}_3)_5\\text{NO}_2]\\text{Cl}_2$ and $[\\text{Co}(\\text{NH}_3)_5\\text{ONO}]\\text{Cl}_2$",
+          "$[\\text{Cr}(\\text{H}_2\\text{O})_6]\\text{Cl}_3$ and $[\\text{Cr}(\\text{H}_2\\text{O})_5\\text{Cl}]\\text{Cl}_2 \\cdot \\text{H}_2\\text{O}$",
+          "$[\\text{Pt}(\\text{NH}_3)_2\\text{Cl}_2]$ and $[\\text{Pt}(\\text{NH}_3)_3\\text{Cl}]\\text{Cl}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Ligands are exchanged between the platinum and copper coordination spheres, demonstrating coordination isomerism.",
+        "usedInTests": []
+      },
+      {
+        "id": "6b1fb906e9d70ece7328b83a",
+        "subject": "Chemistry",
+        "chapter": "Coordination Compounds",
+        "subtopic": "Valence Bond Theory (VBT) in Coordination Compounds",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\mathrm{[Pt(NH_3)_4][PtCl_4]}$ and $\\mathrm{[Pt(NH_3)_3Cl][Pt(NH_3)Cl_3]}$",
+        "options": [
+          "$\\mathrm{[Pt(NH_3)_4][PtCl_4]}$ and $\\mathrm{[Pt(NH_3)_3Cl][Pt(NH_3)Cl_3]}$",
+          "$\\mathrm{[Co(NH_3)_5Br]SO_4}$ and $\\mathrm{[Co(NH_3)_5(SO_4)]Br}$",
+          "$\\mathrm{[Cr(H_2O)_6]Cl_3}$ and $\\mathrm{[Cr(H_2O)_5Cl]Cl_2 \\cdot H_2O}$",
+          "$\\mathrm{[Co(NH_3)_5(NCS)]^{2+}}$ and $\\mathrm{[Co(NH_3)_5(SCN)]^{2+}}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Coordination isomerism arises from interchange of ligands between cationic and anionic coordination spheres: $\\mathrm{[P",
+        "usedInTests": [
+          "neet-CHAPTER-Chemistry-Coordination-Compounds-12-TEST-4"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0839",
+    "questionPreview": "Which of the following hydrides has the highest boiling point?",
+    "records": [
+      {
+        "id": "6a9905bbb0967d6404333107",
+        "subject": "Chemistry",
+        "chapter": "P-Block Elements",
+        "subtopic": "Group 13 (Boron Family: Borax, Boric Acid, Diborane)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\text{H}_2\\text{O}$",
+        "options": [
+          "$\\text{H}_2\\text{O}$",
+          "$\\text{H}_2\\text{S}$",
+          "$\\text{H}_2\\text{Se}$",
+          "$\\text{H}_2\\text{Te}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Water has an abnormally high boiling point ($100^\\circ\\text{C}$) due to extensive intermolecular hydrogen bonding.",
+        "usedInTests": []
+      },
+      {
+        "id": "6a9e2176c1092c02aa2d6033",
+        "subject": "Chemistry",
+        "chapter": "Chemical Bonding and Molecular Structure",
+        "subtopic": "Ionic and Covalent Bonding (Lewis Structures, Formal Charge)",
+        "type": "multiple-choice",
+        "correctAnswer": 0,
+        "answerText": "$\\text{SbH}_3$",
+        "options": [
+          "$\\text{SbH}_3$",
+          "$\\text{AsH}_3$",
+          "$\\text{PH}_3$",
+          "$\\text{NH}_3$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "$\\text{SbH}_3$ (256 K) and $\\text{BiH}_3$ (290 K) have higher boiling points than $\\text{NH}_3$ (240 K) due to immense v",
+        "usedInTests": [
+          "neet-PART-6"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0852",
+    "questionPreview": "If $\\text{p}K_a < \\text{p}K_b$ for a salt of a weak acid and a weak base, its aqueous solution is:",
+    "records": [
+      {
+        "id": "6a9e21376947c9168a0a6ed7",
+        "subject": "Chemistry",
+        "chapter": "Equilibrium",
+        "subtopic": "Salt Hydrolysis",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Acidic ($\\text{pH} < 7$)",
+        "options": [
+          "Acidic ($\\text{pH} < 7$)",
+          "Basic ($\\text{pH} > 7$)",
+          "Neutral ($\\text{pH} = 7$)",
+          "Strongly alkaline"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "$\\text{pH} = 7 + \\frac{1}{2}(\\text{p}K_a - \\text{p}K_b)$. When $\\text{p}K_a < \\text{p}K_b$, the term is negative, so $\\t",
+        "usedInTests": []
+      },
+      {
+        "id": "6a9e2179c1092c02aa2d6069",
+        "subject": "Chemistry",
+        "chapter": "Equilibrium",
+        "subtopic": "Salt Hydrolysis",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Basic ($\\text{pH} > 7$)",
+        "options": [
+          "Basic ($\\text{pH} > 7$)",
+          "Acidic ($\\text{pH} < 7$)",
+          "Neutral ($\\text{pH} = 7$)",
+          "Non-electrolytic"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "When $\\text{p}K_a > \\text{p}K_b$, $\\text{pH} = 7 + \\frac{1}{2}(\\text{p}K_a - \\text{p}K_b) > 7$ (basic).",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0868",
+    "questionPreview": "Which of the following molecules has a bond angle of $180^\\circ$?",
+    "records": [
+      {
+        "id": "6a9e27bcd22f5162baf18d10",
+        "subject": "Chemistry",
+        "chapter": "Chemical Bonding and Molecular Structure",
+        "subtopic": "Bond Parameters (Length, Angle, Enthalpy, Bond Order) and Resonance",
+        "type": "multiple-choice",
+        "correctAnswer": 0,
+        "answerText": "$\\text{HCN}$",
+        "options": [
+          "$\\text{HCN}$",
+          "$\\text{H}_2\\text{O}$",
+          "$\\text{SO}_2$",
+          "$\\text{NH}_3$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "H-C\\equiv N is linear with 2 electron groups on carbon, giving a bond angle of $180^\\circ$.",
+        "usedInTests": []
+      },
+      {
+        "id": "6b211ed94ea1a60df015e90e",
+        "subject": "Chemistry",
+        "chapter": "Chemical Bonding and Molecular Structure",
+        "subtopic": "Bond Parameters (Length, Angle, Enthalpy, Bond Order) and Resonance",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\ce{I3-}$",
+        "options": [
+          "$\\ce{I3-}$",
+          "$\\ce{O3}$",
+          "$\\ce{SO2}$",
+          "$\\ce{SnCl2}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "$\\ce{I3-}$ ($2\\text{ BP} + 3\\text{ LP}$, $sp^3d$) is linear with a $180^\\circ$ bond angle.",
+        "usedInTests": [
+          "neet-SUBTOPIC-Resonance-and-formal-charge"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0876",
+    "questionPreview": "Gravitational potential is a:",
+    "records": [
+      {
+        "id": "6aa20f83f50cd1851d640d36",
+        "subject": "Physics",
+        "chapter": "Gravitation",
+        "subtopic": "Gravitational Potential Energy",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "Scalar quantity with SI unit $\\text{J/kg}$",
+        "options": [
+          "Vector quantity with SI unit $\\text{N/kg}$",
+          "Scalar quantity with SI unit $\\text{J/kg}$",
+          "Dimensionless quantity",
+          "Scalar quantity with SI unit $\\text{N}\\cdot\\text{m}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Gravitational potential is the work done per unit mass in bringing a test mass from infinity to the given point: $V = W/",
+        "usedInTests": [
+          "bitsat-SUBTOPIC-Physics-Gravitational-potential-energy",
+          "neet-SUBTOPIC-Physics-Gravitational-potential-energy",
+          "bitsat-MOCK-24"
+        ]
+      },
+      {
+        "id": "6b20e0d385cd66d368a637b6",
+        "subject": "Physics",
+        "chapter": "Gravitation",
+        "subtopic": "Gravitational Field Intensity and Potential",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Scalar quantity, always negative (with zero at infinity)",
+        "options": [
+          "Scalar quantity, always negative (with zero at infinity)",
+          "Vector quantity, always negative",
+          "Scalar quantity, always positive",
+          "Tensor quantity"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Gravitational potential is a scalar and is negative everywhere when zero reference is set at infinity.",
+        "usedInTests": [
+          "neet-SUBTOPIC-Physics-Gravitational-Field-Intensity-and-Potential"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0877",
+    "questionPreview": "Why does the Moon have no atmosphere?",
+    "records": [
+      {
+        "id": "6aa215a13ca1c50f40593803",
+        "subject": "Physics",
+        "chapter": "Kinetic Theory of Gases",
+        "subtopic": "Kinetic Interpretation of Temperature and Pressure",
+        "type": "MCQ",
+        "correctAnswer": 2,
+        "answerText": "The rms speed of gas molecules at lunar surface temperatures exceeds the lunar escape velocity",
+        "options": [
+          "Solar radiation dissolves all gases on the Moon",
+          "The Moon has no gravitational field",
+          "The rms speed of gas molecules at lunar surface temperatures exceeds the lunar escape velocity",
+          "The lunar surface temperature is at absolute zero"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "The escape velocity on the Moon is only about $2.38\\text{ km/s}$. At typical daytime temperatures on the Moon, the rms a",
+        "usedInTests": []
+      },
+      {
+        "id": "6b20e44c0717dc9761a1b87c",
+        "subject": "Physics",
+        "chapter": "Kinetic Theory of Gases",
+        "subtopic": "RMS, Average and Most Probable Speeds",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "The RMS speeds of gas molecules exceed the escape velocity from the Moon's surface ($2.38\\,\\text{km/s}$)",
+        "options": [
+          "The RMS speeds of gas molecules exceed the escape velocity from the Moon's surface ($2.38\\,\\text{km/s}$)",
+          "The Moon has no gravitational field",
+          "Temperature on the Moon is absolute zero",
+          "All gases freeze into solids on the Moon"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Gas molecules on the Moon acquire RMS speeds comparable to or exceeding its low escape velocity ($2.38\\,\\text{km/s}$) an",
+        "usedInTests": [
+          "neet-SUBTOPIC-Physics-RMS-Average-and-Most-Probable-Speeds"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0881",
+    "questionPreview": "The breaking stress of a wire depends upon:",
+    "records": [
+      {
+        "id": "6aa22faba7a10367ba65e946",
+        "subject": "Physics",
+        "chapter": "Mechanical Properties of Solids",
+        "subtopic": "Young Modulus, Bulk Modulus and Shear Modulus",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "The material of the wire only",
+        "options": [
+          "The length of the wire",
+          "The material of the wire only",
+          "The radius of the wire",
+          "The shape of the cross-section"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Breaking stress (ultimate tensile strength) is an intrinsic intensive property of the material and does not depend on le",
+        "usedInTests": [
+          "neet-SUBTOPIC-Physics-Elasticity-(Hooke's-law,-Young's-modulus)"
+        ]
+      },
+      {
+        "id": "6b20e44c0717dc9761a1b8a1",
+        "subject": "Physics",
+        "chapter": "Mechanical Properties of Solids",
+        "subtopic": "Elasticity and Hooke Law",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Nature of the material of the wire",
+        "options": [
+          "Nature of the material of the wire",
+          "Length of the wire",
+          "Radius of the wire",
+          "Cross-sectional area of the wire"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Breaking stress is an intensive material property independent of wire dimensions.",
+        "usedInTests": [
+          "neet-SUBTOPIC-Physics-Elasticity-and-Hooke-Law"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0897",
+    "questionPreview": "Which of the following numbers has 3 significant figures?",
+    "records": [
+      {
+        "id": "6aa2318648383cbdc28bc7be",
+        "subject": "Physics",
+        "chapter": "Units and Measurements",
+        "subtopic": "Significant Figures",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "$0.0402$",
+        "options": [
+          "$0.004$",
+          "$0.0402$",
+          "$0.04020$",
+          "$4020$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "$0.0402$ has leading zeros that are not significant, leaving digits $4, 0, 2$ (3 significant figures).",
+        "usedInTests": [
+          "neet-SUBTOPIC-Physics-Significant-figures"
+        ]
+      },
+      {
+        "id": "6afac9c5df5bbf0f2e3cc28a",
+        "subject": "Physics",
+        "chapter": "Units and Measurements",
+        "subtopic": "Significant Figures",
+        "type": "single",
+        "correctAnswer": 1,
+        "answerText": "$0.0300$",
+        "options": [
+          "$0.030$",
+          "$0.0300$",
+          "$300$",
+          "$0.003$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "- $0.030$: 2 sig figs (3, 0)\n- $0.0300$: 3 sig figs (3, 0, 0)\n- $300$: 1 sig fig (trailing zeros in whole number without",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0904",
+    "questionPreview": "The value of $[\\vec{a} + \\vec{b}, \\; \\vec{b} + \\vec{c}, \\; \\vec{c} + \\vec{a}]$ is equal to:",
+    "records": [
+      {
+        "id": "6aa234f2b013bbea9b1e67a8",
+        "subject": "Mathematics",
+        "chapter": "Vectors",
+        "subtopic": "Vector (Cross) Product and Geometrical Applications",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$2[\\vec{a} \\; \\vec{b} \\; \\vec{c}]$",
+        "options": [
+          "$2[\\vec{a} \\; \\vec{b} \\; \\vec{c}]$",
+          "$[\\vec{a} \\; \\vec{b} \\; \\vec{c}]$",
+          "$0$",
+          "$4[\\vec{a} \\; \\vec{b} \\; \\vec{c}]$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Using properties of determinants: $[\\vec{a} + \\vec{b}, \\vec{b} + \\vec{c}, \\vec{c} + \\vec{a}] = \\begin{vmatrix} 1 & 1 & 0",
+        "usedInTests": [
+          "bitsat-SUBTOPIC-Mathematics-Scalar-and-vector-products",
+          "bitsat-MOCK-19"
+        ]
+      },
+      {
+        "id": "6b214694683e44513df6cf6b",
+        "subject": "Mathematics",
+        "chapter": "Vectors",
+        "subtopic": "Scalar and Vector Triple Products",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$[\\vec{a}\\ \\vec{b}\\ \\vec{c}]^2$",
+        "options": [
+          "$[\\vec{a}\\ \\vec{b}\\ \\vec{c}]^2$",
+          "$2[\\vec{a}\\ \\vec{b}\\ \\vec{c}]$",
+          "$[\\vec{a}\\ \\vec{b}\\ \\vec{c}]$",
+          "$0$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Standard vector identity: $[\\vec{a}\\times\\vec{b}\\quad \\vec{b}\\times\\vec{c}\\quad \\vec{c}\\times\\vec{a}] = [\\vec{a}\\ \\vec{b",
+        "usedInTests": [
+          "jee-mains-SUBTOPIC-Mathematics-Scalar-and-Vector-Triple-Products"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0922",
+    "questionPreview": "Evaluate the definite integral: $I = \\int_0^{\\pi/2} \\frac{\\sqrt{\\sin x}}{\\sqrt{\\sin x} + \\sqrt{\\cos x}} \\, dx$:",
+    "records": [
+      {
+        "id": "6acbd76ceabf6ba18f1c0ec6",
+        "subject": "Mathematics",
+        "chapter": "Integrals",
+        "subtopic": "Definite Integrals and Their Properties (Fundamental Theorem of Calculus)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\frac{\\pi}{4}$",
+        "options": [
+          "$\\frac{\\pi}{4}$",
+          "$\\frac{\\pi}{2}$",
+          "$\\frac{\\pi}{8}$",
+          "$1$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Let $I = \\int_0^{\\pi/2} \\frac{\\sqrt{\\sin x}}{\\sqrt{\\sin x} + \\sqrt{\\cos x}} \\, dx$.  ...(1)\\nApplying the property $\\int",
+        "usedInTests": []
+      },
+      {
+        "id": "6acbee5378a1cd664288e670",
+        "subject": "Mathematics",
+        "chapter": "Integrals",
+        "subtopic": "Definite Integrals and Their Properties (Fundamental Theorem of Calculus)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\frac{\\pi}{2\\sqrt{2}} \\ln(\\sqrt{2} + 1)$",
+        "options": [
+          "$\\frac{\\pi}{2\\sqrt{2}} \\ln(\\sqrt{2} + 1)$",
+          "$\\frac{\\pi}{4\\sqrt{2}} \\ln(\\sqrt{2} + 1)$",
+          "$\\frac{\\pi}{\\sqrt{2}} \\ln(\\sqrt{2} - 1)$",
+          "$\\frac{\\pi}{2} \\ln(2)$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Applying the definite integral property $\\int_0^a f(x) \\, dx = \\int_0^a f(a - x) \\, dx$:\n$$I = \\int_0^{\\pi/2} \\frac{\\fra",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0923",
+    "questionPreview": "Sclereids are commonly found in all of the following EXCEPT:",
+    "records": [
+      {
+        "id": "6ad4343aacc1bbcd9e25ec67",
+        "subject": "Botany",
+        "chapter": "Anatomy of Flowering Plants",
+        "subtopic": "Meristematic and Permanent Tissues",
+        "type": "MCQ",
+        "correctAnswer": 3,
+        "answerText": "Petioles of young growing dicot herbaceous seedlings",
+        "options": [
+          "Pulp of fruits like guava, pear, and sapota",
+          "Seed coats of legumes",
+          "Leaves of tea",
+          "Petioles of young growing dicot herbaceous seedlings"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Sclereids provide gritty texture to pear/guava/sapota pulp, hardness to legume seed coats, and rigidity to tea leaves. Y",
+        "usedInTests": [
+          "neet-CHAPTER-Botany-Anatomy-of-Flowering-Plants-11",
+          "neet-CHAPTER-Botany-Anatomy-of-Flowering-Plants",
+          "neet-CHAPTER-Anatomy-of-Flowering-Plants-11",
+          "neet-CHAPTER-Botany-Anatomy-of-Flowering-Plants-11-TEST-2"
+        ]
+      },
+      {
+        "id": "6b1ed197a2745fd342aa4ba2",
+        "subject": "Botany",
+        "chapter": "Anatomy of Flowering Plants",
+        "subtopic": "Internal Structure of Dicot and Monocot Root, Stem and Leaf",
+        "type": "MCQ",
+        "correctAnswer": 3,
+        "answerText": "Hypodermis of young dicot stems",
+        "options": [
+          "Fruit walls of nuts",
+          "Pulp of fruits like guava, pear, and sapota",
+          "Seed coats of legumes",
+          "Hypodermis of young dicot stems"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Sclereids (stone cells) are commonly found in fruit walls of nuts, pulp of fruits like guava, pear, and sapota, seed coa",
+        "usedInTests": [
+          "neet-CHAPTER-Botany-Anatomy-of-Flowering-Plants-11-TEST-3"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0924",
+    "questionPreview": "Select the correct statement:",
+    "records": [
+      {
+        "id": "6adee79d91cd80f5882e3a8a",
+        "subject": "Botany",
+        "chapter": "Anatomy of Flowering Plants",
+        "subtopic": "Meristematic and Permanent Tissues",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "Both vessels and tracheids are dead, lignified, and devoid of protoplasm at maturity",
+        "options": [
+          "Meristematic cells have thick secondary walls and small inconspicuous nuclei",
+          "Both vessels and tracheids are dead, lignified, and devoid of protoplasm at maturity",
+          "Sieve tube elements conduct organic solutes bidirectionally without the aid of companion cells",
+          "In stems, protoxylem lies towards periphery and metaxylem lies towards center"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Both vessels and tracheids are dead, lignified, empty, and devoid of protoplasm at maturity. Option 1 is false (meristem",
+        "usedInTests": [
+          "neet-PART-6"
+        ]
+      },
+      {
+        "id": "6adeed2ac71719f86492a778",
+        "subject": "Zoology",
+        "chapter": "Neural Control and Coordination",
+        "subtopic": "Central Nervous System (Forebrain, Midbrain, Hindbrain and Spinal Cord)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "All the neurons possess different types of ion channels on their membrane",
+        "options": [
+          "All the neurons possess different types of ion channels on their membrane",
+          "All the ion channels present on neurons are permeable to all the types of ions",
+          "Presence of voltage-gated ion channels (that always remain open) is responsible for excitability in neurons",
+          "All the ion channels present on neurons are modified polysaccharides that do not require ATP for transport of ions"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Neuronal membranes possess various selective ion channels (Na+, K+, Ca2+, Cl- channels). Ion channels are transmembrane ",
+        "usedInTests": [
+          "neet-PART-6"
+        ]
+      },
+      {
+        "id": "6b1ecf22b63b7605c5f331f5",
+        "subject": "Zoology",
+        "chapter": "Animal Kingdom",
+        "subtopic": "Chordata: Tetrapoda (Amphibia, Reptilia, Aves and Mammalia)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Crocodile and penguin are similar to whale and dogfish in having gill slits at some stage.",
+        "options": [
+          "Crocodile and penguin are similar to whale and dogfish in having gill slits at some stage.",
+          "Body of all arthropods are divided into head, thorax and abdomen and respires by tracheae.",
+          "*Musca domestica* is the scientific name of the common house lizard.",
+          "Echinoderms possess pentamerous radial symmetry and all show internal fertilisation."
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Crocodile (reptile), penguin (bird), whale (mammal), and dogfish (fish) are all chordates and share the fundamental chor",
+        "usedInTests": [
+          "neet-CHAPTER-Zoology-Animal-Kingdom-11-TEST-3"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0925",
+    "questionPreview": "Choose the incorrect statement:",
+    "records": [
+      {
+        "id": "6adee79e91cd80f5882e3a91",
+        "subject": "Botany",
+        "chapter": "Anatomy of Flowering Plants",
+        "subtopic": "Tissue Systems (Epidermal, Ground and Vascular)",
+        "type": "MCQ",
+        "correctAnswer": 2,
+        "answerText": "Cuticle is present on the epidermis of roots to prevent water absorption",
+        "options": [
+          "The stomatal aperture, guard cells and surrounding subsidiary cells together form stomatal apparatus",
+          "Guard cells are thin-walled on outer side and highly thickened on inner side facing the pore in dicots",
+          "Cuticle is present on the epidermis of roots to prevent water absorption",
+          "In isobilateral leaves, stomata are present almost equally on both surfaces"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "The cuticle is completely absent in roots (epiblema/rhizodermis) as it would hinder the absorption of water from the soi",
+        "usedInTests": [
+          "neet-PART-6"
+        ]
+      },
+      {
+        "id": "6adeed2bc71719f86492a77f",
+        "subject": "Zoology",
+        "chapter": "Neural Control and Coordination",
+        "subtopic": "Neuron Structure, Generation and Conduction of Nerve Impulse",
+        "type": "MCQ",
+        "correctAnswer": 3,
+        "answerText": "In myelinated nerve fibres, depolarisation of axonal membrane occurs along the whole axon, but not at nodes of Ranvier",
+        "options": [
+          "The whole process of repolarisation is very fast and takes place within a fraction of a second",
+          "A nerve impulse cannot be generated when there is a sub-threshold stimulus",
+          "In myelinated nerve fibres, the nerve impulse does not travel as a continuous wave of depolarisation",
+          "In myelinated nerve fibres, depolarisation of axonal membrane occurs along the whole axon, but not at nodes of Ranvier"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "In myelinated nerve fibres, the myelin sheath acts as an insulator; depolarization and action potential generation occur",
+        "usedInTests": [
+          "neet-PART-6"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0926",
+    "questionPreview": "Assertion",
+    "records": [
+      {
+        "id": "6af70ad39c640a5081d6bc50",
+        "subject": "Botany",
+        "chapter": "Anatomy of Flowering Plants",
+        "subtopic": "Meristematic and Permanent Tissues",
+        "type": "single",
+        "correctAnswer": 2,
+        "answerText": "(A) is true but (R) is false.",
+        "options": [
+          ": Collenchyma provides mechanical support to the growing parts of the plant such as young stem and petiole of a leaf. \n**Reason (R):** Collenchymatous cells are dead at maturity, possess heavily lignified secondary walls, and lack intercellular spaces. \nChoose the correct option: \n(A) Both (A) and (R) are true and (R) is the correct explanation of (A).",
+          "Both (A) and (R) are true but (R) is not the correct explanation of (A).",
+          "(A) is true but (R) is false.",
+          "Both (A) and (R) are false."
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Assertion (A) is true: collenchyma provides mechanical support and flexibility to growing organs like young stems and pe",
+        "usedInTests": []
+      },
+      {
+        "id": "6b1fb8a9c4d24744eeb58fe0",
+        "subject": "Chemistry",
+        "chapter": "Coordination Compounds",
+        "subtopic": "Valence Bond Theory (VBT) in Coordination Compounds",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": ":} The $\\mathrm{M-C}$ bond in metal carbonyls possesses both $\\sigma$ and $\\pi$ character.\nReason (R): The $\\sigma$ bond is formed by donation of a lone pair from carbonyl carbon into a vacant orbital of the metal, and the $\\pi$ bond is formed by back-donation from filled $d$-orbitals of the metal into the vacant antibonding $\\pi^*$ orbital of $\\mathrm{CO}$.\n(A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+        "options": [
+          ":} The $\\mathrm{M-C}$ bond in metal carbonyls possesses both $\\sigma$ and $\\pi$ character.\nReason (R): The $\\sigma$ bond is formed by donation of a lone pair from carbonyl carbon into a vacant orbital of the metal, and the $\\pi$ bond is formed by back-donation from filled $d$-orbitals of the metal into the vacant antibonding $\\pi^*$ orbital of $\\mathrm{CO}$.\n(A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+          "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+          "(A) is true, but (R) is false.",
+          "(A) is false, but (R) is true."
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Synergic bonding in metal carbonyls involves $\\mathrm{CO \\to M}$ $\\sigma$-donation and $\\mathrm{M \\to CO}$ ($\\pi^*$) $\\p",
+        "usedInTests": [
+          "neet-CHAPTER-Chemistry-Coordination-Compounds-12-TEST-2"
+        ]
+      },
+      {
+        "id": "6b20cf147d3269f641291e7f",
+        "subject": "Chemistry",
+        "chapter": "Chemical Kinetics",
+        "subtopic": "Temperature Dependence and Arrhenius Equation",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": ":} A positive catalyst increases the rate of a chemical reaction.\nReason (R): A catalyst lowers the activation energy ($E_a$) by providing an alternate reaction pathway without changing $\\Delta G$ or the equilibrium constant $K$.\n(A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+        "options": [
+          ":} A positive catalyst increases the rate of a chemical reaction.\nReason (R): A catalyst lowers the activation energy ($E_a$) by providing an alternate reaction pathway without changing $\\Delta G$ or the equilibrium constant $K$.\n(A) Both (A) and (R) are true, and (R) is the correct explanation of (A).",
+          "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+          "(A) is true, but (R) is false.",
+          "(A) is false, but (R) is true."
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "A catalyst lowers $E_a$ via an alternate path without altering $\\Delta G$, $\\Delta H$, or $K$.",
+        "usedInTests": [
+          "neet-CHAPTER-Chemistry-Chemical-Kinetics-12-TEST-2"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0927",
+    "questionPreview": "Almost all enzymes are chemically:",
+    "records": [
+      {
+        "id": "6b10d35a48a4dd30c24df22e",
+        "subject": "Chemistry",
+        "chapter": "Biomolecules",
+        "subtopic": "Enzymes, Vitamins and Hormones",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "globular proteins",
+        "options": [
+          "fibrous proteins",
+          "globular proteins",
+          "polysaccharides",
+          "triglycerides"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Enzymes are biological catalysts that speed up biochemical reactions in living organisms, and almost all enzymes are glo",
+        "usedInTests": [
+          "neet-SUBTOPIC-Chemistry-Enzymes"
+        ]
+      },
+      {
+        "id": "6b10d39348a4dd30c24df385",
+        "subject": "Zoology",
+        "chapter": "Biomolecules",
+        "subtopic": "Enzymes (Nature, Mechanism, Factors, Classification and Cofactors)",
+        "type": "MCQ",
+        "correctAnswer": 1,
+        "answerText": "Proteins",
+        "options": [
+          "Lipids",
+          "Proteins",
+          "Polysaccharides",
+          "Steroids"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "According to NCERT, almost all enzymes are proteins, though some nucleic acids (ribozymes) also behave like enzymes.",
+        "usedInTests": [
+          "neet-SUBTOPIC-Enzymes"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0928",
+    "questionPreview": "Which of the following alkenes exhibits geometrical (cis-trans) isomerism?",
+    "records": [
+      {
+        "id": "6b1179e0a80fa4d3ca4c399c",
+        "subject": "Chemistry",
+        "chapter": "Organic Chemistry: Some Basic Principles and Techniques",
+        "subtopic": "Structural and Stereoisomerism (Geometrical, Optical, Tautomerism)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "Pent-$2$-ene",
+        "options": [
+          "Pent-$2$-ene",
+          "Propene",
+          "$2$-methylpropene",
+          "$2$-methylbut-$2$-ene"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "For geometrical isomerism, each doubly bonded carbon must carry two different groups. In pent-$2$-ene ($\\text{CH}_3-\\tex",
+        "usedInTests": [
+          "jee-mains-SUBJECT-Chemistry-3-12"
+        ]
+      },
+      {
+        "id": "6b2124e77a83760064c07a25",
+        "subject": "Chemistry",
+        "chapter": "Organic Chemistry: Some Basic Principles and Techniques",
+        "subtopic": "Structural and Stereoisomerism (Geometrical, Optical, Tautomerism)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "But-2-ene",
+        "options": [
+          "But-2-ene",
+          "Propene",
+          "2-Methylpropene",
+          "But-1-ene"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Each doubly bonded carbon in but-2-ene bears two different groups ($\\ce{-H}$ and $\\ce{-CH3}$).",
+        "usedInTests": [
+          "neet-SUBTOPIC-Isomerism"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0932",
+    "questionPreview": "The exact value of $\\sec^{-1}(\\sec 4) - \\csc^{-1}(\\csc 4)$ (where $4$ is in radians) is:",
+    "records": [
+      {
+        "id": "6b13f269e9494f43b363252c",
+        "subject": "Mathematics",
+        "chapter": "Inverse Trigonometric Functions",
+        "subtopic": "Domain, Range, Graphs and Principal Values",
+        "type": "MCQ",
+        "correctAnswer": 3,
+        "answerText": "$\\pi$",
+        "options": [
+          "$0$",
+          "$3\\pi - 8$",
+          "$8 - \\pi$",
+          "$\\pi$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Since $\\pi < 4 < \\frac{3\\pi}{2}$, we reduce $4$ to the respective principal value branches. For $\\sec^{-1}$ (branch $[0,",
+        "usedInTests": []
+      },
+      {
+        "id": "6b13f269e9494f43b3632518",
+        "subject": "Mathematics",
+        "chapter": "Inverse Trigonometric Functions",
+        "subtopic": "Properties and Inter-Conversion of Inverse Trigonometric Functions",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$8 - 2\\pi$",
+        "options": [
+          "$8 - 2\\pi$",
+          "$\\frac{\\pi}{2}$",
+          "$2\\pi - 8$",
+          "$8 - \\pi$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Since $\\pi < 4 < \\frac{3\\pi}{2}$, we must reduce the angles into the principal value branches. For $\\sin^{-1}(\\cos 4)$, ",
+        "usedInTests": []
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0936",
+    "questionPreview": "Choose the mismatch.",
+    "records": [
+      {
+        "id": "6b1ecf21b63b7605c5f331e3",
+        "subject": "Zoology",
+        "chapter": "Animal Kingdom",
+        "subtopic": "Chordata: Protochordata, Cyclostomata and Pisces",
+        "type": "MCQ",
+        "correctAnswer": 2,
+        "answerText": "Ctenoid scales — *Scoliodon*",
+        "options": [
+          "Bilateral symmetry — *Pterophyllum*",
+          "Suckers — *Fasciola*",
+          "Ctenoid scales — *Scoliodon*",
+          "Free-living — *Asterias*"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "*Scoliodon* (dogfish) is a cartilaginous fish (Chondrichthyes) whose skin is covered with minute placoid scales, whereas",
+        "usedInTests": []
+      },
+      {
+        "id": "6b1ecf457465f87ff90f56bb",
+        "subject": "Zoology",
+        "chapter": "Animal Kingdom",
+        "subtopic": "Non-Chordates (Porifera to Hemichordata)",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "*Ancylostoma* - Filarial worm",
+        "options": [
+          "*Ancylostoma* - Filarial worm",
+          "*Fasciola* - Liver fluke",
+          "*Meandrina* - Brain coral",
+          "*Pennatula* - Sea pen"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "*Ancylostoma* is the hookworm, whereas *Wuchereria* is the filarial worm. All other pairs are correctly matched.",
+        "usedInTests": [
+          "neet-CHAPTER-Zoology-Animal-Kingdom-11-TEST-3"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0937",
+    "questionPreview": "Which of the following halides has the LOWEST melting point?",
+    "records": [
+      {
+        "id": "6b20f55f0dc3360cc88b2d97",
+        "subject": "Chemistry",
+        "chapter": "Chemical Bonding and Molecular Structure",
+        "subtopic": "Fajan Rules and Covalent Character",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\text{BeI}_2$",
+        "options": [
+          "$\\text{BeI}_2$",
+          "$\\text{BeF}_2$",
+          "$\\text{MgF}_2$",
+          "$\\text{CaF}_2$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Smallest cation ($\\text{Be}^{2+}$) + largest anion ($\\text{I}^-$) gives $\\text{BeI}_2$ the highest covalent character an",
+        "usedInTests": []
+      },
+      {
+        "id": "6b210a9a54b8b2cfcfb0f962",
+        "subject": "Chemistry",
+        "chapter": "Chemical Bonding and Molecular Structure",
+        "subtopic": "Fajan Rules and Covalent Character",
+        "type": "MCQ",
+        "correctAnswer": 3,
+        "answerText": "$\\text{CaI}_2$",
+        "options": [
+          "$\\text{CaF}_2$",
+          "$\\text{CaCl}_2$",
+          "$\\text{CaBr}_2$",
+          "$\\text{CaI}_2$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Covalent character follows $\\text{CaI}_2 > \\text{CaBr}_2 > \\text{CaCl}_2 > \\text{CaF}_2$. Higher covalent character weak",
+        "usedInTests": [
+          "neet-SUBTOPIC-Chemistry-Fajan-Rules-and-Covalent-Character"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0939",
+    "questionPreview": "Which of the following molecules exhibits resonance?",
+    "records": [
+      {
+        "id": "6b2118322b3e74dbb1b58e93",
+        "subject": "Chemistry",
+        "chapter": "Chemical Bonding and Molecular Structure",
+        "subtopic": "Bond Parameters (Length, Angle, Enthalpy, Bond Order) and Resonance",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\ce{SO2}$",
+        "options": [
+          "$\\ce{SO2}$",
+          "$\\ce{H2O}$",
+          "$\\ce{NH3}$",
+          "$\\ce{CH4}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "$\\ce{SO2}$ is a resonance hybrid of two equivalent canonical structures ($\\ce{O=S-O <-> O-S=O}$), resulting in equal $\\c",
+        "usedInTests": []
+      },
+      {
+        "id": "6b211ed94ea1a60df015e91b",
+        "subject": "Chemistry",
+        "chapter": "Chemical Bonding and Molecular Structure",
+        "subtopic": "Bond Parameters (Length, Angle, Enthalpy, Bond Order) and Resonance",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\ce{N2O}$",
+        "options": [
+          "$\\ce{N2O}$",
+          "$\\ce{CH4}$",
+          "$\\ce{NH4+}$",
+          "$\\ce{SF6}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "$\\ce{N2O}$ is a resonance hybrid of $\\ce{N#N+-O-}$ and $\\ce{N-=N+=O}$.",
+        "usedInTests": [
+          "neet-SUBTOPIC-Resonance-and-formal-charge"
+        ]
+      }
+    ]
+  },
+  {
+    "groupId": "DUP-EXACT-0940",
+    "questionPreview": "The sum of the series $\\frac{1}{2!} + \\frac{2}{3!} + \\frac{3}{4!} + \\dots + \\frac{n}{(n + 1)!}$ is:",
+    "records": [
+      {
+        "id": "6b21329c930de646b1594cd4",
+        "subject": "Mathematics",
+        "chapter": "Sequences and Series",
+        "subtopic": "Special Series and Method of Differences",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$\\frac{(n + 1)! - 1}{(n + 1)!}$",
+        "options": [
+          "$\\frac{(n + 1)! - 1}{(n + 1)!}$",
+          "$\\frac{n! - 1}{n!}$",
+          "$\\frac{(n + 1)! + 1}{(n + 1)!}$",
+          "$\\frac{n}{(n + 1)!}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Same telescoping sum as Q15: $1 - \\frac{1}{(n + 1)!} = \\frac{(n + 1)! - 1}{(n + 1)!}$.",
+        "usedInTests": [
+          "jee-mains-SUBTOPIC-Mathematics-Special-Series-and-Method-of-Differences"
+        ]
+      },
+      {
+        "id": "6b21329c930de646b1594ceb",
+        "subject": "Mathematics",
+        "chapter": "Sequences and Series",
+        "subtopic": "Special Series and Method of Differences",
+        "type": "MCQ",
+        "correctAnswer": 0,
+        "answerText": "$1 - \\frac{1}{(n+1)!}$",
+        "options": [
+          "$1 - \\frac{1}{(n+1)!}$",
+          "$1 - \\frac{1}{n!}$",
+          "$\\frac{1}{(n+1)!}$",
+          "$1 + \\frac{1}{(n+1)!}$"
+        ],
+        "hasExplanation": true,
+        "explanationPreview": "Writing $\\frac{k}{(k+1)!} = \\frac{k + 1 - 1}{(k+1)!} = \\frac{1}{k!} - \\frac{1}{(k+1)!}$, telescoping from $k = 1$ to $n$",
+        "usedInTests": []
+      }
+    ]
+  }
+]

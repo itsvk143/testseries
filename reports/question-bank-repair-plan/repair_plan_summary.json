@@ -1,0 +1,144 @@
+{
+  "biologyCheck": {
+    "questionBankBiology": 0,
+    "testPapersBiology": 0
+  },
+  "p0GroupsCount": 60,
+  "p1GroupsCount": 880,
+  "p1CrossSubject": 2,
+  "p1CrossChapter": 12,
+  "p2PairsCount": 135181,
+  "p2UniqueQuestionsInvolved": 7232,
+  "p2BySubject": {
+    "Botany": 8754,
+    "Chemistry": 5538,
+    "Physics": 7016,
+    "Mathematics": 1164,
+    "Zoology": 1333,
+    "English Proficiency": 59982,
+    "Logical Reasoning": 51394
+  },
+  "qualityByStatus": {
+    "STRUCTURAL_FAILURE": 195,
+    "MANUAL_REVIEW": 52,
+    "LATEX_FAILURE": 7
+  },
+  "qualityBySubject": {
+    "Physics": 122,
+    "Chemistry": 18,
+    "Mathematics": 109,
+    "Botany": 4,
+    "Zoology": 1
+  },
+  "topQualityIssues": [
+    [
+      "Blank option detected",
+      195
+    ],
+    [
+      "",
+      45
+    ],
+    [
+      "; ",
+      5
+    ],
+    [
+      "; ; ",
+      5
+    ],
+    [
+      "; ; ; ",
+      4
+    ]
+  ],
+  "weakChaptersCount": 7,
+  "weakChapters": [
+    {
+      "subject": "English Proficiency",
+      "chapter": "Sentence Skills",
+      "total": 22,
+      "structurallyValid": 22,
+      "unique": 22,
+      "duplicates": 0,
+      "invalid": 0,
+      "scientificallyVerified": 0,
+      "canGen45": false,
+      "readinessStatus": "INSUFFICIENT_POOL"
+    },
+    {
+      "subject": "Logical Reasoning",
+      "chapter": "Verbal Reasoning",
+      "total": 39,
+      "structurallyValid": 39,
+      "unique": 39,
+      "duplicates": 0,
+      "invalid": 0,
+      "scientificallyVerified": 0,
+      "canGen45": false,
+      "readinessStatus": "INSUFFICIENT_POOL"
+    },
+    {
+      "subject": "English Proficiency",
+      "chapter": "Reading Comprehension",
+      "total": 20,
+      "structurallyValid": 20,
+      "unique": 1,
+      "duplicates": 19,
+      "invalid": 0,
+      "scientificallyVerified": 0,
+      "canGen45": false,
+      "readinessStatus": "INSUFFICIENT_POOL"
+    },
+    {
+      "subject": "Logical Reasoning",
+      "chapter": "Non-Verbal Reasoning",
+      "total": 180,
+      "structurallyValid": 180,
+      "unique": 9,
+      "duplicates": 171,
+      "invalid": 0,
+      "scientificallyVerified": 0,
+      "canGen45": false,
+      "readinessStatus": "INSUFFICIENT_POOL"
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "States of Matter",
+      "total": 20,
+      "structurallyValid": 20,
+      "unique": 1,
+      "duplicates": 19,
+      "invalid": 0,
+      "scientificallyVerified": 20,
+      "canGen45": false,
+      "readinessStatus": "INSUFFICIENT_POOL"
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Solid State",
+      "total": 20,
+      "structurallyValid": 20,
+      "unique": 1,
+      "duplicates": 19,
+      "invalid": 0,
+      "scientificallyVerified": 20,
+      "canGen45": false,
+      "readinessStatus": "INSUFFICIENT_POOL"
+    },
+    {
+      "subject": "Chemistry",
+      "chapter": "Surface Chemistry",
+      "total": 20,
+      "structurallyValid": 20,
+      "unique": 1,
+      "duplicates": 19,
+      "invalid": 0,
+      "scientificallyVerified": 20,
+      "canGen45": false,
+      "readinessStatus": "INSUFFICIENT_POOL"
+    }
+  ],
+  "lowSubtopicsBelow20": 31,
+  "lowSubtopics20to44": 51
+}

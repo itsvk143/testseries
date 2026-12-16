@@ -1,0 +1,21 @@
+{
+  "auditId": "qb-complete-audit-2026-12-16",
+  "timestamp": "2026-12-16T17:47:04.484Z",
+  "totalQuestionsAudited": 58429,
+  "biologyCountInDb": 0,
+  "missingFieldFindingsCount": 0,
+  "caseDupSubjects": [],
+  "caseDupChapters": [],
+  "caseDupSubtopics": [],
+  "multiSubjectChapters": [
+    {
+      "chapter": "Biomolecules",
+      "subjects": [
+        "Chemistry",
+        "Zoology"
+      ]
+    }
+  ],
+  "multiChapterSubtopics": [],
+  "findings": []
+}
