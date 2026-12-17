@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 341 151" width="341" height="151" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+  <line x1="45.6" y1="48.1" x2="75.2" y2="65.2" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="75.2" y1="65.2" x2="75.2" y2="99.3" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="75.2" y1="99.3" x2="45.6" y2="116.4" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="45.6" y1="116.4" x2="16.0" y2="99.3" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="16.0" y1="99.3" x2="16.0" y2="65.2" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="16.0" y1="65.2" x2="45.6" y2="48.1" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="48.4" y1="55.8" x2="67.1" y2="66.6" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="67.1" y1="97.9" x2="48.4" y2="108.7" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="21.3" y1="93.1" x2="21.3" y2="71.4" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="45.6" y1="48.1" x2="45.6" y2="30.0" stroke="#0f172a" stroke-width="1.32" stroke-linecap="round" />
+  <text x="45.6" y="26.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">SO<tspan dy="3.2" font-size="9.5">3</tspan><tspan dy="-3.2" font-size="13">&#8203;</tspan>H</text>
+  <text x="45.6" y="134.4" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(1)</text>
+  <line x1="128.9" y1="48.1" x2="158.5" y2="65.2" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="158.5" y1="65.2" x2="158.5" y2="99.3" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="158.5" y1="99.3" x2="128.9" y2="116.4" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="128.9" y1="116.4" x2="99.2" y2="99.3" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="99.2" y1="99.3" x2="99.2" y2="65.2" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="99.2" y1="65.2" x2="128.9" y2="48.1" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="131.6" y1="55.8" x2="150.4" y2="66.6" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="150.4" y1="97.9" x2="131.6" y2="108.7" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="104.6" y1="93.1" x2="104.6" y2="71.4" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="128.9" y1="48.1" x2="128.9" y2="30.0" stroke="#0f172a" stroke-width="1.32" stroke-linecap="round" />
+  <text x="128.9" y="26.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">CH<tspan dy="3.2" font-size="9.5">2</tspan><tspan dy="-3.2" font-size="13">&#8203;</tspan>SO<tspan dy="3.2" font-size="9.5">3</tspan><tspan dy="-3.2" font-size="13">&#8203;</tspan>H</text>
+  <text x="128.9" y="134.4" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(2)</text>
+  <line x1="212.1" y1="48.1" x2="241.7" y2="65.2" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="241.7" y1="65.2" x2="241.7" y2="99.3" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="241.7" y1="99.3" x2="212.1" y2="116.4" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="212.1" y1="116.4" x2="182.5" y2="99.3" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="182.5" y1="99.3" x2="182.5" y2="65.2" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="182.5" y1="65.2" x2="212.1" y2="48.1" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="214.9" y1="55.8" x2="233.6" y2="66.6" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="233.6" y1="97.9" x2="214.9" y2="108.7" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="187.8" y1="93.1" x2="187.8" y2="71.4" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="212.1" y1="48.1" x2="212.1" y2="30.0" stroke="#0f172a" stroke-width="1.32" stroke-linecap="round" />
+  <text x="212.1" y="26.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">CH<tspan dy="3.2" font-size="9.5">2</tspan><tspan dy="-3.2" font-size="13">&#8203;</tspan>COOH</text>
+  <text x="212.1" y="134.4" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(3)</text>
+  <line x1="295.3" y1="48.1" x2="324.9" y2="65.2" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="324.9" y1="65.2" x2="324.9" y2="99.3" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="324.9" y1="99.3" x2="295.3" y2="116.4" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="295.3" y1="116.4" x2="265.7" y2="99.3" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="265.7" y1="99.3" x2="265.7" y2="65.2" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="265.7" y1="65.2" x2="295.3" y2="48.1" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="298.1" y1="55.8" x2="316.8" y2="66.6" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="316.8" y1="97.9" x2="298.1" y2="108.7" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="271.0" y1="93.1" x2="271.0" y2="71.4" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="295.3" y1="48.1" x2="295.3" y2="30.0" stroke="#0f172a" stroke-width="1.32" stroke-linecap="round" />
+  <text x="295.3" y="26.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">CH<tspan dy="3.2" font-size="9.5">2</tspan><tspan dy="-3.2" font-size="13">&#8203;</tspan>OH</text>
+  <text x="295.3" y="134.4" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(4)</text>
+</svg>

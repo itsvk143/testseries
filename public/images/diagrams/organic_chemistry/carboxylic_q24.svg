@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 397 151" width="397" height="151" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+  <text x="48.8" y="69.2" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">HC≡CCOOH</text>
+  <text x="48.8" y="134.4" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(1)</text>
+  <line x1="135.2" y1="48.1" x2="164.8" y2="65.2" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="164.8" y1="65.2" x2="164.8" y2="99.3" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="164.8" y1="99.3" x2="135.2" y2="116.4" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="135.2" y1="116.4" x2="105.6" y2="99.3" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="105.6" y1="99.3" x2="105.6" y2="65.2" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="105.6" y1="65.2" x2="135.2" y2="48.1" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="138.0" y1="55.8" x2="156.7" y2="66.6" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="156.7" y1="97.9" x2="138.0" y2="108.7" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="110.9" y1="93.1" x2="110.9" y2="71.4" stroke="#0f172a" stroke-width="1.21" stroke-linecap="round" />
+  <line x1="135.2" y1="48.1" x2="135.2" y2="30.0" stroke="#0f172a" stroke-width="1.32" stroke-linecap="round" />
+  <text x="135.2" y="26.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">COOH</text>
+  <text x="135.2" y="134.4" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(2)</text>
+  <text x="233.9" y="69.2" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">PhCH=CHCOOH</text>
+  <text x="233.9" y="134.4" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(3)</text>
+  <text x="341.7" y="69.2" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">CH<tspan dy="3.2" font-size="9.5">3</tspan><tspan dy="-3.2" font-size="13">&#8203;</tspan>CH<tspan dy="3.2" font-size="9.5">2</tspan><tspan dy="-3.2" font-size="13">&#8203;</tspan>COOH</text>
+  <text x="341.7" y="134.4" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(4)</text>
+</svg>

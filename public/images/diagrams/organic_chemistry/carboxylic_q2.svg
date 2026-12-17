@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 491 82" width="491" height="82" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+  <line x1="42.3" y1="34.8" x2="68.9" y2="17.7" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="68.9" y1="17.7" x2="95.5" y2="34.8" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <text x="38.3" y="39.3" text-anchor="end" font-size="13" font-weight="600" fill="#0f172a">O<tspan dy="3.2" font-size="9.5">2</tspan><tspan dy="-3.2" font-size="13">&#8203;</tspan>N</text>
+  <text x="99.5" y="39.3" text-anchor="start" font-size="13" font-weight="600" fill="#0f172a">COOH</text>
+  <text x="74.2" y="65.1" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(1)</text>
+  <line x1="176.7" y1="34.8" x2="203.3" y2="17.7" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="203.3" y1="17.7" x2="229.9" y2="34.8" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <text x="172.7" y="39.3" text-anchor="end" font-size="13" font-weight="600" fill="#0f172a">NC</text>
+  <text x="233.9" y="39.3" text-anchor="start" font-size="13" font-weight="600" fill="#0f172a">COOH</text>
+  <text x="211.5" y="65.1" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(2)</text>
+  <line x1="306.7" y1="34.8" x2="333.3" y2="17.7" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <line x1="333.3" y1="17.7" x2="359.9" y2="34.8" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <text x="302.7" y="39.3" text-anchor="end" font-size="13" font-weight="600" fill="#0f172a">F</text>
+  <text x="363.9" y="39.3" text-anchor="start" font-size="13" font-weight="600" fill="#0f172a">COOH</text>
+  <text x="343.7" y="65.1" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(3)</text>
+  <line x1="425.3" y1="47.1" x2="453.8" y2="30.0" stroke="#0f172a" stroke-width="1.43" stroke-linecap="round" />
+  <text x="453.8" y="26.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">COOH</text>
+  <text x="447.7" y="65.1" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(4)</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 366 64" width="366" height="64" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+  <text x="47.7" y="26.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Cl<tspan dy="3.2" font-size="9.5">3</tspan><tspan dy="-3.2" font-size="13">&#8203;</tspan>CCOOH</text>
+  <text x="47.7" y="48.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(1)</text>
+  <text x="139.1" y="26.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Cl<tspan dy="3.2" font-size="9.5">2</tspan><tspan dy="-3.2" font-size="13">&#8203;</tspan>CHCOOH</text>
+  <text x="139.1" y="48.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(2)</text>
+  <text x="234.6" y="26.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">ClCH<tspan dy="3.2" font-size="9.5">2</tspan><tspan dy="-3.2" font-size="13">&#8203;</tspan>COOH</text>
+  <text x="234.6" y="48.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(3)</text>
+  <text x="321.9" y="26.0" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">CH<tspan dy="3.2" font-size="9.5">3</tspan><tspan dy="-3.2" font-size="13">&#8203;</tspan>COOH</text>
+  <text x="321.9" y="48.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(4)</text>
+</svg>
