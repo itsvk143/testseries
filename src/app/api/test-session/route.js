@@ -1,6 +1,7 @@
 import clientPromise from '@/lib/mongodb';
 import { auth } from '@/lib/auth';
 import { checkTestAccess } from '@/lib/authorization';
+import { isPaidStudent } from '@/lib/pollService';
 
 async function verifySessionTestAccess(db, session, testId) {
     const adminEmails = (process.env.ADMIN_EMAILS || '').split(',').map(e => e.trim().toLowerCase()).filter(Boolean);
@@ -8,7 +9,15 @@ async function verifySessionTestAccess(db, session, testId) {
     if (session.user.role === 'admin' || session.user.isAdmin === true || adminEmails.includes(email)) {
         return { allowed: true };
     }
-    const user = await db.collection('users').findOne({ email: { $regex: new RegExp(`^${email}$`, 'i') } });
+    const user = await db.collection('users').findOne(
+        { email: { $regex: new RegExp(`^${email}$`, 'i') } },
+        { projection: { _id: 1, email: 1, role: 1, isAdmin: 1, paymentStatus: 1, accountStatus: 1, authorizationExpiryDate: 1, exam: 1, examPreparingFor: 1, approvals: 1, freeAccess: 1 } }
+    );
+    if (String(testId).startsWith('POLL::')) {
+        return isPaidStudent(user, session)
+            ? { allowed: true }
+            : { allowed: false, reason: 'PAYMENT_REQUIRED', message: 'Paid subscription required for Poll Practice.' };
+    }
     return checkTestAccess(user, testId);
 }
 
@@ -55,7 +64,19 @@ export async function GET(request) {
             return Response.json({ session: null });
         }
 
-        return Response.json({ session: activeSession });
+        // Compute server-authoritative remaining time
+        let serverTimeLeft = activeSession.timeLeft;
+        if (activeSession.startedAt && typeof activeSession.durationSeconds === 'number') {
+            const elapsedSec = Math.max(0, Math.floor((Date.now() - new Date(activeSession.startedAt).getTime()) / 1000));
+            serverTimeLeft = Math.max(0, activeSession.durationSeconds - elapsedSec);
+        }
+
+        return Response.json({
+            session: {
+                ...activeSession,
+                serverTimeLeft,
+            }
+        });
     } catch (error) {
         console.error('Error fetching test session:', error);
         return Response.json({ error: 'Failed to fetch test session' }, { status: 500 });
@@ -80,6 +101,8 @@ export async function POST(request) {
             markedForReview,
             currentQuestionIndex,
             timeLeft,
+            durationSeconds,
+            clientUpdatedAt,
             timeSpent,
             status = 'IN_PROGRESS'
         } = body;
@@ -114,6 +137,25 @@ export async function POST(request) {
             }
         }
 
+        // Monotonic timestamp guard: never overwrite newer saved answers with an older delayed sync
+        const existingSession = await db.collection('testSessions').findOne(
+            { userEmail, testId },
+            { projection: { clientUpdatedAt: 1, status: 1 } }
+        );
+        if (
+            existingSession &&
+            typeof clientUpdatedAt === 'number' &&
+            typeof existingSession.clientUpdatedAt === 'number' &&
+            clientUpdatedAt < existingSession.clientUpdatedAt
+        ) {
+            return Response.json({ success: true, staleIgnored: true });
+        }
+
+        const now = new Date();
+        const resolvedDuration = typeof durationSeconds === 'number' && durationSeconds > 0
+            ? durationSeconds
+            : (typeof timeLeft === 'number' && timeLeft > 0 ? timeLeft : 1800);
+
         const updateDoc = {
             userEmail,
             userName,
@@ -124,15 +166,20 @@ export async function POST(request) {
             currentQuestionIndex: typeof currentQuestionIndex === 'number' ? currentQuestionIndex : 0,
             timeLeft: typeof timeLeft === 'number' ? timeLeft : 0,
             timeSpent: timeSpent || {},
+            clientUpdatedAt: typeof clientUpdatedAt === 'number' ? clientUpdatedAt : Date.now(),
             status: status === 'SUBMITTED' ? 'SUBMITTED' : 'IN_PROGRESS',
-            updatedAt: new Date()
+            updatedAt: now
         };
 
         await db.collection('testSessions').updateOne(
             { userEmail, testId },
             {
                 $set: updateDoc,
-                $setOnInsert: { createdAt: new Date() }
+                $setOnInsert: {
+                    createdAt: now,
+                    startedAt: now,
+                    durationSeconds: resolvedDuration,
+                }
             },
             { upsert: true }
         );

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, Suspense } from 'react';
+import { useState, useEffect, useRef, useCallback, Suspense } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -35,7 +35,11 @@ function PollTestContent() {
     // Test Taking State
     const [currentIndex, setCurrentIndex] = useState(0);
     const [answers, setAnswers] = useState({}); // { [qId]: 'a'|'b'|'c'|'d' }
+    const [markedForReview, setMarkedForReview] = useState({}); // { [qId]: true }
+    const [syncStatus, setSyncStatus] = useState('synced'); // 'synced' | 'syncing' | 'offline' | 'pending'
     const [timeLeft, setTimeLeft] = useState(1800); // 30 minutes in seconds
+    const lastStateUpdatedAtRef = useRef(0);
+    const syncTimerRef = useRef(null);
     const [showSubmitModal, setShowSubmitModal] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [paletteOpen, setPaletteOpen] = useState(false);
@@ -61,7 +65,10 @@ function PollTestContent() {
     const [selectedReportQuestion, setSelectedReportQuestion] = useState(null);
     const [isReviewReport, setIsReviewReport] = useState(false);
 
-    const pollTestId = subject && chapter ? `POLL_${subject}_${chapter}_${pollNumber}` : `POLL_${pollNumber}`;
+    const pollTestId = subject && chapter ? `POLL::${subject}::${chapter}::${subtopic || ''}::${pollNumber}` : `POLL::${pollNumber}`;
+    const smartPollReturnUrl = subject
+        ? `/poll?subject=${encodeURIComponent(subject)}${chapter ? `&chapter=${encodeURIComponent(chapter)}` : ''}${subtopic ? `&subtopic=${encodeURIComponent(subtopic)}` : ''}`
+        : '/poll';
     const pollTestTitle = subject && chapter ? `${subject} • ${chapter} (Poll ${pollNumber})` : `Poll ${pollNumber}`;
 
     useEffect(() => {
@@ -203,19 +210,124 @@ function PollTestContent() {
         });
     }, [pollData?.questions, currentIndex]);
 
-    // Persist answers locally on every change so refreshes never lose progress
+    // Persist answers + markedForReview + currentIndex locally & sync to backend in background
     const draftKey = session?.user?.email && subject && chapter
-        ? `poll_draft_${session.user.email.toLowerCase()}_${subject}_${chapter}_${subtopic || ''}_${pollNumber}`
+        ? `poll_draft_v2_${session.user.email.toLowerCase()}_${subject}_${chapter}_${subtopic || ''}_${pollNumber}`
         : null;
 
-    useEffect(() => {
-        if (!draftKey || resultData) return;
+    const syncSessionToServer = useCallback(async (payload) => {
+        if (typeof navigator !== 'undefined' && !navigator.onLine) {
+            setSyncStatus('offline');
+            return false;
+        }
+        setSyncStatus('syncing');
         try {
-            if (Object.keys(answers).length > 0) {
-                localStorage.setItem(draftKey, JSON.stringify(answers));
+            const res = await fetch('/api/test-session', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+            if (res.ok) {
+                setSyncStatus('synced');
+                return true;
             }
+            setSyncStatus('pending');
+            return false;
+        } catch {
+            setSyncStatus(typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'pending');
+            return false;
+        }
+    }, []);
+
+    useEffect(() => {
+        if (!pollData || !draftKey || resultData) return;
+        const nowTs = Date.now();
+        lastStateUpdatedAtRef.current = nowTs;
+        const snapshot = {
+            answers,
+            markedForReview,
+            currentIndex,
+            testAttemptId,
+            updatedAt: nowTs,
+        };
+        try {
+            localStorage.setItem(draftKey, JSON.stringify(snapshot));
         } catch {}
-    }, [answers, draftKey, resultData]);
+
+        if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
+        syncTimerRef.current = setTimeout(() => {
+            syncSessionToServer({
+                testId: pollTestId,
+                testAttemptId,
+                answers,
+                markedForReview,
+                currentQuestionIndex: currentIndex,
+                timeLeft,
+                durationSeconds: 1800,
+                clientUpdatedAt: nowTs,
+                status: 'IN_PROGRESS',
+            });
+        }, 700);
+
+        return () => {
+            if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
+        };
+    }, [answers, markedForReview, currentIndex, pollData, draftKey, resultData, pollTestId, testAttemptId, syncSessionToServer]);
+
+    // Flush pending sync automatically when browser comes back online
+    useEffect(() => {
+        const onOnline = () => {
+            if (!pollData || resultData) return;
+            syncSessionToServer({
+                testId: pollTestId,
+                testAttemptId,
+                answers,
+                markedForReview,
+                currentQuestionIndex: currentIndex,
+                timeLeft,
+                durationSeconds: 1800,
+                clientUpdatedAt: lastStateUpdatedAtRef.current || Date.now(),
+                status: 'IN_PROGRESS',
+            });
+        };
+        const onOffline = () => setSyncStatus('offline');
+        window.addEventListener('online', onOnline);
+        window.addEventListener('offline', onOffline);
+        return () => {
+            window.removeEventListener('online', onOnline);
+            window.removeEventListener('offline', onOffline);
+        };
+    }, [pollData, resultData, pollTestId, testAttemptId, answers, markedForReview, currentIndex, timeLeft, syncSessionToServer]);
+
+    // Keyboard navigation on desktop (ArrowLeft/ArrowRight, 1-4 / A-D)
+    useEffect(() => {
+        if (!pollData || resultData || showSubmitModal || isLeaveModalOpen || isReportModalOpen) return;
+        const onKey = (e) => {
+            const tag = e.target?.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+            if (e.key === 'ArrowLeft') {
+                setCurrentIndex((prev) => Math.max(0, prev - 1));
+            } else if (e.key === 'ArrowRight') {
+                setCurrentIndex((prev) => Math.min(pollData.questions.length - 1, prev + 1));
+            } else if (['1', '2', '3', '4'].includes(e.key)) {
+                const optId = String.fromCharCode(96 + Number(e.key));
+                handleSelectOption(optId);
+            }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [pollData, resultData, showSubmitModal, isLeaveModalOpen, isReportModalOpen, currentIndex]);
+
+    const handleRetakePoll = () => {
+        setResultData(null);
+        setAnswers({});
+        setMarkedForReview({});
+        setCurrentIndex(0);
+        setTimeLeft(1800);
+        setTestAttemptId(`poll_${Date.now()}`);
+        loadQuestions();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
 
     const loadQuestions = async () => {
         setLoading(true);
@@ -223,21 +335,40 @@ function PollTestContent() {
         try {
             const stQuery = subtopic ? `&subtopic=${encodeURIComponent(subtopic)}` : '';
             const url = `/api/poll/questions?subject=${encodeURIComponent(subject)}&chapter=${encodeURIComponent(chapter)}${stQuery}&poll=${pollNumber}`;
-            const { ok, data } = await dedupFetchJson(url, { retries: 1, timeoutMs: 12000 });
-            if (!ok) {
-                setError(data.error || 'Failed to load questions.');
+            const sessionUrl = `/api/test-session?testId=${encodeURIComponent(pollTestId)}`;
+
+            const [qRes, sRes] = await Promise.all([
+                dedupFetchJson(url, { retries: 1, timeoutMs: 12000 }),
+                fetch(sessionUrl, { cache: 'no-store' }).then(r => r.ok ? r.json() : { session: null }).catch(() => ({ session: null })),
+            ]);
+
+            if (!qRes.ok) {
+                setError(qRes.data.error || 'Failed to load questions.');
             } else {
-                setPollData(data);
+                setPollData(qRes.data);
+                const serverSess = sRes?.session || null;
+                let localDraft = null;
                 if (draftKey) {
                     try {
-                        const saved = localStorage.getItem(draftKey);
-                        if (saved) {
-                            const parsed = JSON.parse(saved);
-                            if (parsed && typeof parsed === 'object') {
-                                setAnswers((prev) => (Object.keys(prev).length === 0 ? parsed : prev));
-                            }
-                        }
+                        const raw = localStorage.getItem(draftKey);
+                        if (raw) localDraft = JSON.parse(raw);
                     } catch {}
+                }
+
+                const serverTs = Number(serverSess?.clientUpdatedAt || (serverSess?.updatedAt ? new Date(serverSess.updatedAt).getTime() : 0));
+                const localTs = Number(localDraft?.updatedAt || 0);
+                const chosen = localTs > serverTs ? localDraft : serverSess;
+
+                if (chosen) {
+                    if (chosen.answers && typeof chosen.answers === 'object') setAnswers(chosen.answers);
+                    if (chosen.markedForReview && typeof chosen.markedForReview === 'object') setMarkedForReview(chosen.markedForReview);
+                    if (typeof chosen.currentIndex === 'number') setCurrentIndex(chosen.currentIndex);
+                    else if (typeof chosen.currentQuestionIndex === 'number') setCurrentIndex(chosen.currentQuestionIndex);
+                }
+
+                // Always prefer server-authoritative remaining time when active session exists
+                if (typeof serverSess?.serverTimeLeft === 'number') {
+                    setTimeLeft(serverSess.serverTimeLeft);
                 }
             }
         } catch (err) {
@@ -245,6 +376,17 @@ function PollTestContent() {
         } finally {
             setLoading(false);
         }
+    };
+
+    const toggleMarkForReview = () => {
+        if (resultData || !pollData?.questions?.[currentIndex]) return;
+        const qId = pollData.questions[currentIndex].id;
+        setMarkedForReview(prev => {
+            const next = { ...prev };
+            if (next[qId]) delete next[qId];
+            else next[qId] = true;
+            return next;
+        });
     };
 
     const handleSelectOption = (optionId) => {
@@ -305,6 +447,10 @@ function PollTestContent() {
             if (res.ok) {
                 setResultData(data);
                 setShowSubmitModal(false);
+                if (draftKey) {
+                    try { localStorage.removeItem(draftKey); } catch {}
+                }
+                fetch(`/api/test-session?testId=${encodeURIComponent(pollTestId)}`, { method: 'DELETE' }).catch(() => {});
                 try {
                     sessionStorage.removeItem(`poll_attempt_${subject}_${chapter}_${pollNumber}`);
                     // Invalidate cached poll metadata and persist latest progress patch for instant sync
@@ -400,7 +546,7 @@ function PollTestContent() {
             setIsLeaveSuccess(true);
             setTimeout(() => {
                 setIsLeaveModalOpen(false);
-                router.replace(subject ? `/poll?subject=${encodeURIComponent(subject)}` : '/poll');
+                router.replace(smartPollReturnUrl);
             }, 650);
         } catch (err) {
             setLeaveErrorMessage(err.message || 'Submission failed. Please stay and try again.');
@@ -506,19 +652,39 @@ function PollTestContent() {
                                 <div className={styles.statCardLabel}>Marks Obtained</div>
                             </div>
                             <div className={styles.statCard}>
-                                <div className={styles.statCardVal} style={{ color: '#38bdf8' }}>
-                                    {summary.accuracy}%
+                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
+                                    <div
+                                        style={{
+                                            width: '44px',
+                                            height: '44px',
+                                            borderRadius: '50%',
+                                            background: `conic-gradient(#38bdf8 ${Math.min(100, Math.max(0, Number(summary.accuracy) || 0)) * 3.6}deg, rgba(148, 163, 184, 0.2) 0deg)`,
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                        }}
+                                    >
+                                        <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#0f172a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 700, color: '#38bdf8' }}>
+                                            {summary.accuracy}%
+                                        </div>
+                                    </div>
+                                    <div style={{ textAlign: 'left' }}>
+                                        <div className={styles.statCardLabel}>Accuracy</div>
+                                        <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>Time: {formatTimer(Math.max(0, 1800 - timeLeft))}</div>
+                                    </div>
                                 </div>
-                                <div className={styles.statCardLabel}>Accuracy</div>
                             </div>
                         </div>
 
-                        <div className={styles.resultButtons}>
-                            <Link href={subject ? `/poll?subject=${encodeURIComponent(subject)}` : '/poll'} className={styles.primaryActionBtn}>
-                                ⚡ Take Another Poll
+                        <div className={styles.resultButtons} style={{ flexWrap: 'wrap', gap: '10px' }}>
+                            <Link href={smartPollReturnUrl} className={styles.primaryActionBtn}>
+                                ⚡ More Polls from This Subtopic
                             </Link>
-                            <Link href="/dashboard" className={styles.secondaryActionBtn}>
-                                📊 Back to Dashboard
+                            <button type="button" onClick={handleRetakePoll} className={styles.secondaryActionBtn} style={{ cursor: 'pointer' }}>
+                                ↻ Retake This Poll
+                            </button>
+                            <Link href={subject ? `/poll?subject=${encodeURIComponent(subject)}` : '/poll'} className={styles.secondaryActionBtn}>
+                                📚 Explore Other Chapters
                             </Link>
                         </div>
                     </div>
@@ -767,6 +933,21 @@ function PollTestContent() {
                         <span>{formatTimer(timeLeft)}</span>
                     </div>
 
+                    <div
+                        style={{
+                            fontSize: '0.75rem',
+                            fontWeight: 700,
+                            padding: '4px 10px',
+                            borderRadius: '999px',
+                            border: '1px solid',
+                            borderColor: syncStatus === 'synced' ? 'rgba(52, 211, 153, 0.35)' : syncStatus === 'offline' ? 'rgba(245, 158, 11, 0.45)' : 'rgba(129, 140, 248, 0.4)',
+                            background: syncStatus === 'synced' ? 'rgba(16, 185, 129, 0.12)' : syncStatus === 'offline' ? 'rgba(245, 158, 11, 0.14)' : 'rgba(99, 102, 241, 0.14)',
+                            color: syncStatus === 'synced' ? '#6ee7b7' : syncStatus === 'offline' ? '#fcd34d' : '#c7d2fe',
+                        }}
+                    >
+                        {syncStatus === 'synced' ? '● Synced' : syncStatus === 'syncing' ? '↻ Syncing...' : syncStatus === 'offline' ? '○ Saved Offline' : '⏳ Pending Sync'}
+                    </div>
+
                     {violationCount > 0 && (
                         <div
                             style={{
@@ -864,6 +1045,7 @@ function PollTestContent() {
                     <div className={styles.paletteGrid}>
                         {pollData.questions.map((q, idx) => {
                             const isAnswered = !!answers[q.id];
+                            const isMarked = !!markedForReview[q.id];
                             const isCurrent = currentIndex === idx;
 
                             let itemClass = styles.paletteItem;
@@ -874,6 +1056,7 @@ function PollTestContent() {
                                 <button
                                     key={q.id}
                                     className={itemClass}
+                                    style={isMarked ? { boxShadow: isAnswered ? 'inset 0 0 0 2px #f59e0b' : 'inset 0 0 0 2px #a855f7', background: isAnswered ? undefined : 'rgba(168, 85, 247, 0.22)' } : undefined}
                                     onClick={() => {
                                         setCurrentIndex(idx);
                                     }}
@@ -1006,6 +1189,23 @@ function PollTestContent() {
                             &larr; Previous
                         </button>
 
+                        <button
+                            type="button"
+                            onClick={toggleMarkForReview}
+                            style={{
+                                padding: '0.6rem 1rem',
+                                borderRadius: '10px',
+                                fontSize: '0.85rem',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                                border: markedForReview[currentQ?.id] ? '1px solid #a855f7' : '1px solid rgba(148, 163, 184, 0.28)',
+                                background: markedForReview[currentQ?.id] ? 'rgba(168, 85, 247, 0.22)' : 'rgba(30, 41, 59, 0.65)',
+                                color: markedForReview[currentQ?.id] ? '#e9d5ff' : '#cbd5e1',
+                            }}
+                        >
+                            {markedForReview[currentQ?.id] ? '★ Marked for Review' : '☆ Mark for Review'}
+                        </button>
+
                         {answers[currentQ.id] && (
                             <button onClick={handleClearOption} className={styles.clearBtn}>
                                 Clear Selection
@@ -1042,6 +1242,20 @@ function PollTestContent() {
                                 <span className={styles.modalStatLabel}>Time Left</span>
                             </div>
                         </div>
+
+                        {unattemptedCount > 0 && (
+                            <div style={{
+                                background: 'rgba(245, 158, 11, 0.14)',
+                                border: '1px solid rgba(245, 158, 11, 0.4)',
+                                color: '#fcd34d',
+                                borderRadius: '10px',
+                                padding: '10px 12px',
+                                fontSize: '0.85rem',
+                                marginBottom: '1rem',
+                            }}>
+                                ⚠️ Warning: <strong>{unattemptedCount}</strong> question{unattemptedCount === 1 ? ' is' : 's are'} still unanswered.
+                            </div>
+                        )}
 
                         <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
                             Are you sure you want to submit this Poll? You will immediately see your result and answers with explanations.

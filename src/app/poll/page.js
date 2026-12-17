@@ -78,6 +78,8 @@ function PollPageContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const initialSubjectParam = searchParams.get('subject');
+    const initialChapterParam = searchParams.get('chapter');
+    const initialSubtopicParam = searchParams.get('subtopic');
 
     const [loading, setLoading] = useState(true);
     const [meta, setMeta] = useState(null);
@@ -86,6 +88,8 @@ function PollPageContent() {
     const [expandedSubtopics, setExpandedSubtopics] = useState({});
     const [chaptersCache, setChaptersCache] = useState({});
     const [loadingSubjects, setLoadingSubjects] = useState({});
+    const [searchQuery, setSearchQuery] = useState('');
+    const [pollStatusFilter, setPollStatusFilter] = useState('ALL'); // 'ALL' | 'NOT_ATTEMPTED' | 'ATTEMPTED'
 
     const lastMetaFetchedAtRef = useRef(0);
     const lastSubjectFetchedAtRef = useRef({});
@@ -204,10 +208,32 @@ function PollPageContent() {
             if (target && appliedUrlSubjectRef.current !== target) {
                 appliedUrlSubjectRef.current = target;
                 setExpandedSubjects(prev => ({ ...prev, [target]: true }));
+                if (initialChapterParam) {
+                    const chKey = `${target}::${initialChapterParam.trim()}`;
+                    setExpandedChapters(prev => ({ ...prev, [chKey]: true }));
+                    if (initialSubtopicParam) {
+                        const stKey = `${chKey}::${initialSubtopicParam.trim()}`;
+                        setExpandedSubtopics(prev => ({ ...prev, [stKey]: true }));
+                    }
+                }
                 fetchSubjectChapters(target, { showSpinner: !chaptersCacheRef.current[target] });
             }
+        } else if (status === 'authenticated' && !initialSubjectParam && !appliedUrlSubjectRef.current) {
+            try {
+                const rawLoc = localStorage.getItem('poll_last_location_v1');
+                if (rawLoc) {
+                    const loc = JSON.parse(rawLoc);
+                    if (loc?.subject) {
+                        appliedUrlSubjectRef.current = loc.subject;
+                        setExpandedSubjects({ [loc.subject]: true });
+                        if (loc.chapterKey) setExpandedChapters({ [loc.chapterKey]: true });
+                        if (loc.subtopicKey) setExpandedSubtopics({ [loc.subtopicKey]: true });
+                        fetchSubjectChapters(loc.subject, { showSpinner: !chaptersCacheRef.current[loc.subject] });
+                    }
+                }
+            } catch {}
         }
-    }, [status, initialSubjectParam, fetchSubjectChapters]);
+    }, [status, initialSubjectParam, initialChapterParam, initialSubtopicParam, fetchSubjectChapters]);
 
     useEffect(() => {
         if (status !== 'authenticated') return;
@@ -281,11 +307,58 @@ function PollPageContent() {
     };
 
     const handleToggleChapter = (chapterKey) => {
-        setExpandedChapters(prev => ({ ...prev, [chapterKey]: !prev[chapterKey] }));
+        const subjectPrefix = `${chapterKey.split('::')[0]}::`;
+        setExpandedChapters(prev => {
+            const nextVal = !prev[chapterKey];
+            if (!nextVal) return { ...prev, [chapterKey]: false };
+            const updated = { ...prev };
+            if (!searchQuery.trim()) {
+                Object.keys(updated).forEach((k) => {
+                    if (k.startsWith(subjectPrefix)) updated[k] = false;
+                });
+            }
+            updated[chapterKey] = true;
+            return updated;
+        });
+        try {
+            localStorage.setItem('poll_last_location_v1', JSON.stringify({
+                subject: chapterKey.split('::')[0],
+                chapterKey,
+            }));
+        } catch {}
     };
 
     const handleToggleSubtopic = (subtopicKey) => {
         setExpandedSubtopics(prev => ({ ...prev, [subtopicKey]: !prev[subtopicKey] }));
+        try {
+            const parts = subtopicKey.split('::');
+            localStorage.setItem('poll_last_location_v1', JSON.stringify({
+                subject: parts[0],
+                chapterKey: `${parts[0]}::${parts[1]}`,
+                subtopicKey,
+            }));
+        } catch {}
+    };
+
+    const handleExpandAll = () => {
+        const nextCh = {};
+        const nextSt = {};
+        Object.entries(chaptersCache).forEach(([subName, subData]) => {
+            (subData?.chapters || []).forEach((ch) => {
+                const chKey = `${subName}::${ch.chapter}`;
+                nextCh[chKey] = true;
+                (ch.subtopics || []).forEach((st) => {
+                    nextSt[`${chKey}::${st.subtopic}`] = true;
+                });
+            });
+        });
+        setExpandedChapters(nextCh);
+        setExpandedSubtopics(nextSt);
+    };
+
+    const handleCollapseAll = () => {
+        setExpandedChapters({});
+        setExpandedSubtopics({});
     };
 
     if ((status === 'loading' || loading) && !meta) {
@@ -361,6 +434,78 @@ function PollPageContent() {
             </div>
 
             <div className={styles.content}>
+                {/* Search, Status Filter, and Expand/Collapse Toolbar */}
+                <div style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '10px',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    marginBottom: '1rem',
+                    padding: '12px 14px',
+                    borderRadius: '12px',
+                    background: 'rgba(30, 41, 59, 0.55)',
+                    border: '1px solid rgba(148, 163, 184, 0.16)',
+                }}>
+                    <input
+                        type="search"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Search chapters or subtopics..."
+                        aria-label="Search chapters or subtopics"
+                        style={{
+                            flex: '1 1 220px',
+                            minWidth: '180px',
+                            padding: '8px 12px',
+                            borderRadius: '8px',
+                            border: '1px solid rgba(148, 163, 184, 0.25)',
+                            background: 'rgba(15, 23, 42, 0.75)',
+                            color: '#f1f5f9',
+                            fontSize: '0.88rem',
+                            outline: 'none',
+                        }}
+                    />
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+                        {[
+                            { id: 'ALL', label: 'All' },
+                            { id: 'NOT_ATTEMPTED', label: 'Not Attempted' },
+                            { id: 'ATTEMPTED', label: 'Attempted' },
+                        ].map((f) => (
+                            <button
+                                key={f.id}
+                                type="button"
+                                onClick={() => setPollStatusFilter(f.id)}
+                                style={{
+                                    padding: '6px 10px',
+                                    borderRadius: '8px',
+                                    fontSize: '0.78rem',
+                                    fontWeight: 600,
+                                    cursor: 'pointer',
+                                    border: pollStatusFilter === f.id ? '1px solid #818cf8' : '1px solid rgba(148, 163, 184, 0.2)',
+                                    background: pollStatusFilter === f.id ? 'rgba(99, 102, 241, 0.25)' : 'rgba(15, 23, 42, 0.5)',
+                                    color: pollStatusFilter === f.id ? '#e0e7ff' : '#94a3b8',
+                                }}
+                            >
+                                {f.label}
+                            </button>
+                        ))}
+                        <button
+                            type="button"
+                            onClick={handleExpandAll}
+                            style={{ padding: '6px 10px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 600, cursor: 'pointer', border: '1px solid rgba(148, 163, 184, 0.2)', background: 'rgba(15, 23, 42, 0.5)', color: '#cbd5e1' }}
+                        >
+                            Expand All
+                        </button>
+                        <button
+                            type="button"
+                            onClick={handleCollapseAll}
+                            style={{ padding: '6px 10px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 600, cursor: 'pointer', border: '1px solid rgba(148, 163, 184, 0.2)', background: 'rgba(15, 23, 42, 0.5)', color: '#cbd5e1' }}
+                        >
+                            Collapse All
+                        </button>
+                    </div>
+                </div>
+
                 {/* Level 1: All Subjects */}
                 <div className={styles.sectionLabel}>ALL SUBJECTS</div>
                 <div className={styles.accordionRoot}>
@@ -427,10 +572,21 @@ function PollPageContent() {
                                                 No chapters found for {sub.name}.
                                             </div>
                                         ) : (
-                                            chapters.map(ch => {
+                                            chapters
+                                                .filter((ch) => {
+                                                    const q = searchQuery.trim().toLowerCase();
+                                                    if (!q) return true;
+                                                    if (ch.chapter.toLowerCase().includes(q)) return true;
+                                                    return (ch.subtopics || []).some((s) => s.subtopic.toLowerCase().includes(q));
+                                                })
+                                                .map(ch => {
                                                 const chapterKey = `${sub.name}::${ch.chapter}`;
-                                                const isChapterExpanded = Boolean(expandedChapters[chapterKey]);
-                                                const subtopics = ch.subtopics || [];
+                                                const qLower = searchQuery.trim().toLowerCase();
+                                                const isChapterExpanded = Boolean(expandedChapters[chapterKey]) || Boolean(qLower);
+                                                const subtopics = (ch.subtopics || []).filter((st) => {
+                                                    if (!qLower) return true;
+                                                    return ch.chapter.toLowerCase().includes(qLower) || st.subtopic.toLowerCase().includes(qLower);
+                                                });
 
                                                 return (
                                                     <div
@@ -468,8 +624,13 @@ function PollPageContent() {
                                                                 ) : (
                                                                     subtopics.map(st => {
                                                                         const subtopicKey = `${sub.name}::${ch.chapter}::${st.subtopic}`;
-                                                                        const isSubtopicExpanded = Boolean(expandedSubtopics[subtopicKey]);
-                                                                        const polls = st.polls || [];
+                                                                        const isSubtopicExpanded = Boolean(expandedSubtopics[subtopicKey]) || Boolean(qLower);
+                                                                        const polls = (st.polls || []).filter((p) => {
+                                                                            const isDone = Boolean(p.isCompleted || p.completed);
+                                                                            if (pollStatusFilter === 'ATTEMPTED') return isDone;
+                                                                            if (pollStatusFilter === 'NOT_ATTEMPTED') return !isDone;
+                                                                            return true;
+                                                                        });
 
                                                                         return (
                                                                             <div
@@ -530,13 +691,15 @@ function PollPageContent() {
                                                                                                                     <span>{p.totalQuestions || 20} Questions</span>
                                                                                                                     <span>•</span>
                                                                                                                     <span>{p.durationMinutes || 30} Mins</span>
+<span>•</span>
+<span>{maxMarks} Marks</span>
                                                                                                                 </div>
                                                                                                             </div>
 
                                                                                                             <div className={styles.pollCardBottom}>
                                                                                                                 {isDone ? (
                                                                                                                     <span className={styles.statusCompleted}>
-                                                                                                                        ✓ {hasValidScore ? `${p.latestScore}/${maxMarks}` : 'Completed'}
+                                                                                                                        ✓ {hasValidScore ? `${p.latestScore}/${maxMarks} (${Math.round((p.latestScore / maxMarks) * 100)}%)` : 'Completed'}
                                                                                                                     </span>
                                                                                                                 ) : (
                                                                                                                     <span className={styles.statusPending}>Not Attempted</span>
