@@ -9,6 +9,7 @@ import { balanceTestQuestions, toValidObjectId } from '@/lib/testQuestionBalance
 import { isEligibleNeetFullTest, validateNeetTest } from '@/lib/neetTestValidator';
 import { checkTestAccess } from '@/lib/authorization';
 import { getCanonicalChapter } from '@/lib/chapterMapping';
+import { buildExactEmailRegex, stripQuestionAnswerKeys } from '@/lib/security';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -581,7 +582,7 @@ export async function GET(request) {
                 }
 
                 const user = await db.collection('users').findOne({
-                    email: { $regex: new RegExp(`^${session.user.email}$`, 'i') }
+                    email: buildExactEmailRegex(session.user.email)
                 });
 
                 const access = checkTestAccess(user, testId);
@@ -590,6 +591,23 @@ export async function GET(request) {
                         error: access.reason || 'ACCESS_DENIED',
                         message: access.message || 'Access denied to this test.'
                     }, { status: 403 });
+                }
+            }
+
+            let canRevealAnswers = isUserAdmin;
+            if (!canRevealAnswers && searchParams.get('review') === '1' && session?.user?.email) {
+                const submittedResult = await db.collection('testResults').findOne(
+                    {
+                        userEmail: session.user.email.toLowerCase().trim(),
+                        testId,
+                        status: { $nin: ['RESET', 'DELETED'] },
+                        isReset: { $ne: true },
+                        isDeleted: { $ne: true }
+                    },
+                    { projection: { _id: 1 } }
+                );
+                if (submittedResult) {
+                    canRevealAnswers = true;
                 }
             }
 
@@ -726,7 +744,7 @@ export async function GET(request) {
                         }
                     }
 
-                    return Response.json(finalQuestions);
+                    return Response.json(canRevealAnswers ? finalQuestions : finalQuestions.map(stripQuestionAnswerKeys));
                 }
             }
 
@@ -738,7 +756,7 @@ export async function GET(request) {
                 fbQs = getQuestionsForTest(testId) || [];
             }
             if (fbQs.length > 0) {
-                return Response.json(fbQs);
+                return Response.json(canRevealAnswers ? fbQs : fbQs.map(stripQuestionAnswerKeys));
             }
 
             return Response.json([]);

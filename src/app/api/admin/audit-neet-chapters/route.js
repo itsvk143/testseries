@@ -1,4 +1,5 @@
 import { auth } from '@/lib/auth';
+import { requireAdminSession } from '@/lib/security';
 import clientPromise from '@/lib/mongodb';
 import { ObjectId } from 'mongodb';
 
@@ -388,10 +389,11 @@ async function auditNeetChapterTest(db, testId, options = {}) {
 
 export async function POST(req) {
     try {
-        const session = await auth();
-        if (!session?.user) {
-            return Response.json({ error: 'Unauthorized' }, { status: 401 });
+        const adminCheck = await requireAdminSession(auth);
+        if (!adminCheck.ok) {
+            return adminCheck.response;
         }
+        const session = adminCheck.session;
 
         const body = await req.json();
         const { action, testId, replacements } = body;

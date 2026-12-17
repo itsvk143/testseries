@@ -1,7 +1,15 @@
 import { ObjectId } from 'mongodb';
 import clientPromise from '@/lib/mongodb';
 import { auth } from '@/lib/auth';
-import { normalizeToCanonicalExam, getCanonicalExamDisplay, CANONICAL_EXAMS, logAdminAudit } from '@/lib/authorization';
+import {
+    normalizeToCanonicalExam,
+    getCanonicalExamDisplay,
+    CANONICAL_EXAMS,
+    logAdminAudit,
+    getClassBasedPolicyEffectiveDate,
+    isEligibleForClassBasedPolicy,
+    getSubscriptionDurationDaysForUser
+} from '@/lib/authorization';
 
 export async function GET(request, { params }) {
     try {
@@ -38,6 +46,9 @@ export async function GET(request, { params }) {
                 state: 1,
                 exam: 1,
                 examPreparingFor: 1,
+                studentClass: 1,
+                subscriptionDurationDays: 1,
+                subscriptionPolicyType: 1,
                 isApproved: 1,
                 approvals: 1,
                 paymentStatus: 1,
@@ -55,9 +66,13 @@ export async function GET(request, { params }) {
             return Response.json({ error: 'User not found. They may need to sign in again after the recent database update.' }, { status: 404 });
         }
 
+        const effectiveDate = getClassBasedPolicyEffectiveDate();
         return Response.json({
             ...user,
-            _id: user._id.toString()
+            _id: user._id.toString(),
+            policyEffectiveDate: effectiveDate ? effectiveDate.toISOString() : null,
+            eligibleForClassBasedPolicy: isEligibleForClassBasedPolicy(user),
+            applicableSubscriptionDurationDays: user.subscriptionDurationDays || getSubscriptionDurationDaysForUser(user)
         });
     } catch (error) {
         console.error('Failed to fetch admin user detail:', error);

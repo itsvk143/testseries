@@ -4,6 +4,7 @@ import { MongoDBAdapter } from "@auth/mongodb-adapter";
 import { ObjectId } from "mongodb";
 import clientPromise from "@/lib/mongodb";
 import { calculate732DayExpiry } from "@/lib/authorization";
+import { logSecurityEvent } from "@/lib/securityAudit";
 
 // ── Startup validation — logs clearly which env vars are missing on Vercel ────
 const missing = [];
@@ -348,6 +349,23 @@ function CustomMongoDBAdapter(clientPromise) {
                 return null;
             }
 
+            if (user.accountStatus === 'SUSPENDED') {
+                await db.collection('sessions').deleteMany({
+                    $or: [{ userId: user._id }, { userId: user._id.toString() }]
+                }).catch(() => {});
+                logSecurityEvent({
+                    eventType: 'AUTH_SUSPENDED_SESSION_REVOKED',
+                    userId: user._id.toString(),
+                    userEmail: user.email,
+                    actorType: 'SYSTEM',
+                    source: 'AUTH_ADAPTER',
+                    result: 'BLOCKED',
+                    severity: 'HIGH',
+                    db
+                });
+                return null;
+            }
+
             const { _id: sessionId, ...sessionRest } = session;
             const { _id: userId, id: _legacyId, ...userRest } = user;
 
@@ -412,10 +430,57 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                         ]
                     }, { sort: { createdAt: -1 } });
 
-                    if (historicalPayment) {
-                        const existingUser = await db.collection('users').findOne({
-                            email: { $regex: new RegExp(`^${escaped}$`, 'i') }
+                    const existingUser = await db.collection('users').findOne({
+                        email: { $regex: new RegExp(`^${escaped}$`, 'i') }
+                    });
+
+                    if (existingUser?.accountStatus === 'SUSPENDED') {
+                        await logSecurityEvent({
+                            eventType: 'AUTH_SIGNIN_BLOCKED_SUSPENDED',
+                            userId: existingUser._id.toString(),
+                            userEmail: normalizedEmail,
+                            actorType: 'USER',
+                            source: 'GOOGLE_OAUTH',
+                            result: 'BLOCKED',
+                            severity: 'HIGH',
+                            db
                         });
+                        return false;
+                    }
+
+                    const activeSessionsCount = existingUser
+                        ? await db.collection('sessions').countDocuments({
+                            $or: [{ userId: existingUser._id }, { userId: existingUser._id.toString() }],
+                            expires: { $gt: new Date() }
+                        })
+                        : 0;
+
+                    if (activeSessionsCount >= 5) {
+                        logSecurityEvent({
+                            eventType: 'AUTH_EXCESSIVE_SIMULTANEOUS_SESSIONS',
+                            userId: existingUser?._id?.toString() || null,
+                            userEmail: normalizedEmail,
+                            actorType: 'USER',
+                            source: 'GOOGLE_OAUTH',
+                            result: 'ALERT',
+                            severity: 'MEDIUM',
+                            metadata: { activeSessionsCount },
+                            db
+                        });
+                    }
+
+                    logSecurityEvent({
+                        eventType: 'AUTH_SIGNIN_SUCCESS',
+                        userId: existingUser?._id?.toString() || null,
+                        userEmail: normalizedEmail,
+                        actorType: 'USER',
+                        source: 'GOOGLE_OAUTH',
+                        result: 'SUCCESS',
+                        severity: 'INFO',
+                        db
+                    });
+
+                    if (historicalPayment) {
 
                         if (existingUser && (existingUser.paymentStatus !== 'CONFIRMED' && existingUser.paymentStatus !== 'PAID')) {
                             const startDate = new Date();

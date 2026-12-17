@@ -1901,6 +1901,13 @@ export default function AdminPanel() {
                     >
                         <span>🗳️</span> Poll Performance
                     </button>
+                    <Link
+                        href="/admin/security"
+                        className={styles.tab}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+                    >
+                        <span>🛡️</span> Security
+                    </Link>
                 </div>
  
                 {activeTab === 'tests' && (

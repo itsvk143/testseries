@@ -4,6 +4,8 @@ import { checkTestAccess } from '@/lib/authorization';
 import { normalizeCorrectOption, formatQuestionToLegacy } from '@/lib/questionFormatter';
 import { calculateTestResult } from '@/lib/scoringEngine';
 import { getTestLeaderboard } from '@/lib/rankingEngine';
+import { getQuestionsForTest, getTestById } from '@/data/testService';
+import { buildExactEmailRegex } from '@/lib/security';
 
 export async function POST(request) {
     const session = await auth();
@@ -42,7 +44,7 @@ export async function POST(request) {
 
     if (!isUserAdmin) {
         const user = await db.collection('users').findOne({
-            email: { $regex: new RegExp(`^${userEmail}$`, 'i') }
+            email: buildExactEmailRegex(userEmail)
         });
 
         const access = checkTestAccess(user, testId, examType);
@@ -86,10 +88,24 @@ export async function POST(request) {
         console.warn('Could not fetch DB questions for score verification:', qErr.message);
     }
 
-    // Use DB questions if available, otherwise fall back to client-supplied snapshot (legacy)
-    const evalQuestions = (authoritativeQuestions && authoritativeQuestions.length > 0)
+    // Use DB questions if available, otherwise fall back to server-side static testService (NEVER trust client-supplied questions)
+    let evalQuestions = authoritativeQuestions && authoritativeQuestions.length > 0
         ? authoritativeQuestions
-        : (Array.isArray(questions) ? questions : []);
+        : null;
+
+    if (!evalQuestions && testId) {
+        const staticQs = getQuestionsForTest(testId);
+        if (Array.isArray(staticQs) && staticQs.length > 0) {
+            evalQuestions = staticQs.map((q, idx) => formatQuestionToLegacy(q, idx + 1));
+        }
+    }
+
+    if (!evalQuestions || evalQuestions.length === 0) {
+        return Response.json({
+            error: 'TEST_QUESTIONS_NOT_FOUND',
+            message: 'Authoritative test questions could not be verified on the server.'
+        }, { status: 404 });
+    }
 
     const evalResult = calculateTestResult({
         answers,
@@ -116,26 +132,41 @@ export async function POST(request) {
     }
     const finalViolationCount = typeof violationCount === 'number' ? violationCount : finalViolations.length;
 
-    // Idempotency check: if this exact attempt has already been submitted and is active, return existing result
-    if (testAttemptId) {
-        const existingAttempt = await db.collection('testResults').findOne({
+    // Idempotency & single-attempt lock: if this test already has an active submission for this student, return it
+    if (testId) {
+        const existingSubmission = await db.collection('testResults').findOne({
             userEmail,
-            testAttemptId,
+            testId,
             status: { $nin: ['RESET', 'DELETED'] },
             isReset: { $ne: true },
             isDeleted: { $ne: true }
         });
-        if (existingAttempt) {
-            // Clean up any remaining in-progress session
+        if (existingSubmission) {
             await db.collection('testSessions').deleteOne({ userEmail, testId }).catch(() => {});
             return Response.json({
                 success: true,
-                resultId: existingAttempt._id,
-                verifiedScore: existingAttempt.score,
+                resultId: existingSubmission._id,
+                verifiedScore: existingSubmission.score,
+                questions: existingSubmission.questions || evalQuestions,
                 alreadySubmitted: true
             });
         }
     }
+
+    // Server-authoritative elapsed time from testSessions when available
+    let serverTimeTaken = typeof timeTaken === 'number' && timeTaken >= 0 ? timeTaken : 0;
+    try {
+        const activeSession = await db.collection('testSessions').findOne(
+            { userEmail, testId },
+            { projection: { startedAt: 1 } }
+        );
+        if (activeSession?.startedAt) {
+            const elapsedSec = Math.max(0, Math.round((Date.now() - new Date(activeSession.startedAt).getTime()) / 1000));
+            const staticMeta = getTestById(testId);
+            const maxSec = ((staticMeta?.duration || 180) + 5) * 60;
+            serverTimeTaken = Math.min(elapsedSec, maxSec);
+        }
+    } catch {}
 
     const result = {
         userEmail,
@@ -156,8 +187,8 @@ export async function POST(request) {
         subjectStats: evalResult.subjectWiseResults,
         subjectWiseResults: evalResult.subjectWiseResults,
         answers,
-        questions: evalQuestions.length > 0 ? evalQuestions : questions,
-        timeTaken,
+        questions: evalQuestions,
+        timeTaken: serverTimeTaken,
         timeSpent,
         isLiveAttempt: isLiveAttempt || false,
         status: 'SUBMITTED',
@@ -178,7 +209,8 @@ export async function POST(request) {
         success: true,
         resultId: result._id,
         verifiedScore: evalResult.marksObtained,
-        evalResult
+        evalResult,
+        questions: evalQuestions
     });
 }
 
@@ -211,7 +243,7 @@ export async function GET(request) {
 
         if (!isUserAdmin) {
             const user = await db.collection('users').findOne({
-                email: { $regex: new RegExp(`^${userEmail}$`, 'i') }
+                email: buildExactEmailRegex(userEmail)
             });
             const access = checkTestAccess(user, testId);
             if (!access.allowed && !access.authorized) {

@@ -1,7 +1,13 @@
 import crypto from 'crypto';
 import { ObjectId } from 'mongodb';
-import { calculate732DayExpiry, logAdminAudit } from './authorization.js';
+import {
+    calculate732DayExpiry,
+    calculateSubscriptionExpiryForUser,
+    normalizeStudentClass,
+    logAdminAudit
+} from './authorization.js';
 import { getRazorpayClient } from './paymentConfig.js';
+import { buildExactEmailRegex } from './security.js';
 
 /**
  * Valid canonical paymentStatus values.
@@ -140,7 +146,15 @@ export async function activateStudentTestAccess({ db, studentEmail, paymentRecor
 
     const emailNormalized = studentEmail.toLowerCase().trim();
     const startDate = new Date();
-    const expiryDate = calculate732DayExpiry(startDate);
+
+    const existingUser = await db.collection('users').findOne(
+        { email: buildExactEmailRegex(emailNormalized) },
+        { projection: { _id: 1, createdAt: 1, studentClass: 1, authorizationExpiryDate: 1, paymentStatus: 1 } }
+    );
+
+    const { durationDays, policyType, expiryDate } = existingUser
+        ? calculateSubscriptionExpiryForUser(existingUser, startDate)
+        : { durationDays: 732, policyType: 'LEGACY_732', expiryDate: calculate732DayExpiry(startDate) };
 
     const fullApprovals = {
         mock: true,
@@ -157,6 +171,8 @@ export async function activateStudentTestAccess({ db, studentEmail, paymentRecor
         approvals: fullApprovals,
         authorizationStartDate: startDate.toISOString(),
         authorizationExpiryDate: expiryDate.toISOString(),
+        subscriptionDurationDays: durationDays,
+        subscriptionPolicyType: policyType,
         paymentConfirmedAt: startDate,
         hasPaidAccess: true,
         paidExam: paymentRecord.exam,
@@ -164,7 +180,7 @@ export async function activateStudentTestAccess({ db, studentEmail, paymentRecor
     };
 
     const result = await db.collection('users').findOneAndUpdate(
-        { email: { $regex: new RegExp(`^${emailNormalized}$`, 'i') } },
+        { email: buildExactEmailRegex(emailNormalized) },
         {
             $set: updateFields,
             $push: {
@@ -178,10 +194,13 @@ export async function activateStudentTestAccess({ db, studentEmail, paymentRecor
                     couponCode: paymentRecord.couponCode || null,
                     teacherName: paymentRecord.teacherName || null,
                     exam: paymentRecord.exam,
+                    studentClass: normalizeStudentClass(existingUser?.studentClass) || existingUser?.studentClass || null,
+                    durationDays,
+                    policyType,
                     timestamp: startDate,
                     startDate: startDate.toISOString(),
                     expiryDate: expiryDate.toISOString(),
-                    note: 'Automated 732-day test access activated via verified Razorpay payment.'
+                    note: `Automated ${durationDays}-day test access activated via verified Razorpay payment (${policyType}).`
                 }
             }
         },
@@ -264,7 +283,7 @@ export async function processRazorpayRefund({ db, paymentDbId, reason, adminEmai
     // Revoke user test access upon refund
     if (payment.email) {
         await db.collection('users').updateOne(
-            { email: { $regex: new RegExp(`^${payment.email.toLowerCase().trim()}$`, 'i') } },
+            { email: buildExactEmailRegex(payment.email) },
             {
                 $set: {
                     paymentStatus: 'REJECTED',

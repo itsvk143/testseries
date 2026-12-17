@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-17T23:20:00+05:30",
+  "totalAdminRoutes": 54,
+  "adminRoutesMissingRoleCheck": 0,
+  "fixedAdminRoutes": [
+    "src/app/api/admin/audit-jee-chemistry-chapters/route.js",
+    "src/app/api/admin/audit-jee-physics-chapters/route.js",
+    "src/app/api/admin/audit-neet-chapters/route.js"
+  ],
+  "userProfileAuthorizationFix": "Enforced accountStatus === 'SUSPENDED' check in src/app/api/user/profile/route.js",
+  "rateLimitedRoutes": [
+    "/api/contact",
+    "/api/payment/create-order",
+    "/api/payment/validate-coupon",
+    "/api/payment/track-status",
+    "/api/reports"
+  ],
+  "regexInjectionHardened": true,
+  "status": "PASS"
+}

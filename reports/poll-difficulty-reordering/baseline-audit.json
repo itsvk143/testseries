@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-17T18:08:42.429Z",
+  "totalQuestionsAudited": 56668,
+  "bySubject": {
+    "Chemistry": 15633,
+    "Botany": 8894,
+    "Physics": 16969,
+    "Mathematics": 7479,
+    "Zoology": 7693
+  },
+  "subtopicsAudited": 544,
+  "totalPolls": 2589,
+  "byDifficulty": {
+    "1": 8309,
+    "2": 27305,
+    "3": 19771,
+    "4": 1275,
+    "5": 8
+  },
+  "diagramsBySubject": {
+    "Physics": 155,
+    "Zoology": 1,
+    "Botany": 5,
+    "Chemistry": 131
+  },
+  "totalDiagramQuestions": 292,
+  "diagramsInPoll1": 31,
+  "diagramsInPoll2": 12,
+  "diagramsInOtherPolls": 246,
+  "pollsReordered": 7,
+  "questionsReordered": 54696,
+  "unresolvedTies": 823
+}

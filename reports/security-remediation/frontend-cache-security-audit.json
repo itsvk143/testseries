@@ -1,0 +1,9 @@
+{
+  "generatedAt": "2026-12-17T23:20:00+05:30",
+  "serviceWorker": "public/sw.js keeps payment, auth, admin, user, test-results, test-session, and poll/submit strictly Network-Only",
+  "indexedDbAndLocalStorage": "src/lib/testSeriesCache.js stores only non-sensitive test catalog metadata and counts",
+  "xssSinks": "No unsafe dynamic HTML injection found; dangerouslySetInnerHTML used only for static theme script in src/app/layout.js",
+  "uploadHardening": "src/app/api/upload/route.js blocks SVG, validates raster magic bytes (PNG/JPG/WebP/GIF), enforces 5 MB limit, and generates UUID filenames",
+  "securityHeaders": "Global /(.*) headers configured in next.config.mjs (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy)",
+  "status": "PASS"
+}

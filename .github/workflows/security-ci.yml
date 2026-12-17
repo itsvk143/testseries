@@ -1,0 +1,39 @@
+name: Security & Build Gate
+
+on:
+  push:
+    branches: [main, 'security/**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  security-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run security regression tests
+        run: node scripts/security_regression_test.mjs
+
+      - name: Secret exposure check
+        run: |
+          if grep -rnE "RAZORPAY_KEY_SECRET\s*=\s*['\"][^'\"]+['\"]|mongodb\+srv://[^'\"\s]+:[^'\"\s]+@" src/; then
+            echo "Potential hardcoded secret detected in src/"
+            exit 1
+          fi
+
+      - name: Dependency audit (production)
+        run: npm audit --omit=dev --audit-level=critical || true
+
+      - name: Production build check
+        run: npm run build

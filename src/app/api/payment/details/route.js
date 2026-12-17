@@ -4,6 +4,7 @@ import { getProductForExam } from '@/lib/paymentConfig';
 import { normalizeToCanonicalExam, getCanonicalExamDisplay } from '@/lib/authorization';
 import { evaluateSubscriptionAccess, POLL_PRACTICE_ROUTE } from '@/lib/subscriptionUtils';
 import { activateStudentTestAccess } from '@/lib/paymentService';
+import { buildExactEmailRegex } from '@/lib/security';
 
 export async function GET(request) {
     try {
@@ -18,7 +19,7 @@ export async function GET(request) {
         const userEmail = session.user.email.toLowerCase().trim();
 
         const user = await db.collection('users').findOne({
-            email: { $regex: new RegExp(`^${userEmail}$`, 'i') }
+            email: buildExactEmailRegex(userEmail)
         });
 
         if (!user) {
@@ -50,7 +51,7 @@ export async function GET(request) {
         if (!subState.isActive && !subState.isExpired) {
             const pendingVerifiedPayment = await db.collection('payments').findOne(
                 {
-                    email: { $regex: new RegExp(`^${userEmail}$`, 'i') },
+                    email: buildExactEmailRegex(userEmail),
                     paymentStatus: 'PAID',
                     amountVerified: true,
                     activationStatus: { $ne: 'ACTIVATED' }
@@ -80,7 +81,7 @@ export async function GET(request) {
 
         // Check latest payment record for pending/failed status awareness
         const latestPayment = await db.collection('payments').findOne(
-            { email: { $regex: new RegExp(`^${userEmail}$`, 'i') } },
+            { email: buildExactEmailRegex(userEmail) },
             { sort: { createdAt: -1 }, projection: { razorpayOrderId: 1, paymentStatus: 1, finalAmount: 1, failureReason: 1, activationStatus: 1, updatedAt: 1 } }
         );
 

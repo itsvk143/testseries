@@ -1,0 +1,32 @@
+{
+  "branch": "security/remediation-20261217",
+  "generatedAt": "2026-12-17T23:20:00+05:30",
+  "files": [
+    "src/lib/security.js",
+    "src/app/api/create-order/route.js",
+    "src/app/api/verify-payment/route.js",
+    "src/app/api/admin/audit-jee-chemistry-chapters/route.js",
+    "src/app/api/admin/audit-jee-physics-chapters/route.js",
+    "src/app/api/admin/audit-neet-chapters/route.js",
+    "src/app/api/questions/route.js",
+    "src/app/test-series/[exam]/[testId]/page.js",
+    "src/app/api/test-results/route.js",
+    "src/app/api/user/profile/route.js",
+    "src/app/api/upload/route.js",
+    "src/app/api/payment/verify/route.js",
+    "src/app/api/webhooks/resend/route.js",
+    "next.config.mjs",
+    "src/app/api/sync/user/route.js",
+    "src/lib/couponService.js",
+    "src/lib/paymentService.js",
+    "src/app/api/payment/create-order/route.js",
+    "src/app/api/payment/details/route.js",
+    "src/app/api/payment/track-status/route.js",
+    "src/app/api/payment/validate-coupon/route.js",
+    "src/app/api/analytics/route.js",
+    "src/app/api/contact/route.js",
+    "src/app/api/reports/route.js",
+    ".gitignore",
+    "package-lock.json"
+  ]
+}

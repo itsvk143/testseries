@@ -5,12 +5,18 @@ import {
     generateReportId,
     validateCategories
 } from '@/lib/questionReportModel';
+import { checkRateLimit, getClientIp } from '@/lib/security';
 
 export async function POST(request) {
     try {
         const session = await auth();
         if (!session?.user?.email) {
             return Response.json({ error: 'Authentication required to report questions.' }, { status: 401 });
+        }
+
+        const rl = checkRateLimit(`reports:${session.user.email.toLowerCase()}:${getClientIp(request)}`, { maxRequests: 20, windowMs: 60_000 });
+        if (!rl.allowed) {
+            return Response.json({ error: 'Too many reports submitted. Please wait a minute.' }, { status: 429 });
         }
 
         const studentEmail = session.user.email.toLowerCase();
