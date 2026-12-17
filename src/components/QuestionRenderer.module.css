@@ -1,0 +1,334 @@
+.questionShell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+.stemArea {
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.6;
+  color: #f1f5f9;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.introText {
+  margin-bottom: 0.9rem;
+}
+
+.statementStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.statementBox {
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-left: 3px solid #6366f1;
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+.statementBoxReason {
+  border-left-color: #06b6d4;
+}
+
+.statementLabel {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #a5b4fc;
+  margin-bottom: 0.35rem;
+}
+
+.statementBoxReason .statementLabel {
+  color: #67e8f9;
+}
+
+.matchTableWrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.matchTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.matchTable thead tr {
+  background: rgba(99, 102, 241, 0.16);
+}
+
+.matchTable th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  color: #e0e7ff;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  border-right: 1px solid rgba(148, 163, 184, 0.14);
+  width: 50%;
+}
+
+.matchTable th:last-child,
+.matchTable td:last-child {
+  border-right: none;
+}
+
+.matchTable td {
+  padding: 0.75rem 1rem;
+  color: #e2e8f0;
+  vertical-align: top;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  border-right: 1px solid rgba(148, 163, 184, 0.12);
+  overflow-wrap: break-word;
+}
+
+.matchTable tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.diagramBox {
+  margin-top: 0.75rem;
+  padding: 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.diagramImg {
+  max-width: 100%;
+  max-height: 380px;
+  height: auto;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 6px;
+  object-fit: contain;
+}
+
+.diagramFallback {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fcd34d;
+  font-size: 0.875rem;
+}
+
+.optionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.optionCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  width: 100%;
+  text-align: left;
+}
+
+.optionCard:hover:not(.optionLocked) {
+  background: rgba(51, 65, 85, 0.65);
+  border-color: rgba(129, 140, 248, 0.5);
+}
+
+.optionSelected {
+  background: rgba(99, 102, 241, 0.18) !important;
+  border-color: #818cf8 !important;
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.45);
+}
+
+.optionCorrect {
+  background: rgba(34, 197, 94, 0.14) !important;
+  border-color: #22c55e !important;
+}
+
+.optionWrong {
+  background: rgba(239, 68, 68, 0.14) !important;
+  border-color: #ef4444 !important;
+}
+
+.optionLocked {
+  cursor: default;
+}
+
+.optionBadge {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.optionSelected .optionBadge {
+  background: #6366f1;
+  border-color: #818cf8;
+  color: #ffffff;
+}
+
+.optionCorrect .optionBadge {
+  background: #16a34a;
+  border-color: #22c55e;
+  color: #ffffff;
+}
+
+.optionWrong .optionBadge {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.optionBody {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.05rem; /* ~17px */
+  line-height: 1.5;
+  color: #f1f5f9;
+  overflow-wrap: break-word;
+}
+
+.optionImage {
+  max-width: 140px;
+  display: block;
+  margin-top: 0.5rem;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 4px;
+}
+
+.optionStatusTag {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.tagCorrect {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.tagWrong {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.numericalBox {
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 12px;
+  padding: 1.15rem;
+}
+
+.numericalLabel {
+  color: #a5b4fc;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 0.65rem 0;
+}
+
+.numericalInput {
+  width: 100%;
+  max-width: 340px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid #6366f1;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  font-size: 1.05rem;
+  outline: none;
+}
+
+.numericalInput:focus {
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35);
+}
+
+.explanationBox {
+  margin-top: 0.5rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+}
+
+.explanationTitle {
+  color: #60a5fa;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.explanationBody {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 768px) {
+  .stemArea {
+    font-size: 1rem; /* 16px on mobile */
+    line-height: 1.55;
+  }
+
+  .statementBox {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.95rem;
+  }
+
+  .matchTable th,
+  .matchTable td {
+    padding: 0.6rem 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  .optionCard {
+    padding: 0.85rem 0.95rem;
+    gap: 0.75rem;
+  }
+
+  .optionBody {
+    font-size: 0.98rem;
+  }
+}

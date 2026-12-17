@@ -33,6 +33,25 @@ const nextConfig = {
     // Strict React mode for catching bugs early
     reactStrictMode: true,
 
+    // Ensure Service Worker and Web App Manifest have proper headers
+    async headers() {
+        return [
+            {
+                source: '/sw.js',
+                headers: [
+                    { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+                    { key: 'Service-Worker-Allowed', value: '/' },
+                ],
+            },
+            {
+                source: '/manifest.webmanifest',
+                headers: [
+                    { key: 'Cache-Control', value: 'public, max-age=3600' },
+                ],
+            },
+        ];
+    },
+
     // Experimental optimizations
     experimental: {
         // Optimise CSS delivery (inlines critical CSS)

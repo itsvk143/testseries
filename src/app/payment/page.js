@@ -29,6 +29,7 @@ export default function PaymentPage() {
     const [loading, setLoading] = useState(true);
     const [processing, setProcessing] = useState(false);
     const [errorMsg, setErrorMsg] = useState('');
+    const [redirectState, setRedirectState] = useState(null); // null | 'active' | 'verified' | 'pending_activation'
 
     // Referral Coupon State
     const [couponInput, setCouponInput] = useState('');
@@ -63,6 +64,28 @@ export default function PaymentPage() {
         }
     }, [status]);
 
+    // Auto-redirect active subscribers directly to Poll Practice
+    useEffect(() => {
+        if (!details?.isPaid) return;
+        if (!redirectState) {
+            setRedirectState('active');
+        }
+        const target = details.redirectTo || '/poll';
+        const timer = setTimeout(() => {
+            router.replace(target);
+        }, 500);
+        return () => clearTimeout(timer);
+    }, [details?.isPaid, details?.redirectTo, redirectState, router]);
+
+    // Poll backend when payment/activation is pending webhook or reconciliation
+    useEffect(() => {
+        if (redirectState !== 'pending_activation') return;
+        const interval = setInterval(() => {
+            fetchPaymentDetails({ silent: true });
+        }, 2500);
+        return () => clearInterval(interval);
+    }, [redirectState]);
+
     const fetchAvailableCoupons = async () => {
         try {
             const res = await fetch('/api/payment/available-coupons');
@@ -78,11 +101,13 @@ export default function PaymentPage() {
         }
     };
 
-    const fetchPaymentDetails = async () => {
+    const fetchPaymentDetails = async ({ silent = false } = {}) => {
         try {
-            setLoading(true);
-            setErrorMsg('');
-            const res = await fetch('/api/payment/details');
+            if (!silent) {
+                setLoading(true);
+                setErrorMsg('');
+            }
+            const res = await fetch('/api/payment/details', { cache: 'no-store' });
             const data = await res.json();
 
             if (!res.ok) {
@@ -95,11 +120,16 @@ export default function PaymentPage() {
             }
 
             setDetails(data);
+            if (data.isPaid) {
+                setRedirectState((prev) => prev || 'active');
+            }
         } catch (err) {
             console.error('Error loading payment details:', err);
-            setErrorMsg('Network error. Unable to load payment information. Please refresh.');
+            if (!silent) {
+                setErrorMsg('Network error. Unable to load payment information. Please refresh.');
+            }
         } finally {
-            setLoading(false);
+            if (!silent) setLoading(false);
         }
     };
 
@@ -185,7 +215,8 @@ export default function PaymentPage() {
 
             if (!orderRes.ok) {
                 if (orderData.alreadyPaid) {
-                    router.push('/dashboard');
+                    setRedirectState('active');
+                    router.replace(orderData.redirectTo || '/poll');
                     return;
                 }
                 setErrorMsg(orderData.message || 'Unable to initiate Razorpay order.');
@@ -252,24 +283,25 @@ export default function PaymentPage() {
                         const verifyData = await verifyRes.json();
 
                         if (verifyRes.ok && verifyData.success) {
-                            // Redirect to dedicated Success page with params
-                            const queryParams = new URLSearchParams({
-                                paymentId: verifyData.paymentId || response.razorpay_payment_id,
-                                orderId: verifyData.orderId || response.razorpay_order_id,
-                                amount: verifyData.amount || finalAmount,
-                                exam: verifyData.exam || details.product.examDisplay,
-                                productName: verifyData.productName || details.product.name,
-                                studentName: verifyData.studentName || details.student.name,
-                                studentCode: verifyData.studentCode || details.student.studentCode
-                            });
-                            router.push(`/payment/success?${queryParams.toString()}`);
+                            setProcessing(false);
+                            setRedirectState('verified');
+                            const destination = verifyData.redirectTo || '/poll';
+                            setTimeout(() => {
+                                router.replace(destination);
+                            }, 600);
+                        } else if (verifyRes.status === 202 || verifyData.activationPending || verifyData.pending) {
+                            setProcessing(false);
+                            setRedirectState('pending_activation');
+                            setErrorMsg('');
                         } else {
+                            setProcessing(false);
                             const errMessage = verifyData.message || 'Signature verification failed.';
-                            router.push(`/payment/failed?reason=${encodeURIComponent(errMessage)}&orderId=${orderId}`);
+                            setErrorMsg(errMessage);
                         }
                     } catch (verifyErr) {
                         console.error('Error during payment verification:', verifyErr);
-                        router.push(`/payment/failed?reason=${encodeURIComponent('Network error during verification')}&orderId=${orderId}`);
+                        setProcessing(false);
+                        setErrorMsg('Network error during payment verification. If you were debited, please wait a moment and refresh.');
                     }
                 }
             };
@@ -286,8 +318,9 @@ export default function PaymentPage() {
                         reason: resp.error?.description || 'Payment failed at gateway'
                     })
                 }).catch(() => {});
-                const reason = resp.error?.description || 'Payment failed';
-                router.push(`/payment/failed?reason=${encodeURIComponent(reason)}&orderId=${orderId}`);
+                const reason = resp.error?.description || 'Payment failed. You can safely retry below.';
+                setProcessing(false);
+                setErrorMsg(reason);
             });
 
             rzp.open();
@@ -302,10 +335,25 @@ export default function PaymentPage() {
         return (
             <div className={styles.container}>
                 <Navbar />
-                <div className={styles.loadingBox}>
-                    <div className={styles.spinner} />
-                    <p style={{ color: '#94a3b8' }}>Loading secure payment portal...</p>
-                </div>
+                <main className={styles.main}>
+                    <div className={styles.headerSection}>
+                        <div className={styles.badge}>🔒 VERIFYING ENROLLMENT &amp; ACCESS</div>
+                        <h1 className={styles.title}>Preparing Your Enrollment</h1>
+                        <p className={styles.subtitle}>Checking your subscription status and test eligibility...</p>
+                    </div>
+                    <div className={styles.cardGrid}>
+                        <div className={styles.panel} style={{ minHeight: '220px', opacity: 0.6 }}>
+                            <div style={{ height: '20px', width: '45%', background: 'rgba(255,255,255,0.08)', borderRadius: '6px', marginBottom: '16px' }} />
+                            <div style={{ height: '14px', width: '80%', background: 'rgba(255,255,255,0.06)', borderRadius: '6px', marginBottom: '12px' }} />
+                            <div style={{ height: '14px', width: '65%', background: 'rgba(255,255,255,0.06)', borderRadius: '6px' }} />
+                        </div>
+                        <div className={styles.panel} style={{ minHeight: '220px', opacity: 0.6 }}>
+                            <div style={{ height: '20px', width: '50%', background: 'rgba(255,255,255,0.08)', borderRadius: '6px', marginBottom: '16px' }} />
+                            <div style={{ height: '14px', width: '75%', background: 'rgba(255,255,255,0.06)', borderRadius: '6px', marginBottom: '12px' }} />
+                            <div style={{ height: '44px', width: '100%', background: 'rgba(99,102,241,0.15)', borderRadius: '10px', marginTop: '24px' }} />
+                        </div>
+                    </div>
+                </main>
             </div>
         );
     }
@@ -329,7 +377,8 @@ export default function PaymentPage() {
         );
     }
 
-    const { student, product, isPaid } = details;
+    const { student, product, isPaid, isExpired, subscription } = details;
+    const showActiveOrVerified = isPaid || redirectState === 'active' || redirectState === 'verified';
 
     return (
         <div className={styles.container}>
@@ -340,21 +389,61 @@ export default function PaymentPage() {
                     <div className={styles.badge}>
                         🔒 SECURE RAZORPAY GATEWAY
                     </div>
-                    <h1 className={styles.title}>Complete Your Enrollment</h1>
+                    <h1 className={styles.title}>
+                        {redirectState === 'verified'
+                            ? 'Payment Verified Successfully'
+                            : showActiveOrVerified
+                                ? 'Access Already Active'
+                                : 'Complete Your Enrollment'}
+                    </h1>
                     <p className={styles.subtitle}>
-                        Activate immediate 732-day full access to official NTA-pattern mock tests, topic-wise assessments, and chapter poll practice.
+                        {showActiveOrVerified
+                            ? 'Preparing your Poll Practice...'
+                            : 'Activate immediate 732-day full access to official NTA-pattern mock tests, topic-wise assessments, and chapter poll practice.'}
                     </p>
                 </div>
 
-                {isPaid && (
+                {redirectState === 'verified' && (
                     <div className={styles.alreadyPaidBanner}>
-                        <h2>✅ Test Access Already Active!</h2>
+                        <h2>✅ Payment Verified Successfully</h2>
                         <p>
-                            Your account is fully authorized for <strong>{product.name}</strong>. No further payment is required.
+                            Your subscription has been activated for <strong>{product.name}</strong>. Preparing your Poll Practice...
                         </p>
-                        <Link href="/dashboard" className={styles.dashBtn}>
-                            Go to Dashboard &amp; Start Practice
+                        <Link href="/poll" className={styles.dashBtn}>
+                            Enter Poll Practice Now &rarr;
                         </Link>
+                    </div>
+                )}
+
+                {redirectState !== 'verified' && isPaid && (
+                    <div className={styles.alreadyPaidBanner}>
+                        <h2>✅ Access Already Active</h2>
+                        <p>
+                            Your account is authorized for <strong>{product.name}</strong>. No further payment is required.
+                            {subscription?.expiryDate ? ` Valid until ${new Date(subscription.expiryDate).toLocaleDateString('en-IN')}.` : ''}
+                        </p>
+                        <p style={{ fontSize: '0.9rem', color: '#a7f3d0', marginTop: '0.25rem' }}>
+                            Amount Payable: <strong>₹0</strong> &bull; Redirecting to Poll Practice...
+                        </p>
+                        <Link href="/poll" className={styles.dashBtn}>
+                            Go to Poll Practice &rarr;
+                        </Link>
+                    </div>
+                )}
+
+                {redirectState === 'pending_activation' && !isPaid && (
+                    <div className={styles.alreadyPaidBanner} style={{ borderColor: 'rgba(245, 158, 11, 0.45)' }}>
+                        <h2>⏳ Verifying Payment &amp; Activating Access...</h2>
+                        <p>
+                            Your payment is being confirmed. Do not pay again — we are checking your activation status automatically.
+                        </p>
+                    </div>
+                )}
+
+                {!showActiveOrVerified && isExpired && (
+                    <div className={styles.errorBanner}>
+                        <span>⚠️</span>
+                        <span>Your previous subscription has expired. Complete renewal below to restore Poll Practice access.</span>
                     </div>
                 )}
 
@@ -365,6 +454,8 @@ export default function PaymentPage() {
                     </div>
                 )}
 
+                {!showActiveOrVerified && redirectState !== 'pending_activation' && (
+                <>
                 <div className={styles.cardGrid}>
                     {/* Panel 1: Student Details (Read-only, auto-filled) */}
                     <div className={styles.panel}>
@@ -537,8 +628,7 @@ export default function PaymentPage() {
                 </div>
 
                 {/* Action Section */}
-                {!isPaid && (
-                    <div className={styles.actionSection}>
+                <div className={styles.actionSection}>
                         <button
                             type="button"
                             className={styles.payButton}
@@ -577,6 +667,7 @@ export default function PaymentPage() {
                             </div>
                         </div>
                     </div>
+                </>
                 )}
             </main>
         </div>

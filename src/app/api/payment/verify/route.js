@@ -2,6 +2,7 @@ import { auth } from '@/lib/auth';
 import clientPromise from '@/lib/mongodb';
 import { verifyPaymentSignature, activateStudentTestAccess } from '@/lib/paymentService';
 import { getRazorpayClient } from '@/lib/paymentConfig';
+import { POLL_PRACTICE_ROUTE } from '@/lib/subscriptionUtils';
 
 export async function POST(request) {
     try {
@@ -41,10 +42,42 @@ export async function POST(request) {
             }, { status: 404 });
         }
 
-        // 2. Idempotency check: If already marked PAID and amountVerified, return verified result immediately
+        // 1b. Order ownership check: ensure this order belongs to the authenticated student
+        if ((paymentRecord.email || '').toLowerCase().trim() !== userEmail) {
+            return Response.json({
+                error: 'ORDER_OWNERSHIP_MISMATCH',
+                message: 'You are not authorized to verify this payment order.'
+            }, { status: 403 });
+        }
+
+        // 2. Idempotency check: If already marked PAID and amountVerified, ensure activated and return verified result immediately
         if (paymentRecord.paymentStatus === 'PAID' && paymentRecord.amountVerified) {
+            if (paymentRecord.activationStatus !== 'ACTIVATED') {
+                try {
+                    await activateStudentTestAccess({
+                        db,
+                        studentEmail: userEmail,
+                        paymentRecord
+                    });
+                    await db.collection('payments').updateOne(
+                        { _id: paymentRecord._id },
+                        { $set: { activationStatus: 'ACTIVATED', activatedAt: new Date(), updatedAt: new Date() } }
+                    );
+                } catch (reconcileErr) {
+                    return Response.json({
+                        success: false,
+                        paymentVerified: true,
+                        activationPending: true,
+                        error: 'ACTIVATION_PENDING',
+                        message: 'Payment is verified, but access activation is still completing. Please retry in a moment without paying again.'
+                    }, { status: 202 });
+                }
+            }
             return Response.json({
                 success: true,
+                verified: true,
+                activated: true,
+                redirectTo: POLL_PRACTICE_ROUTE,
                 message: 'Payment already verified and active.',
                 paymentId: paymentRecord.razorpayPaymentId || razorpay_payment_id,
                 orderId: paymentRecord.razorpayOrderId,
@@ -166,6 +199,49 @@ export async function POST(request) {
                         message: 'Payment verification failed: Transaction amount mismatch.'
                     }, { status: 400 });
                 }
+                // Ensure currency matches expected currency
+                const expectedCurrency = paymentRecord.currency || 'INR';
+                if (rzpPayment.currency && rzpPayment.currency !== expectedCurrency) {
+                    await db.collection('payments').updateOne(
+                        { _id: paymentRecord._id },
+                        {
+                            $set: {
+                                paymentStatus: 'VERIFICATION_FAILED',
+                                status: 'failed',
+                                amountVerified: false,
+                                failureReason: `Currency mismatch: expected ${expectedCurrency}, got ${rzpPayment.currency}`,
+                                updatedAt: now
+                            }
+                        }
+                    );
+                    return Response.json({
+                        error: 'VERIFICATION_FAILED',
+                        message: 'Payment verification failed: Currency mismatch.'
+                    }, { status: 400 });
+                }
+
+                // Ensure Razorpay payment status is captured or authorized (never failed/refunded)
+                if (rzpPayment.status && !['captured', 'authorized'].includes(rzpPayment.status)) {
+                    await db.collection('payments').updateOne(
+                        { _id: paymentRecord._id },
+                        {
+                            $set: {
+                                paymentStatus: rzpPayment.status === 'failed' ? 'FAILED' : 'PAYMENT_PENDING',
+                                status: rzpPayment.status,
+                                amountVerified: false,
+                                failureReason: `Razorpay payment status is '${rzpPayment.status}'`,
+                                updatedAt: now
+                            }
+                        }
+                    );
+                    return Response.json({
+                        error: rzpPayment.status === 'failed' ? 'PAYMENT_FAILED' : 'PAYMENT_PENDING',
+                        pending: rzpPayment.status !== 'failed',
+                        message: rzpPayment.status === 'failed'
+                            ? 'Payment failed at gateway. Please try again.'
+                            : 'Payment is still processing at the bank. Access will activate automatically once confirmed.'
+                    }, { status: rzpPayment.status === 'failed' ? 400 : 202 });
+                }
             }
         } catch (rzpFetchErr) {
             console.warn('Note: Razorpay API payment fetch:', rzpFetchErr.message);
@@ -212,22 +288,52 @@ export async function POST(request) {
         );
 
         // 8. Automatically activate student test access (strictly requires paymentStatus === 'PAID')
-        await activateStudentTestAccess({
-            db,
-            studentEmail: userEmail,
-            paymentRecord: {
-                ...paymentRecord,
-                paymentStatus: 'PAID',
-                amountVerified: true,
-                razorpayPaymentId: razorpay_payment_id
-            }
-        });
+        try {
+            await activateStudentTestAccess({
+                db,
+                studentEmail: userEmail,
+                paymentRecord: {
+                    ...paymentRecord,
+                    paymentStatus: 'PAID',
+                    amountVerified: true,
+                    razorpayPaymentId: razorpay_payment_id
+                }
+            });
+            await db.collection('payments').updateOne(
+                { _id: paymentRecord._id },
+                { $set: { activationStatus: 'ACTIVATED', activatedAt: new Date(), updatedAt: new Date() } }
+            );
+        } catch (activationErr) {
+            console.error('⚠️ Payment verified PAID, but subscription activation failed:', activationErr);
+            await db.collection('payments').updateOne(
+                { _id: paymentRecord._id },
+                {
+                    $set: {
+                        activationStatus: 'PENDING_ACTIVATION',
+                        activationError: activationErr.message || 'Activation failed',
+                        updatedAt: new Date()
+                    }
+                }
+            );
+            return Response.json({
+                success: false,
+                paymentVerified: true,
+                activationPending: true,
+                error: 'ACTIVATION_PENDING',
+                message: 'Payment verified successfully, but access activation is taking longer than expected. Do not pay again — click Retry Activation or refresh.',
+                paymentId: razorpay_payment_id,
+                orderId: razorpay_order_id
+            }, { status: 202 });
+        }
 
         console.log(`✅ Automated 732-day test access activated for ${userEmail} (Payment: ${razorpay_payment_id})`);
 
         return Response.json({
             success: true,
-            message: 'Payment verified successfully. Test access is now active.',
+            verified: true,
+            activated: true,
+            redirectTo: POLL_PRACTICE_ROUTE,
+            message: 'Payment verified successfully. Preparing your Poll Practice...',
             paymentId: razorpay_payment_id,
             orderId: razorpay_order_id,
             amount: expectedFinalAmount,

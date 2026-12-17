@@ -3,6 +3,8 @@ import clientPromise from '@/lib/mongodb';
 import { getProductForExam, getRazorpayClient } from '@/lib/paymentConfig';
 import { normalizeToCanonicalExam, getCanonicalExamDisplay } from '@/lib/authorization';
 import { resolveCouponAndPricing, ensureCouponAndPaymentIndexes } from '@/lib/couponService';
+import { evaluateSubscriptionAccess, POLL_PRACTICE_ROUTE } from '@/lib/subscriptionUtils';
+import { activateStudentTestAccess } from '@/lib/paymentService';
 
 export async function POST(request) {
     try {
@@ -47,14 +49,45 @@ export async function POST(request) {
             }, { status: 404 });
         }
 
-        // Check if user has already paid
-        const isPaid = user.paymentStatus === 'CONFIRMED' || user.paymentStatus === 'PAID';
-        if (isPaid && user.authorizationExpiryDate && new Date(user.authorizationExpiryDate).getTime() > Date.now()) {
+        // Check if user already has an active, non-expired subscription
+        const subState = evaluateSubscriptionAccess(user);
+        if (subState.isActive) {
             return Response.json({
                 error: 'ALREADY_PAID',
                 message: 'Your test access is already active and confirmed! No further payment is required.',
-                alreadyPaid: true
+                alreadyPaid: true,
+                redirectTo: POLL_PRACTICE_ROUTE
             }, { status: 400 });
+        }
+
+        // Check if user already has a verified PAID payment pending activation (prevent double charging)
+        if (!subState.isExpired) {
+            const existingPaidOrder = await db.collection('payments').findOne(
+                {
+                    email: { $regex: new RegExp(`^${userEmail}$`, 'i') },
+                    paymentStatus: 'PAID',
+                    amountVerified: true,
+                    activationStatus: { $ne: 'ACTIVATED' }
+                },
+                { sort: { paidAt: -1, createdAt: -1 } }
+            );
+            if (existingPaidOrder) {
+                try {
+                    await activateStudentTestAccess({ db, studentEmail: userEmail, paymentRecord: existingPaidOrder });
+                    await db.collection('payments').updateOne(
+                        { _id: existingPaidOrder._id },
+                        { $set: { activationStatus: 'ACTIVATED', activatedAt: new Date(), updatedAt: new Date() } }
+                    );
+                } catch (e) {
+                    console.error('Reconciliation during create-order failed:', e);
+                }
+                return Response.json({
+                    error: 'ALREADY_PAID',
+                    message: 'Your payment is already verified. Activating your Poll Practice access.',
+                    alreadyPaid: true,
+                    redirectTo: POLL_PRACTICE_ROUTE
+                }, { status: 400 });
+            }
         }
 
         // Server-side pricing calculation and coupon validation

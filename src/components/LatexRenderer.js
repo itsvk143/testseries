@@ -442,35 +442,56 @@ const LatexRenderer = ({ text }) => {
                 return fixed;
             };
 
-            // Markdown Table Parser
+            // Markdown Table Parser (supports | col | col |, optional outer pipes, and en-dash/em-dash separator lines)
             const parseContentBlocks = (str) => {
                 const normalized = (str || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-                const tableRegex = /((?:^[ \t]*\|[^\n]+\|[ \t]*(?:\n|$))+)/gm;
+                const lines = normalized.split('\n');
                 const blocks = [];
-                let lastIndex = 0;
-                let match;
+                let textBuf = [];
 
-                while ((match = tableRegex.exec(normalized)) !== null) {
-                    const tableText = match[0];
-                    const lines = tableText.trim().split('\n').map(l => l.trim()).filter(Boolean);
-                    if (lines.length >= 2 && /^\|(?:\s*:?-+:?\s*\|)+$/.test(lines[1])) {
-                        if (match.index > lastIndex) {
-                            blocks.push({ type: 'text', content: normalized.slice(lastIndex, match.index) });
+                const isSepLine = (line) => {
+                    const trimmed = line.trim();
+                    if (!trimmed.includes('|')) return false;
+                    // Must not be inside inline math like $Pt | H_2$
+                    if (trimmed.startsWith('$') && trimmed.endsWith('$')) return false;
+                    const stripped = trimmed.replace(/^\|/, '').replace(/\|$/, '');
+                    const cells = stripped.split('|').map(c => c.trim());
+                    if (cells.length < 2) return false;
+                    return cells.every(c => /^:?[-–—]{2,}:?$/.test(c));
+                };
+
+                const parseRow = (line) => {
+                    const trimmed = line.trim().replace(/^\|/, '').replace(/\|$/, '');
+                    return trimmed.split('|').map(c => c.trim());
+                };
+
+                let i = 0;
+                while (i < lines.length) {
+                    if (
+                        i + 1 < lines.length &&
+                        lines[i].includes('|') &&
+                        isSepLine(lines[i + 1])
+                    ) {
+                        if (textBuf.length > 0) {
+                            blocks.push({ type: 'text', content: textBuf.join('\n') });
+                            textBuf = [];
                         }
-                        const headerLine = lines[0];
-                        const dataLines = lines.slice(2);
-                        const parseRow = (line) => line.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
-                        blocks.push({
-                            type: 'table',
-                            headers: parseRow(headerLine),
-                            rows: dataLines.map(parseRow)
-                        });
-                        lastIndex = match.index + tableText.length;
+                        const headers = parseRow(lines[i]);
+                        const rows = [];
+                        i += 2;
+                        while (i < lines.length && lines[i].trim() !== '' && lines[i].includes('|')) {
+                            rows.push(parseRow(lines[i]));
+                            i++;
+                        }
+                        blocks.push({ type: 'table', headers, rows });
+                    } else {
+                        textBuf.push(lines[i]);
+                        i++;
                     }
                 }
 
-                if (lastIndex < normalized.length) {
-                    blocks.push({ type: 'text', content: normalized.slice(lastIndex) });
+                if (textBuf.length > 0) {
+                    blocks.push({ type: 'text', content: textBuf.join('\n') });
                 }
 
                 return blocks;
@@ -598,27 +619,31 @@ const LatexRenderer = ({ text }) => {
                     tableWrapper.style.overflowX = 'auto';
                     tableWrapper.style.margin = '14px 0';
                     tableWrapper.style.width = '100%';
+                    tableWrapper.style.maxWidth = '100%';
                     tableWrapper.style.whiteSpace = 'normal';
+                    tableWrapper.style.borderRadius = '10px';
+                    tableWrapper.style.border = '1px solid rgba(148, 163, 184, 0.22)';
+                    tableWrapper.style.backgroundColor = 'rgba(15, 23, 42, 0.45)';
 
                     const table = document.createElement('table');
                     table.style.width = '100%';
                     table.style.borderCollapse = 'collapse';
-                    table.style.fontSize = '0.9rem';
-                    table.style.border = '1px solid rgba(255, 255, 255, 0.15)';
-                    table.style.borderRadius = '8px';
-                    table.style.overflow = 'hidden';
+                    table.style.fontSize = '0.95rem';
+                    table.style.tableLayout = 'auto';
 
                     const thead = document.createElement('thead');
                     const trHead = document.createElement('tr');
-                    trHead.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
+                    trHead.style.backgroundColor = 'rgba(99, 102, 241, 0.14)';
 
                     block.headers.forEach(headerText => {
                         const th = document.createElement('th');
-                        th.style.padding = '8px 12px';
-                        th.style.border = '1px solid rgba(255, 255, 255, 0.12)';
+                        th.style.padding = '10px 14px';
+                        th.style.borderBottom = '1px solid rgba(148, 163, 184, 0.22)';
+                        th.style.borderRight = '1px solid rgba(148, 163, 184, 0.14)';
                         th.style.textAlign = 'left';
-                        th.style.fontWeight = '600';
-                        th.style.color = '#cbd5e1';
+                        th.style.fontWeight = '700';
+                        th.style.color = '#e0e7ff';
+                        th.style.overflowWrap = 'break-word';
                         th.appendChild(renderFragment(headerText));
                         trHead.appendChild(th);
                     });
@@ -631,10 +656,14 @@ const LatexRenderer = ({ text }) => {
                         tr.style.backgroundColor = rIdx % 2 === 0 ? 'transparent' : 'rgba(255, 255, 255, 0.03)';
                         row.forEach(cellText => {
                             const td = document.createElement('td');
-                            td.style.padding = '8px 12px';
-                            td.style.border = '1px solid rgba(255, 255, 255, 0.08)';
+                            td.style.padding = '10px 14px';
+                            td.style.borderTop = '1px solid rgba(148, 163, 184, 0.12)';
+                            td.style.borderRight = '1px solid rgba(148, 163, 184, 0.1)';
                             td.style.textAlign = 'left';
                             td.style.color = '#e2e8f0';
+                            td.style.verticalAlign = 'top';
+                            td.style.overflowWrap = 'break-word';
+                            td.style.lineHeight = '1.5';
                             td.appendChild(renderFragment(cellText));
                             tr.appendChild(td);
                         });

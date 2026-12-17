@@ -9,6 +9,7 @@ import dynamic from 'next/dynamic';
 import TestIntegrityWarning from '../../../../components/TestIntegrityWarning';
 import QuestionReportModal from '../../../../components/QuestionReportModal';
 import LeaveTestModal from '@/components/LeaveTestModal';
+import QuestionRenderer from '@/components/QuestionRenderer';
 const LatexRenderer = dynamic(() => import('../../../../components/LatexRenderer'), {
   ssr: false,
   loading: () => <span style={{ opacity: 0.5 }}>Loading format...</span>
@@ -70,7 +71,9 @@ export default function TestPage({ params }) {
     // Test Protection, Navigation Interception & Autosave State
     const [isLeaveModalOpen, setIsLeaveModalOpen] = useState(false);
     const [isLeaveSubmitting, setIsLeaveSubmitting] = useState(false);
+    const [isLeaveSuccess, setIsLeaveSuccess] = useState(false);
     const [leaveErrorMessage, setLeaveErrorMessage] = useState('');
+    const isLeaveSubmittingRef = useRef(false);
     const [pendingNavUrl, setPendingNavUrl] = useState(null);
     const [saveStatus, setSaveStatus] = useState('IDLE'); // 'IDLE', 'SAVING', 'SAVED', 'ERROR'
     const [isSubmittingTest, setIsSubmittingTest] = useState(false);
@@ -714,6 +717,7 @@ export default function TestPage({ params }) {
     }, [hasStarted, submitted, viewMode]);
 
     const handleStayOnTest = () => {
+        if (isLeaveSubmittingRef.current || isLeaveSuccess) return;
         setIsLeaveModalOpen(false);
         setLeaveErrorMessage('');
         setPendingNavUrl(null);
@@ -873,21 +877,22 @@ export default function TestPage({ params }) {
     };
 
     const handleSubmitAndLeave = async () => {
-        if (isLeaveSubmitting) return;
+        if (isLeaveSubmittingRef.current || isLeaveSuccess) return;
+        isLeaveSubmittingRef.current = true;
         setIsLeaveSubmitting(true);
         setLeaveErrorMessage('');
 
         const res = await executeSubmission();
         if (res.success) {
-            setIsLeaveModalOpen(false);
-            if (pendingNavUrl && pendingNavUrl !== 'BACK') {
-                router.push(pendingNavUrl);
-            } else {
-                router.push(`/test-series/${exam}`);
-            }
+            setIsLeaveSuccess(true);
+            setTimeout(() => {
+                setIsLeaveModalOpen(false);
+                router.replace('/poll');
+            }, 650);
         } else {
             setLeaveErrorMessage(res.error || 'Failed to submit test. Please stay on the test and try submitting again.');
         }
+        isLeaveSubmittingRef.current = false;
         setIsLeaveSubmitting(false);
     };
 
@@ -1664,109 +1669,15 @@ export default function TestPage({ params }) {
                         </div>
                     </div>
 
-                    <div className={styles.questionText}>
-                        <LatexRenderer text={currentQuestion.text || currentQuestion.question || ''} />
-                        {currentQuestion.image && <img src={currentQuestion.image} alt="Question Diagram" style={{ maxWidth: '100%', marginTop: '1rem', borderRadius: '8px' }} />}
+                    <div style={{ marginBottom: '1.25rem' }}>
+                        <QuestionRenderer
+                            question={currentQuestion}
+                            selectedAnswer={answers[currentQuestion.id] ?? answers[String(currentQuestion.id)] ?? ''}
+                            onSelectAnswer={(val) => handleOptionSelect(currentQuestion.id || currentQuestion._id, val)}
+                            submitted={submitted}
+                            allowNumerical={!(exam?.toLowerCase() === 'neet' || testId?.toLowerCase()?.startsWith('neet'))}
+                        />
                     </div>
-
-                    {currentQuestion.type === 'NUMERICAL' && !(exam?.toLowerCase() === 'neet' || testId?.toLowerCase()?.startsWith('neet')) ? (
-                        <div style={{ marginTop: '1.5rem', background: 'rgba(255,255,255,0.03)', padding: '20px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)' }}>
-                            <h4 style={{ color: '#818cf8', marginBottom: '12px', fontSize: '0.95rem' }}>Numerical Answer Input:</h4>
-                            <input 
-                                type="text" 
-                                disabled={submitted}
-                                style={{ width: '100%', maxWidth: '350px', background: 'rgba(15,23,42,0.8)', border: '1px solid #6366f1', borderRadius: '8px', color: '#fff', padding: '12px 16px', fontSize: '1.1rem', outline: 'none' }}
-                                placeholder="Type your numerical value here..."
-                                value={answers[currentQuestion.id] ?? answers[String(currentQuestion.id)] ?? ''}
-                                onChange={(e) => handleOptionSelect(currentQuestion.id, e.target.value)}
-                            />
-                            {submitted && (
-                                <div style={{ marginTop: '12px', display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.95rem' }}>
-                                    <div style={{ color: '#94a3b8' }}>
-                                        Your Input: <strong style={{ color: answers[currentQuestion.id] ? '#e2e8f0' : '#f87171' }}>{answers[currentQuestion.id] || 'Unattempted'}</strong>
-                                    </div>
-                                    <div style={{ color: '#10b981', fontWeight: 'bold' }}>
-                                        Correct Answer: {currentQuestion.correctOption}
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                    ) : (
-                        <div className={styles.options}>
-                            {Array.isArray(currentQuestion.options) && currentQuestion.options.length > 0 ? (
-                                currentQuestion.options.map((rawOpt, optIdx) => {
-                                    const opt = (typeof rawOpt === 'object' && rawOpt !== null)
-                                        ? rawOpt
-                                        : { id: String.fromCharCode(97 + optIdx), text: String(rawOpt || ''), image: '' };
-                                    const optId = (opt.id || opt.key || String.fromCharCode(97 + optIdx)).toLowerCase();
-                                    const optText = opt.text || (typeof rawOpt === 'string' ? rawOpt : '');
-                                    const qKey = currentQuestion.id || currentQuestion._id;
-                                    const studentAns = String(answers[qKey] ?? answers[String(currentQuestion.id)] ?? '').toLowerCase();
-                                    const isSelected = studentAns === optId;
-                                    const correctOpt = String(currentQuestion.correctOption || '').toLowerCase();
-                                    const isCorrect = optId === correctOpt;
-                                    const isWrong = submitted && isSelected && !isCorrect;
-
-                                    return (
-                                        <div
-                                            key={optId}
-                                            className={`${styles.option} 
-                                                ${isSelected ? styles.selected : ''}
-                                                ${submitted && isCorrect ? styles.correctOption : ''}
-                                                ${isWrong ? styles.wrongOption : ''}
-                                            `}
-                                            style={{
-                                                cursor: submitted ? 'default' : 'pointer',
-                                                borderColor: submitted
-                                                    ? (isCorrect ? '#22c55e' : (isWrong ? '#ef4444' : undefined))
-                                                    : undefined
-                                            }}
-                                            onClick={() => !submitted && handleOptionSelect(qKey, optId)}
-                                        >
-                                            <span className={styles.optionKey}>{optId.toUpperCase()}</span>
-                                            <div style={{ width: '100%' }}>
-                                                <span><LatexRenderer text={optText} /></span>
-                                                {opt.image && <img src={opt.image} alt="Option" style={{ maxWidth: '100px', display: 'block', marginTop: '0.5rem', borderRadius: '4px' }} />}
-                                            </div>
-                                            {submitted && (
-                                                <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', fontWeight: 700, flexShrink: 0 }}>
-                                                    {isCorrect && (
-                                                        <span style={{ color: '#22c55e', background: 'rgba(34, 197, 94, 0.15)', padding: '2px 8px', borderRadius: '4px', border: '1px solid rgba(34, 197, 94, 0.3)' }}>
-                                                            ✓ Correct Answer
-                                                        </span>
-                                                    )}
-                                                    {isWrong && (
-                                                        <span style={{ color: '#ef4444', background: 'rgba(239, 68, 68, 0.15)', padding: '2px 8px', borderRadius: '4px', border: '1px solid rgba(239, 68, 68, 0.3)' }}>
-                                                            ✕ Your Choice
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            )}
-                                        </div>
-                                    );
-                                })
-                            ) : (
-                                <p style={{ color: '#94a3b8', fontStyle: 'italic', padding: '10px 0' }}>No options available for this question.</p>
-                            )}
-                        </div>
-                    )}
-
-                    {submitted && (
-                        <div className={styles.explanation} style={{ marginTop: '1.5rem', padding: '16px', borderRadius: '8px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
-                            <h4 style={{ color: '#60a5fa', marginBottom: '8px', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                <span>💡</span> Explanation &amp; Solution:
-                            </h4>
-                            {currentQuestion.explanation && currentQuestion.explanation.trim() ? (
-                                <div style={{ lineHeight: '1.6', color: '#e2e8f0' }}>
-                                    <LatexRenderer text={currentQuestion.explanation} />
-                                </div>
-                            ) : (
-                                <p style={{ fontStyle: 'italic', color: '#94a3b8', margin: 0 }}>
-                                    Solution not available for this question.
-                                </p>
-                            )}
-                        </div>
-                    )}
 
                     <div className={styles.navigation} style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '20px' }}>
                         <button
@@ -1917,6 +1828,7 @@ export default function TestPage({ params }) {
                 onStay={handleStayOnTest}
                 onSubmitAndLeave={handleSubmitAndLeave}
                 isSubmitting={isLeaveSubmitting}
+                isSubmittedSuccess={isLeaveSuccess}
                 errorMessage={leaveErrorMessage}
             />
         </div>

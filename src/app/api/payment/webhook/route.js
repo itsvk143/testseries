@@ -46,9 +46,9 @@ export async function POST(request) {
             });
 
             if (payment) {
-                // Idempotency: if already marked PAID and amountVerified, return 200 immediately
-                if (payment.paymentStatus === 'PAID' && payment.amountVerified) {
-                    console.log(`ℹ️ Webhook: Payment ${paymentId} already marked as PAID and verified.`);
+                // Idempotency: if already marked PAID, amountVerified, AND activated, return 200 immediately
+                if (payment.paymentStatus === 'PAID' && payment.amountVerified && payment.activationStatus === 'ACTIVATED') {
+                    console.log(`ℹ️ Webhook: Payment ${paymentId} already marked as PAID, verified, and activated.`);
                     return Response.json({ status: 'already_processed' }, { status: 200 });
                 }
 
@@ -101,16 +101,28 @@ export async function POST(request) {
 
                 // Activate access for the student
                 if (payment.email) {
-                    await activateStudentTestAccess({
-                        db,
-                        studentEmail: payment.email,
-                        paymentRecord: {
-                            ...payment,
-                            paymentStatus: 'PAID',
-                            amountVerified: true,
-                            razorpayPaymentId: paymentId
-                        }
-                    });
+                    try {
+                        await activateStudentTestAccess({
+                            db,
+                            studentEmail: payment.email,
+                            paymentRecord: {
+                                ...payment,
+                                paymentStatus: 'PAID',
+                                amountVerified: true,
+                                razorpayPaymentId: paymentId
+                            }
+                        });
+                        await db.collection('payments').updateOne(
+                            { _id: payment._id },
+                            { $set: { activationStatus: 'ACTIVATED', activatedAt: new Date(), updatedAt: new Date() } }
+                        );
+                    } catch (actErr) {
+                        console.error('⚠️ Webhook payment PAID, but activation failed:', actErr);
+                        await db.collection('payments').updateOne(
+                            { _id: payment._id },
+                            { $set: { activationStatus: 'PENDING_ACTIVATION', activationError: actErr.message, updatedAt: new Date() } }
+                        );
+                    }
                 }
             } else {
                 console.warn(`⚠️ Webhook: No prior order found for order ${orderId} / payment ${paymentId}`);

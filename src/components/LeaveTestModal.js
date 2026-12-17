@@ -16,6 +16,7 @@ export default function LeaveTestModal({
     onStay,
     onSubmitAndLeave,
     isSubmitting = false,
+    isSubmittedSuccess = false,
     errorMessage = ''
 }) {
     const stayButtonRef = useRef(null);
@@ -80,14 +81,26 @@ export default function LeaveTestModal({
                     borderRadius: '16px',
                     border: '1px solid rgba(255, 255, 255, 0.12)',
                     boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.65), 0 0 30px rgba(239, 68, 68, 0.15)',
-                    maxWidth: '480px',
+                    maxWidth: '410px',
                     width: '100%',
-                    padding: '28px 24px',
+                    padding: '22px 20px',
                     color: '#f8fafc',
                     fontFamily: 'inherit',
                     animation: 'fadeIn 0.18s ease-out'
                 }}
             >
+                {isSubmittedSuccess ? (
+                    <div style={{ textAlign: 'center', padding: '8px 4px' }}>
+                        <div style={{ fontSize: '2.2rem', marginBottom: '10px' }}>✅</div>
+                        <h2 style={{ margin: '0 0 6px 0', fontSize: '1.2rem', fontWeight: 700, color: '#34d399' }}>
+                            Submission successful
+                        </h2>
+                        <p style={{ margin: 0, fontSize: '0.92rem', color: '#cbd5e1', lineHeight: 1.5 }}>
+                            Answers saved. Redirecting to Poll Practice...
+                        </p>
+                    </div>
+                ) : (
+                <>
                 {/* Header Icon + Title */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '16px' }}>
                     <div
@@ -129,13 +142,13 @@ export default function LeaveTestModal({
                 <p
                     id="leave-test-desc"
                     style={{
-                        margin: '0 0 20px 0',
-                        fontSize: '0.94rem',
+                        margin: '0 0 18px 0',
+                        fontSize: '0.92rem',
                         lineHeight: '1.55',
                         color: '#cbd5e1'
                     }}
                 >
-                    You are currently taking a test. If you leave this page, your test will be submitted with your answers recorded so far. You may not be able to resume this test.
+                    Your test is currently in progress. If you leave now, your recorded answers will be submitted. You may not be able to resume this test.
                 </p>
 
                 {/* Error Banner if submission failed */}
@@ -247,11 +260,15 @@ export default function LeaveTestModal({
                                 />
                                 Submitting...
                             </>
+                        ) : errorMessage ? (
+                            'Retry Submission'
                         ) : (
-                            'Submit Test and Leave'
+                            'Submit Test & Leave'
                         )}
                     </button>
                 </div>
+                </>
+                )}
             </div>
         </div>
     );

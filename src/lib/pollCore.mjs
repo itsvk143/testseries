@@ -101,7 +101,15 @@ export function isAdminUser(user, session = null) {
 export function isPaidStudent(user, session = null) {
     if (!user && !session) return false;
     if (isAdminUser(user, session)) return true;
-    return user?.paymentStatus === 'CONFIRMED' || user?.paymentStatus === 'PAID';
+    if (!user) return false;
+    if (user.accountStatus === 'SUSPENDED' || user.accountStatus === 'PENDING_APPROVAL') return false;
+    const isPaid = user.paymentStatus === 'CONFIRMED' || user.paymentStatus === 'PAID';
+    if (!isPaid) return false;
+    if (user.authorizationExpiryDate) {
+        const expiryMs = new Date(user.authorizationExpiryDate).getTime();
+        if (isNaN(expiryMs) || Date.now() > expiryMs) return false;
+    }
+    return true;
 }
 
 export function getAuthorizedSubjects(userExam) {

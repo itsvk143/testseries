@@ -13,6 +13,8 @@ export default function QueryProvider({ children }) {
                         gcTime: 30 * 60 * 1000,   // 30 minutes in memory
                         retry: 2,
                         refetchOnWindowFocus: false,
+                        refetchOnReconnect: true,
+                        networkMode: 'offlineFirst',
                     },
                 },
             })

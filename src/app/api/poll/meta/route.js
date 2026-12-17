@@ -29,7 +29,10 @@ export async function GET(request) {
         const client = await clientPromise;
         const db = client.db('testseries');
 
-        const user = await db.collection('users').findOne({ email: session.user.email });
+        const user = await db.collection('users').findOne(
+            { email: session.user.email },
+            { projection: { _id: 1, email: 1, role: 1, isAdmin: 1, paymentStatus: 1, accountStatus: 1, authorizationExpiryDate: 1, exam: 1, examPreparingFor: 1 } }
+        );
         if (!user) {
             return Response.json({ error: 'User not found' }, { status: 404 });
         }

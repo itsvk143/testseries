@@ -9,6 +9,8 @@ import Navbar from '@/components/Navbar';
 import TestIntegrityWarning from '@/components/TestIntegrityWarning';
 import QuestionReportModal from '@/components/QuestionReportModal';
 import LeaveTestModal from '@/components/LeaveTestModal';
+import QuestionRenderer from '@/components/QuestionRenderer';
+import { dedupFetchJson, isSlowConnection } from '@/lib/perfFetch';
 import styles from './page.module.css';
 
 const LatexRenderer = dynamic(() => import('@/components/LatexRenderer'), {
@@ -49,7 +51,9 @@ function PollTestContent() {
     // Leave Test Warning Protection
     const [isLeaveModalOpen, setIsLeaveModalOpen] = useState(false);
     const [isLeaveSubmitting, setIsLeaveSubmitting] = useState(false);
+    const [isLeaveSuccess, setIsLeaveSuccess] = useState(false);
     const [leaveErrorMessage, setLeaveErrorMessage] = useState('');
+    const isLeaveSubmittingRef = useRef(false);
 
     // Question Reporting System State
     const [userReports, setUserReports] = useState({});
@@ -187,17 +191,54 @@ function PollTestContent() {
         return () => clearInterval(timerRef.current);
     }, [pollData, resultData]);
 
+    // Prefetch diagram images for the next 3 questions in the background (network-aware)
+    useEffect(() => {
+        if (!pollData?.questions || isSlowConnection() || typeof window === 'undefined') return;
+        const upcoming = pollData.questions.slice(currentIndex + 1, currentIndex + 4);
+        upcoming.forEach((q) => {
+            if (q?.image) {
+                const img = new window.Image();
+                img.src = q.image;
+            }
+        });
+    }, [pollData?.questions, currentIndex]);
+
+    // Persist answers locally on every change so refreshes never lose progress
+    const draftKey = session?.user?.email && subject && chapter
+        ? `poll_draft_${session.user.email.toLowerCase()}_${subject}_${chapter}_${subtopic || ''}_${pollNumber}`
+        : null;
+
+    useEffect(() => {
+        if (!draftKey || resultData) return;
+        try {
+            if (Object.keys(answers).length > 0) {
+                localStorage.setItem(draftKey, JSON.stringify(answers));
+            }
+        } catch {}
+    }, [answers, draftKey, resultData]);
+
     const loadQuestions = async () => {
         setLoading(true);
         setError(null);
         try {
             const stQuery = subtopic ? `&subtopic=${encodeURIComponent(subtopic)}` : '';
-            const res = await fetch(`/api/poll/questions?subject=${encodeURIComponent(subject)}&chapter=${encodeURIComponent(chapter)}${stQuery}&poll=${pollNumber}`);
-            const data = await res.json();
-            if (!res.ok) {
+            const url = `/api/poll/questions?subject=${encodeURIComponent(subject)}&chapter=${encodeURIComponent(chapter)}${stQuery}&poll=${pollNumber}`;
+            const { ok, data } = await dedupFetchJson(url, { retries: 1, timeoutMs: 12000 });
+            if (!ok) {
                 setError(data.error || 'Failed to load questions.');
             } else {
                 setPollData(data);
+                if (draftKey) {
+                    try {
+                        const saved = localStorage.getItem(draftKey);
+                        if (saved) {
+                            const parsed = JSON.parse(saved);
+                            if (parsed && typeof parsed === 'object') {
+                                setAnswers((prev) => (Object.keys(prev).length === 0 ? parsed : prev));
+                            }
+                        }
+                    } catch {}
+                }
             }
         } catch (err) {
             setError('An error occurred while loading the poll questions.');
@@ -319,31 +360,52 @@ function PollTestContent() {
             return e.returnValue;
         };
 
+        const handleAnchorClick = (e) => {
+            const anchor = e.target.closest('a');
+            if (!anchor) return;
+            const href = anchor.getAttribute('href');
+            if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
+            e.preventDefault();
+            e.stopPropagation();
+            setIsLeaveModalOpen(true);
+        };
+
         window.addEventListener('popstate', handlePopState);
         window.addEventListener('beforeunload', handleBeforeUnload);
+        document.addEventListener('click', handleAnchorClick, true);
 
         return () => {
             window.removeEventListener('popstate', handlePopState);
             window.removeEventListener('beforeunload', handleBeforeUnload);
+            document.removeEventListener('click', handleAnchorClick, true);
         };
     }, [pollData, resultData]);
 
     const handleStayOnPoll = () => {
+        if (isLeaveSubmittingRef.current || isLeaveSuccess) return;
         setIsLeaveModalOpen(false);
         setLeaveErrorMessage('');
     };
 
     const handleSubmitAndLeavePoll = async () => {
-        if (isLeaveSubmitting) return;
+        if (isLeaveSubmittingRef.current || isLeaveSuccess) return;
+        isLeaveSubmittingRef.current = true;
         setIsLeaveSubmitting(true);
         setLeaveErrorMessage('');
         try {
             await submitPoll(false, { throwOnError: true });
-            setIsLeaveModalOpen(false);
-            router.push(subject ? `/poll?subject=${encodeURIComponent(subject)}` : '/poll');
+            if (draftKey) {
+                try { localStorage.removeItem(draftKey); } catch {}
+            }
+            setIsLeaveSuccess(true);
+            setTimeout(() => {
+                setIsLeaveModalOpen(false);
+                router.replace(subject ? `/poll?subject=${encodeURIComponent(subject)}` : '/poll');
+            }, 650);
         } catch (err) {
             setLeaveErrorMessage(err.message || 'Submission failed. Please stay and try again.');
         } finally {
+            isLeaveSubmittingRef.current = false;
             setIsLeaveSubmitting(false);
         }
     };
@@ -925,31 +987,14 @@ function PollTestContent() {
                         </div>
                     </div>
 
-                    <div className={styles.questionBody}>
-                        <LatexRenderer text={currentQ.text} />
-                        {currentQ.image && (
-                            <div style={{ marginTop: '1rem' }}>
-                                <img src={currentQ.image} alt="Question Visual" style={{ maxWidth: '100%', borderRadius: '8px' }} />
-                            </div>
-                        )}
-                    </div>
-
-                    <div className={styles.optionsGrid}>
-                        {currentQ.options.map((opt) => {
-                            const isSelected = answers[currentQ.id] === opt.id;
-                            return (
-                                <div
-                                    key={opt.id}
-                                    className={`${styles.optionCard} ${isSelected ? styles.optionCardSelected : ''}`}
-                                    onClick={() => handleSelectOption(opt.id)}
-                                >
-                                    <div className={styles.optionLabel}>{opt.label}</div>
-                                    <div className={styles.optionText}>
-                                        <LatexRenderer text={opt.text} />
-                                    </div>
-                                </div>
-                            );
-                        })}
+                    <div style={{ marginBottom: '1.25rem' }}>
+                        <QuestionRenderer
+                            question={currentQ}
+                            selectedAnswer={answers[currentQ.id]}
+                            onSelectAnswer={handleSelectOption}
+                            submitted={false}
+                            allowNumerical={false}
+                        />
                     </div>
 
                     <div className={styles.navActions}>
@@ -1056,6 +1101,7 @@ function PollTestContent() {
                 onStay={handleStayOnPoll}
                 onSubmitAndLeave={handleSubmitAndLeavePoll}
                 isSubmitting={isLeaveSubmitting}
+                isSubmittedSuccess={isLeaveSuccess}
                 errorMessage={leaveErrorMessage}
             />
         </div>

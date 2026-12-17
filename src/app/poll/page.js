@@ -5,6 +5,13 @@ import { useSession } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
+import {
+    readPollMetaHierarchy,
+    savePollMetaHierarchy,
+    readSubjectHierarchy,
+    saveSubjectHierarchy,
+} from '@/lib/pollHierarchyDb';
+import { dedupFetchJson, isSlowConnection } from '@/lib/perfFetch';
 import styles from './page.module.css';
 
 function applyProgressPatchToSubjectData(subjectData, patch) {
@@ -110,13 +117,12 @@ function PollPageContent() {
 
     const fetchMeta = useCallback(async () => {
         try {
-            const res = await fetch('/api/poll/meta', { cache: 'no-store' });
-            if (res.status === 401) {
+            const { ok, status: resStatus, data } = await dedupFetchJson('/api/poll/meta', { cache: 'no-store', retries: 1 });
+            if (resStatus === 401) {
                 router.push('/auth/signin?callbackUrl=/poll');
                 return;
             }
-            const data = await res.json();
-            if (res.ok) {
+            if (ok) {
                 const serverTs = Number(data?.fetchedAt || Date.now());
                 if (serverTs >= lastMetaFetchedAtRef.current) {
                     lastMetaFetchedAtRef.current = serverTs;
@@ -124,6 +130,9 @@ function PollPageContent() {
                     try {
                         sessionStorage.setItem(getMetaCacheKey(), JSON.stringify(data));
                     } catch {}
+                    if (data?.hasPaidAccess) {
+                        savePollMetaHierarchy(session?.user?.email, data).catch(() => {});
+                    }
                 }
             }
         } catch (err) {
@@ -131,7 +140,7 @@ function PollPageContent() {
         } finally {
             setLoading(false);
         }
-    }, [getMetaCacheKey, router]);
+    }, [getMetaCacheKey, router, session?.user?.email]);
 
     const fetchSubjectChapters = useCallback(async (subjectName, { showSpinner = false } = {}) => {
         if (!subjectName) return;
@@ -139,9 +148,8 @@ function PollPageContent() {
             setLoadingSubjects(prev => ({ ...prev, [subjectName]: true }));
         }
         try {
-            const res = await fetch(`/api/poll/meta?subject=${encodeURIComponent(subjectName)}`, { cache: 'no-store' });
-            const data = await res.json();
-            if (res.ok && data?.chapters) {
+            const { ok, data } = await dedupFetchJson(`/api/poll/meta?subject=${encodeURIComponent(subjectName)}`, { cache: 'no-store', retries: 1 });
+            if (ok && data?.chapters) {
                 const serverTs = Number(data?.fetchedAt || Date.now());
                 const prevTs = lastSubjectFetchedAtRef.current[subjectName] || 0;
                 if (serverTs >= prevTs) {
@@ -152,6 +160,7 @@ function PollPageContent() {
                         : data;
 
                     setChaptersCache(prev => ({ ...prev, [subjectName]: finalData }));
+                    saveSubjectHierarchy(session?.user?.email, finalData).catch(() => {});
                 }
             }
         } catch (err) {
@@ -161,11 +170,12 @@ function PollPageContent() {
                 setLoadingSubjects(prev => ({ ...prev, [subjectName]: false }));
             }
         }
-    }, []);
+    }, [session?.user?.email]);
 
     useEffect(() => {
         if (status !== 'authenticated') return;
 
+        let cancelled = false;
         try {
             sessionStorage.removeItem('poll_meta_cache');
             const cached = sessionStorage.getItem(getMetaCacheKey(session?.user?.email));
@@ -173,10 +183,19 @@ function PollPageContent() {
                 const parsed = JSON.parse(cached);
                 setMeta(parsed);
                 setLoading(false);
+            } else {
+                // Hydrate subject hierarchy from IndexedDB immediately while verifying access with server
+                readPollMetaHierarchy(session?.user?.email).then((idbMeta) => {
+                    if (!cancelled && idbMeta) {
+                        setMeta((prev) => prev || { ...idbMeta, hasPaidAccess: true });
+                        setLoading(false);
+                    }
+                }).catch(() => {});
             }
         } catch {}
 
         fetchMeta();
+        return () => { cancelled = true; };
     }, [status, session?.user?.email, fetchMeta, getMetaCacheKey]);
 
     useEffect(() => {
@@ -243,10 +262,20 @@ function PollPageContent() {
             return;
         }
 
+        const idbSubject = await readSubjectHierarchy(session?.user?.email, subjectName);
+        if (idbSubject?.chapters?.length) {
+            const patch = readPendingProgressPatch();
+            const hydrated = patch ? applyProgressPatchToSubjectData(idbSubject, patch) : idbSubject;
+            setChaptersCache(prev => ({ ...prev, [subjectName]: hydrated }));
+            fetchSubjectChapters(subjectName, { showSpinner: false });
+            return;
+        }
+
         await fetchSubjectChapters(subjectName, { showSpinner: true });
     };
 
     const handlePreloadSubject = (subjectName) => {
+        if (isSlowConnection()) return;
         if (chaptersCache[subjectName]) return;
         fetchSubjectChapters(subjectName, { showSpinner: false });
     };
