@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-12-17T18:13:08.025Z",
+  "stats": {
+    "totalQuestionBankRecords": 58969,
+    "eligibleCoreAudited": 55080,
+    "nonCoreSkipped": 2301,
+    "inactiveSkipped": 1588,
+    "correctTags": 25275,
+    "incorrectTags": 29611,
+    "missingTags": 0,
+    "invalidTags": 0,
+    "needsManualReview": 194
+  },
+  "beforeDistribution": {
+    "Extremely Difficult": 0,
+    "Very Difficult": 0,
+    "Difficult": 18951,
+    "Moderate": 27593,
+    "Easy": 8536,
+    "Missing/Invalid": 0
+  },
+  "afterDistribution": {
+    "Extremely Difficult": 631,
+    "Very Difficult": 3491,
+    "Difficult": 10302,
+    "Moderate": 37916,
+    "Easy": 2546,
+    "Manual Review": 194
+  },
+  "bySubject": {
+    "Botany": {
+      "total": 8132,
+      "correct": 3898,
+      "incorrect": 4234,
+      "missing": 0,
+      "invalid": 0,
+      "manualReview": 0
+    },
+    "Chemistry": {
+      "total": 15527,
+      "correct": 8409,
+      "incorrect": 7118,
+      "missing": 0,
+      "invalid": 0,
+      "manualReview": 0
+    },
+    "Physics": {
+      "total": 16695,
+      "correct": 7215,
+      "incorrect": 9480,
+      "missing": 0,
+      "invalid": 0,
+      "manualReview": 0
+    },
+    "Mathematics": {
+      "total": 7123,
+      "correct": 1834,
+      "incorrect": 5095,
+      "missing": 0,
+      "invalid": 0,
+      "manualReview": 194
+    },
+    "Zoology": {
+      "total": 7603,
+      "correct": 3919,
+      "incorrect": 3684,
+      "missing": 0,
+      "invalid": 0,
+      "manualReview": 0
+    }
+  },
+  "totalProposedCorrections": 29611
+}

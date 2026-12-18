@@ -1,0 +1,156 @@
+{
+  "generatedAt": "2026-12-18T01:55:33.447Z",
+  "readOnlyMongoDbVerified": true,
+  "backupRecordsVerified": 55080,
+  "activeCoreQuestionsReconciled": 54933,
+  "proposedCorrectionsReconciled": 29611,
+  "manualReviewRecordsReconciled": 194,
+  "mismatchCounts": {
+    "VALID_CORRECTION": 25508,
+    "INCORRECT_PROPOSED_CORRECTION": 413,
+    "NEEDS_MANUAL_REVIEW": 0,
+    "INSUFFICIENT_QUESTION_DATA": 119,
+    "EXAM_DEPENDENT_DIFFICULTY": 3571
+  },
+  "stratifiedSampleCounts": {
+    "Physics": {
+      "target": 300,
+      "sampled": 300,
+      "validInSample": 237
+    },
+    "Chemistry": {
+      "target": 300,
+      "sampled": 300,
+      "validInSample": 272
+    },
+    "Botany": {
+      "target": 200,
+      "sampled": 200,
+      "validInSample": 199
+    },
+    "Zoology": {
+      "target": 200,
+      "sampled": 200,
+      "validInSample": 199
+    },
+    "Mathematics": {
+      "target": 200,
+      "sampled": 200,
+      "validInSample": 125
+    }
+  },
+  "mongoStorageAudit": {
+    "dataSizeMB": 474.98,
+    "storageSizeMB": 217.77,
+    "indexSizeMB": 37.99,
+    "totalCollections": 209,
+    "backupCollectionsCount": 180,
+    "topCollections": [
+      {
+        "collection": "questionBank",
+        "count": 58969,
+        "sizeMB": 101.51,
+        "storageSizeMB": 39.7,
+        "totalIndexSizeMB": 17.83
+      },
+      {
+        "collection": "testPapers",
+        "count": 3907,
+        "sizeMB": 5.76,
+        "storageSizeMB": 2.86,
+        "totalIndexSizeMB": 3.37
+      },
+      {
+        "collection": "testResults",
+        "count": 73,
+        "sizeMB": 5.49,
+        "storageSizeMB": 2.53,
+        "totalIndexSizeMB": 0.21
+      },
+      {
+        "collection": "backup_pre_plant_kingdom_audit_repair_20261203_questions",
+        "count": 1416,
+        "sizeMB": 1.64,
+        "storageSizeMB": 0.78,
+        "totalIndexSizeMB": 0.09
+      },
+      {
+        "collection": "backup_biology_migration_20261216_questionBank",
+        "count": 1245,
+        "sizeMB": 1.35,
+        "storageSizeMB": 0.86,
+        "totalIndexSizeMB": 0.07
+      },
+      {
+        "collection": "backup_all_exact_dups_cleanup_20261217",
+        "count": 1074,
+        "sizeMB": 1.29,
+        "storageSizeMB": 0.49,
+        "totalIndexSizeMB": 0.07
+      },
+      {
+        "collection": "pollMetadataCache",
+        "count": 20,
+        "sizeMB": 1.22,
+        "storageSizeMB": 0.28,
+        "totalIndexSizeMB": 0.04
+      },
+      {
+        "collection": "backup_zoology_neet_complete_audit_20261205_testPapers",
+        "count": 144,
+        "sizeMB": 0.38,
+        "storageSizeMB": 0.36,
+        "totalIndexSizeMB": 0.02
+      },
+      {
+        "collection": "backup_pre_audit_neet_mock_5_11_20261202_questions",
+        "count": 180,
+        "sizeMB": 0.23,
+        "storageSizeMB": 0.18,
+        "totalIndexSizeMB": 0.04
+      },
+      {
+        "collection": "backup_pre_audit_neet_mock_2_12_20261202_questions",
+        "count": 156,
+        "sizeMB": 0.19,
+        "storageSizeMB": 0.16,
+        "totalIndexSizeMB": 0.04
+      },
+      {
+        "collection": "backup_pre_controlled_repair_20261203_testPapers",
+        "count": 69,
+        "sizeMB": 0.1,
+        "storageSizeMB": 0.1,
+        "totalIndexSizeMB": 0.02
+      },
+      {
+        "collection": "backup_chem_manual_14_20261217",
+        "count": 14,
+        "sizeMB": 0.08,
+        "storageSizeMB": 0.09,
+        "totalIndexSizeMB": 0.04
+      },
+      {
+        "collection": "backup_pre_neet_physics_9_chapter_audit_20261204_testPapers",
+        "count": 22,
+        "sizeMB": 0.07,
+        "storageSizeMB": 0.1,
+        "totalIndexSizeMB": 0.02
+      },
+      {
+        "collection": "backup_electro_redox_audit_20261215_testPapers",
+        "count": 63,
+        "sizeMB": 0.07,
+        "storageSizeMB": 0.07,
+        "totalIndexSizeMB": 0.04
+      },
+      {
+        "collection": "users",
+        "count": 31,
+        "sizeMB": 0.02,
+        "storageSizeMB": 0.04,
+        "totalIndexSizeMB": 0.07
+      }
+    ]
+  }
+}

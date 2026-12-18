@@ -1,0 +1,7 @@
+{
+  "generatedAt": "2026-12-18T02:06:44.410Z",
+  "totalArchivalCandidates": 178,
+  "individuallyVerifiedOffClusterArchives": 1,
+  "readyForImmediateDrop": false,
+  "blocker": "Only 1 representative archive has been exported & verified so far. All remaining candidates must be exported and SHA-256 verified before dropping."
+}

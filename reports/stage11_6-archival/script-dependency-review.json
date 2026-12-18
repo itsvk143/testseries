@@ -1,0 +1,1284 @@
+[
+  {
+    "collection": "backup_before_delete_chem_kinetics_20261202",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/phase10_generate_deletion_reports.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/phase1_4_validate_and_backup_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/regression_audit_phases1_to_4_and_7.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_before_delete_coordination_compounds_20261202",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/phase10_generate_deletion_reports.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/phase1_4_validate_and_backup_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/regression_audit_phases1_to_4_and_7.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_before_delete_df_block_20261202",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/phase10_generate_deletion_reports.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/phase1_4_validate_and_backup_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/regression_audit_phases1_to_4_and_7.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_before_delete_redox_electrochem_20261202",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/phase10_generate_deletion_reports.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/phase1_4_validate_and_backup_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/regression_audit_phases1_to_4_and_7.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_before_delete_testPapers_20261202",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/phase10_generate_deletion_reports.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/phase5_migrate_and_delete_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/regression_audit_phases1_to_4_and_7.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/regression_generate_reports_phase10.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      }
+    ]
+  },
+  {
+    "collection": "backup_before_regression_repair_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/regression_repair_phase9.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_before_regression_repair_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/regression_repair_phase9.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pollCompletions_pre_score_tracking_20261130",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/migrate_poll_progress_scores.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/verify_poll_score_tracking.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_atomic_structure_audit_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/atomic_structure_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/atomic_structure_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_atomic_structure_dup_delete_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/atomic_structure_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/atomic_structure_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_atomic_structure_dup_replace_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/atomic_structure_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/atomic_structure_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_chem_kinetics_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_chem_kinetics.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_coord_compounds_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_coord_compounds.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_df_block_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_df_block.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_gravitation_20261117_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_gravitation_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_gravitation_20261117_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_gravitation_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_ktg_20261117_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_ktg_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_ktg_20261117_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_ktg_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_lom_20261116_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_lom_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_lom_20261116_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_lom_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_1_11_2_11_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_1_11_2_11.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_1_12_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_1_12.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_1_20261201_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_1.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_2_12_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_2_12.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_2_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_2.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_3_11_4_11_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_3_11_4_11.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_3_4_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_3_4.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_4_12_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_4_12.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_5_12_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_5_12.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_5_6_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_5_6.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_7_8_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_7_8.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_9_10_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_9_10.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_10_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_10.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_1_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_1.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_2_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_2.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_3_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_3.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_4_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_4.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_5_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_5.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_6_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_6.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_7_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_7.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_8_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_8.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_9_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_9.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_oscillations_20261117_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_oscillations_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_oscillations_20261117_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_oscillations_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_redox_electrochem_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_redox_electrochem.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_solids_20261117_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_solids_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_solids_20261117_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_solids_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_thermo_20261117_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_thermo_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_thermo_20261117_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_thermo_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_wep_20261116_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_wep_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_audit_wep_20261116_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_wep_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_basic_concepts_audit_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/basic_concepts_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/basic_concepts_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_basic_concepts_dup_delete_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/basic_concepts_step4_replace_and_delete_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/basic_concepts_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_basic_concepts_dup_delete_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/basic_concepts_step4_replace_and_delete_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/basic_concepts_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_biomolecules_audit_repair_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/biomolecules_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/biomolecules_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_biomolecules_audit_repair_20261202_test_mappings",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/biomolecules_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/biomolecules_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_biomolecules_dup_delete_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/biomolecules_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/biomolecules_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_chem_bonding_audit_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/chem_bonding_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/chem_bonding_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_chem_bonding_dup_delete_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/chem_bonding_step4_delete_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/chem_bonding_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_chem_bonding_dup_delete_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/chem_bonding_step4_delete_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/chem_bonding_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_chemical_thermodynamics_audit_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/thermodynamics_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/thermodynamics_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_chemical_thermodynamics_dup_delete_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/thermodynamics_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/thermodynamics_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_chemical_thermodynamics_dup_replace_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/thermodynamics_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/thermodynamics_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_global_neet_audit_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/global_neet_audit_fix.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_hydrocarbons_audit_repair_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/hydrocarbons_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/hydrocarbons_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_hydrocarbons_dup_delete_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/hydrocarbons_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/hydrocarbons_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_hydrocarbons_dup_replace_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/hydrocarbons_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/hydrocarbons_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_jee_mains_21_question_replacement_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/delete_safe_old_18_questions.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/jee_mains_21_generate_final_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/jee_mains_21_inspect_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/rollback_jee_mains_21_replacement.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_jee_mains_21_question_replacement_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/jee_mains_21_generate_final_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/jee_mains_21_inspect_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/rollback_jee_mains_21_replacement.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_jee_mains_52_repair_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/jee_mains_52_generate_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/jee_mains_52_generate_stage2_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/jee_mains_stage3_academic_and_numerical_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_jee_mains_52_stage2_formatting_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/jee_mains_52_generate_stage2_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/jee_mains_stage3_generate_reports.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/repair_jee_mains_formatting_and_llm.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_jee_mains_52_stage2_repair_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/jee_mains_52_generate_stage2_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/jee_mains_52_stage2_mismatch_inspection.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_jee_mains_warning_targeted_repair_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/jee_mains_warning_targeted_generate_reports.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/jee_mains_warning_targeted_inspect_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/jee_mains_warning_targeted_repair.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_live_neet_52_stage3_repair_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/live_neet_52_generate_stage3_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/repair_7_live_neet_tests_stage3.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_nitrogen_audit_repair_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/nitrogen_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/nitrogen_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_nitrogen_audit_repair_20261202_test_mappings",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/nitrogen_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/nitrogen_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_nitrogen_dup_delete_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/nitrogen_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/nitrogen_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_organic_halogen_compounds_audit_repair_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/halogens_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/halogens_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_organic_oxygen_compounds_audit_repair_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/oxygen_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/oxygen_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_organic_reaction_mechanism_audit_repair_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/mechanism_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/mechanism_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_organic_reaction_mechanism_audit_repair_20261202_test_mappings",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/mechanism_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/mechanism_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_organic_reaction_mechanism_dup_delete_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/mechanism_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/mechanism_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_pblock_audit_repair_20261203_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/pblock_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/pblock_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_pblock_audit_repair_20261203_test_mappings",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/pblock_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/pblock_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_pblock_dup_delete_20261203_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/pblock_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/pblock_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_practical_chemistry_audit_repair_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/practical_chem_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/practical_chem_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_practical_chemistry_audit_repair_20261202_test_mappings",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/practical_chem_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/practical_chem_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_practical_chemistry_dup_delete_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/practical_chem_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/practical_chem_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_solutions_audit_repair_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/solutions_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/solutions_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_solutions_dup_delete_20261202_questions",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/solutions_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/solutions_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_solutions_dup_replace_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/solutions_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/solutions_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_stage2_live_52_20261202_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/repair_live_52_neet.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_subtopic_audit_repair_20261203_testPapers",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/subtopic_regression_verify.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/subtopic_repair_and_generate.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ]
+  },
+  {
+    "collection": "backup_pre_tlw_insert_20261202_metadata",
+    "hasScriptRefs": true,
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/insert_living_world_180.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/live_neet_52_generate_stage3_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      }
+    ]
+  }
+]

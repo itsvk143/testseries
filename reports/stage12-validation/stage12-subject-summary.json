@@ -1,0 +1,71 @@
+{
+  "Chemistry": {
+    "totalChecked": 6598,
+    "approved": 6591,
+    "rejected": 7,
+    "transitions": {
+      "Easy -> Moderate": 1617,
+      "Moderate -> Difficult": 641,
+      "Difficult -> Moderate": 3356,
+      "Moderate -> Easy": 878,
+      "Difficult -> Very Difficult": 99
+    }
+  },
+  "Physics": {
+    "totalChecked": 7780,
+    "approved": 7755,
+    "rejected": 25,
+    "transitions": {
+      "Easy -> Moderate": 1468,
+      "Moderate -> Difficult": 2839,
+      "Difficult -> Moderate": 2651,
+      "Difficult -> Very Difficult": 723,
+      "Moderate -> Easy": 74
+    }
+  },
+  "Botany": {
+    "totalChecked": 4218,
+    "approved": 4206,
+    "rejected": 12,
+    "transitions": {
+      "Easy -> Moderate": 1163,
+      "Difficult -> Moderate": 2530,
+      "Difficult -> Easy": 38,
+      "Moderate -> Difficult": 185,
+      "Moderate -> Easy": 275,
+      "Easy -> Difficult": 13,
+      "Difficult -> Very Difficult": 1,
+      "Moderate -> Very Difficult": 1
+    }
+  },
+  "Zoology": {
+    "totalChecked": 3667,
+    "approved": 3667,
+    "rejected": 0,
+    "transitions": {
+      "Easy -> Moderate": 1049,
+      "Difficult -> Moderate": 2250,
+      "Difficult -> Easy": 29,
+      "Moderate -> Difficult": 89,
+      "Moderate -> Easy": 247,
+      "Easy -> Difficult": 3
+    }
+  },
+  "Mathematics": {
+    "totalChecked": 3245,
+    "approved": 3215,
+    "rejected": 30,
+    "transitions": {
+      "Easy -> Moderate": 709,
+      "Moderate -> Difficult": 491,
+      "Difficult -> Moderate": 907,
+      "Moderate -> Easy": 16,
+      "Difficult -> Very Difficult": 1067,
+      "Moderate -> Very Difficult": 12,
+      "Difficult -> Extremely Difficult": 2,
+      "Easy -> Difficult": 5,
+      "Easy -> Very Difficult": 5,
+      "Moderate -> Extremely Difficult": 1
+    }
+  }
+}

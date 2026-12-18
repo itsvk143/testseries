@@ -57,6 +57,7 @@ export function classifyDiagram(q) {
 
 export function classifyDifficulty(q) {
     if (
+        q?.difficultyAuditedAt &&
         typeof q?.difficultyScore === 'number' &&
         q.difficultyScore >= 1 &&
         q.difficultyScore <= 5 &&
@@ -71,58 +72,65 @@ export function classifyDifficulty(q) {
 
     const rawDiff = String(q?.difficulty || q?.level || '').trim().toLowerCase();
     const qType = String(q?.questionType || q?.type || '').trim().toLowerCase();
-    const text = String(q?.question || q?.text || '');
-    const exp = String(q?.explanation || '');
+    const text = String(q?.question || q?.text || '').trim();
+    const exp = String(q?.explanation || '').trim();
+    const subject = String(q?.subject || '').trim();
     const lower = text.toLowerCase();
-    const examStr = `${q?.exam || ''} ${(q?.targetExams || []).join(' ')}`.toLowerCase();
+    const expLower = exp.toLowerCase();
 
-    let base = 2;
-    if (/extremely/.test(rawDiff)) base = 5;
-    else if (/very\s*difficult|very\s*hard/.test(rawDiff)) base = 4;
-    else if (/difficult|hard/.test(rawDiff)) base = 3;
-    else if (/easy/.test(rawDiff)) base = 1;
-    else if (/medium|moderate/.test(rawDiff)) base = 2;
-
-    let complexity = 0;
-    if (/jee\s*advance/i.test(examStr)) complexity += 2;
-    if (/numerical|integer|numeric/.test(qType)) complexity += 1;
-    if (/assertion/.test(qType) || (/assertion/i.test(lower) && /reason/i.test(lower))) complexity += 1;
-    if (/how many of the (following|above|underlisted) statements|consider the following statements|select the correct.*statements/i.test(lower)) complexity += 2;
-    if (/match\s+(list|column)/i.test(lower)) complexity += 1;
-
-    const latexCount = (text.match(/\\(frac|int|sum|lim|sqrt|matrix|det|vec|partial|oint|rightleftharpoons)/g) || []).length;
-    if (latexCount >= 3) complexity += 2;
-    else if (latexCount >= 1) complexity += 1;
-
-    if (text.length > 320 || exp.length > 450) complexity += 1;
-    if (/simultaneously|respectively|ratio of|percentage change|minimum value|maximum value|locus|differential equation|thermodynamic|equilibrium constant|nernst|half-life/i.test(lower)) {
-        complexity += 1;
+    // Respect explicit 5-level audited tags if already present
+    if (/^extremely\s*difficult$/.test(rawDiff)) {
+        return { difficultyScore: 5, difficultyLevel: DIFFICULTY_LABELS[5], reasoningComplexity: 8 };
     }
 
-    let score = base;
-    if (base === 5) {
-        score = 5;
-    } else if (base === 4) {
-        score = complexity >= 5 ? 5 : 4;
-    } else if (base === 3) {
-        if (complexity >= 5) score = 5;
-        else if (complexity >= 3) score = 4;
-        else score = 3;
-    } else if (base === 2) {
-        if (complexity >= 5) score = 4;
-        else if (complexity >= 3) score = 3;
-        else score = 2;
-    } else {
-        if (complexity >= 5) score = 3;
-        else if (complexity >= 3) score = 2;
-        else score = 1;
+    let points = 0;
+    const isDirectRecall =
+        /^(which of the following is|what is the|the unit of|the dimensional formula of|who discovered|the value of|which one of the following|the chemical formula of|the iupac name of|identify the)/i.test(text) &&
+        text.length < 150 &&
+        !/assertion|statement|match|calculate|find the|ratio|minimum|maximum|integrate|differentiate/i.test(lower);
+
+    if (!isDirectRecall) points += 1;
+
+    const mathOps = (text.match(/\\(frac|int|sum|lim|sqrt|matrix|det|vec|partial|oint|rightleftharpoons|prod)/g) || []).length;
+    const expMathOps = (exp.match(/\\(frac|int|sum|lim|sqrt|matrix|det|vec|partial|oint)/g) || []).length;
+    if (mathOps >= 4 || expMathOps >= 6) points += 2.5;
+    else if (mathOps >= 2 || expMathOps >= 3) points += 1.5;
+    else if (mathOps >= 1 || /\d+(\.\d+)?\s*(m|kg|s|mol|k|v|a|ohm|hz|ev|j|pa|atm|cm|mm)\b/i.test(lower)) points += 0.75;
+
+    if (/how many of the (following|above|underlisted) statements|consider the following statements|which of the (above|following) statements.*(correct|incorrect)/i.test(lower)) {
+        points += 1.5;
+    } else if (/assertion/.test(qType) || (/assertion/i.test(lower) && /reason/i.test(lower))) {
+        points += 1.0;
+    } else if (/match\s+(list|column)/i.test(lower)) {
+        points += 0.75;
     }
 
-    score = Math.max(1, Math.min(5, score));
+    if (subject === 'Physics') {
+        if (/simultaneously|moment of inertia|rolling without slipping|bernoulli|carnot|maxwell|kirchhoff|wheatstone|lcr|interference|diffraction|photoelectric|de broglie|binding energy/i.test(lower)) points += 1.0;
+        if (/differential equation|integrate|locus|vector|cross product|dot product/i.test(expLower)) points += 1.0;
+    } else if (subject === 'Chemistry') {
+        if (/mechanism|rearrangement|stereoisomer|enantiomer|diastereomer|nernst|gibbs|equilibrium constant|degree of dissociation|buffer|solubility product|crystal field|molecular orbital/i.test(lower + ' ' + expLower)) points += 1.0;
+    } else if (subject === 'Mathematics') {
+        if (/differential equation|definite integral|area bounded|locus|argand|complex number|eigen|determinant|bayes|binomial distribution|shortest distance|normal to the/i.test(lower)) points += 1.25;
+        if (exp.length > 450) points += 0.75;
+    } else if (subject === 'Botany' || subject === 'Zoology') {
+        if (/exception|incorrectly matched|sequence of|pathway|krebs|calvin|chemiosmotic|action potential|cardiac cycle|counter current|lac operon|transcription|translation|hardy-weinberg/i.test(lower)) points += 1.0;
+    }
+
+    if (exp.length > 650) points += 1.0;
+    else if (exp.length > 300) points += 0.5;
+
+    let score = 1;
+    if (points >= 5.25) score = 5;
+    else if (points >= 3.75) score = 4;
+    else if (points >= 2.25) score = 3;
+    else if (points >= 1.0) score = 2;
+    else score = 1;
+
     return {
         difficultyScore: score,
         difficultyLevel: DIFFICULTY_LABELS[score],
-        reasoningComplexity: Math.min(10, complexity),
+        reasoningComplexity: Math.min(10, Math.round(points * 1.5)),
     };
 }
 
@@ -138,6 +146,9 @@ export function enrichQuestionForOrdering(q) {
 }
 
 export function compareQuestionsForPoll(a, b) {
+    const aDiag = a.hasDiagram ? 1 : 0;
+    const bDiag = b.hasDiagram ? 1 : 0;
+    if (bDiag !== aDiag) return bDiag - aDiag;
     if (b.difficultyScore !== a.difficultyScore) return b.difficultyScore - a.difficultyScore;
     if (b.diagramPriority !== a.diagramPriority) return b.diagramPriority - a.diagramPriority;
     if (b.reasoningComplexity !== a.reasoningComplexity) return b.reasoningComplexity - a.reasoningComplexity;

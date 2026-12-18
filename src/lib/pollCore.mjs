@@ -385,7 +385,7 @@ const subjectMetaMemoryCache = new Map();
 const SUBJECT_META_TTL_MS = 5 * 60 * 1000;
 
 export async function getSubjectChaptersMetadata(db, examForQuery, subject) {
-    const cacheKey = `v4:${examForQuery}:${subject.toLowerCase()}`;
+    const cacheKey = `v5:${examForQuery}:${subject.toLowerCase()}`;
     let cachedSubjectData = subjectMetaMemoryCache.get(cacheKey);
 
     if (cachedSubjectData && Date.now() - cachedSubjectData.timestamp <= SUBJECT_META_TTL_MS) {

@@ -8,18 +8,18 @@ import { MongoClient } from 'mongodb';
 import { sortSubtopicQuestionsForPolls, POLL_SIZE } from '../src/lib/pollOrdering.mjs';
 
 async function main() {
-    // 1. Unit tests for ordering rules
+    // 1. Unit tests for diagram-first + 5-to-1 difficulty ordering rules
     const synthetic = [
-        { _id: '1', difficulty: 'Easy', image: '/img/a.png', question: 'Circuit diagram' },
-        { _id: '2', difficulty: 'Difficult', question: 'No diagram difficult' },
-        { _id: '3', difficulty: 'Difficult', image: '/img/b.png', question: 'Circuit diagram difficult' },
-        { _id: '4', difficulty: 'Extremely Difficult', question: 'Multi-step' },
+        { _id: '1', subject: 'Physics', image: '/img/a.png', question: 'What is the unit of force?' },
+        { _id: '2', subject: 'Physics', question: 'Calculate the moment of inertia and rolling without slipping acceleration using \\frac{a}{b} and \\frac{c}{d}.' },
+        { _id: '3', subject: 'Physics', image: '/img/b.png', question: 'Calculate the moment of inertia and rolling without slipping acceleration in the circuit using \\frac{a}{b} and \\frac{c}{d}.' },
+        { _id: '4', subject: 'Physics', difficulty: 'Extremely Difficult', question: 'Multi-step problem' },
     ];
     const ordered = sortSubtopicQuestionsForPolls(synthetic);
-    assert.equal(ordered[0]._id, '4', 'Q1 must be Extremely Difficult even without diagram');
-    assert.equal(ordered[1]._id, '3', 'Q2 must be Difficult + Diagram before Difficult non-diagram');
-    assert.equal(ordered[2]._id, '2', 'Q3 must be Difficult non-diagram');
-    assert.equal(ordered[3]._id, '1', 'Q4 must be Easy + Diagram last');
+    assert.equal(ordered[0]._id, '3', 'Q1 must be highest-difficulty diagram question');
+    assert.equal(ordered[1]._id, '1', 'Q2 must be remaining diagram question before non-diagram');
+    assert.equal(ordered[2]._id, '4', 'Q3 must be highest-difficulty non-diagram question');
+    assert.equal(ordered[3]._id, '2', 'Q4 must be lower-difficulty non-diagram question');
 
     // 2. Live read-only verification against MongoDB across all 5 subjects
     const client = new MongoClient(process.env.MONGODB_URI);
@@ -46,17 +46,22 @@ async function main() {
         for (const [, qs] of bySubtopic) {
             const sorted = sortSubtopicQuestionsForPolls(qs);
             const numPolls = Math.floor(sorted.length / POLL_SIZE);
-            let prevPollAvg = Infinity;
+            let prevPollDiagramRatio = Infinity;
             for (let p = 0; p < numPolls; p++) {
                 const slice = sorted.slice(p * POLL_SIZE, (p + 1) * POLL_SIZE);
-                const avg = slice.reduce((a, q) => a + q.difficultyScore, 0) / slice.length;
-                assert.ok(avg <= prevPollAvg + 1e-9, `${sub} Poll ${p + 1} avg (${avg}) > prev (${prevPollAvg})`);
-                prevPollAvg = avg;
+                const diagCount = slice.filter(q => q.hasDiagram).length;
+                assert.ok(diagCount <= prevPollDiagramRatio, `${sub} Poll ${p + 1} diagram count (${diagCount}) > prev (${prevPollDiagramRatio})`);
+                prevPollDiagramRatio = diagCount;
                 for (let k = 1; k < slice.length; k++) {
-                    assert.ok(
-                        slice[k - 1].difficultyScore >= slice[k].difficultyScore,
-                        `${sub} Q${k} < Q${k + 1} difficultyScore`
-                    );
+                    const prevD = slice[k - 1].hasDiagram ? 1 : 0;
+                    const currD = slice[k].hasDiagram ? 1 : 0;
+                    assert.ok(prevD >= currD, `${sub} non-diagram Q${k} appeared before diagram Q${k + 1}`);
+                    if (prevD === currD) {
+                        assert.ok(
+                            slice[k - 1].difficultyScore >= slice[k].difficultyScore,
+                            `${sub} Q${k} < Q${k + 1} difficultyScore within same diagram group`
+                        );
+                    }
                 }
                 checkedPolls += 1;
             }

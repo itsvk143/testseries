@@ -1,0 +1,29 @@
+{
+  "thresholds": {
+    "storageWarningPct": 70,
+    "storageCriticalPct": 85,
+    "storageEmergencyPct": 95,
+    "heapCriticalPct": 85,
+    "eventLoopLagMs": 100
+  },
+  "activeAlerts": [
+    {
+      "id": "mongo-storage-emergency",
+      "metric": "MongoDB Atlas Storage",
+      "currentValue": "513.05 MB (100.2%)",
+      "threshold": "512 MB (95%+)",
+      "severity": "EMERGENCY",
+      "detectedAt": "2026-12-18T02:04:15.611Z",
+      "recommendedAction": "Archive historical backup_* collections off-cluster or upgrade Atlas tier immediately. Writes may be blocked."
+    },
+    {
+      "id": "backup-collection-growth",
+      "metric": "Historical Backup Collections",
+      "currentValue": "180 collections (127.61 MB)",
+      "threshold": "50 collections",
+      "severity": "WARNING",
+      "detectedAt": "2026-12-18T02:04:15.611Z",
+      "recommendedAction": "Archive verified backup_* collections to compressed off-cluster storage after Stage 11 review."
+    }
+  ]
+}

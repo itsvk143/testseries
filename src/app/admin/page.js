@@ -1908,6 +1908,13 @@ export default function AdminPanel() {
                     >
                         <span>🛡️</span> Security
                     </Link>
+                    <Link
+                        href="/admin/system-monitor"
+                        className={styles.tab}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+                    >
+                        <span>🖥️</span> System Monitor
+                    </Link>
                 </div>
  
                 {activeTab === 'tests' && (

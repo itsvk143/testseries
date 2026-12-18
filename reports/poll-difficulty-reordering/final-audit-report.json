@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T18:11:10.566Z",
+  "generatedAt": "2026-12-18T01:55:46.427Z",
   "status": "CONDITIONAL PASS",
   "conditionalReason": "Runtime deterministic difficulty + diagram-priority sorting is active in pollCore.mjs and /api/poll/questions; persistent MongoDB questionBank metadata bulkWrite was blocked by Atlas M0 512 MB storage quota (513/512 MB used).",
   "coverage": {

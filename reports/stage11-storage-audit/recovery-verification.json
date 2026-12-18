@@ -1,0 +1,11 @@
+{
+  "testedCollection": "backup_all_exact_dups_cleanup_20261217",
+  "archivePath": "mongodb-backup/stage11-archive/backup_all_exact_dups_cleanup_20261217.json.gz",
+  "originalDocCount": 1074,
+  "restoredDocCount": 1074,
+  "uncompressedSizeKB": 1337.53,
+  "compressedSizeKB": 92.33,
+  "sha256Match": true,
+  "fieldsVerified": true,
+  "status": "PASS"
+}

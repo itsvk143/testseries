@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-18T02:06:44.401Z",
+  "discrepancyExplanation": "Atlas M0 enforces the 512 MB limit on Logical Data + Indexes (474.98 + 38.07 = 513.05 MB), whereas Stage 11 reported WiredTiger compressed Storage + Indexes (217.77 + 38.07 = 255.84 MB). Both are accurate measurements of different layers.",
+  "currentAtlasM0QuotaMB": 512,
+  "currentLogicalDataPlusIndexMB": 513.05,
+  "currentWiredTigerStoragePlusIndexMB": 255.84,
+  "recoverableSafeAfterArchival": {
+    "count": 178,
+    "documents": 142233,
+    "logicalDataMB": 184.78,
+    "physicalStorageMB": 114.53,
+    "indexMB": 11.59,
+    "logicalFootprintMB": 196.37,
+    "physicalFootprintMB": 126.11
+  },
+  "recoverableSafeWithoutArchival": {
+    "count": 1,
+    "documents": 20,
+    "logicalDataMB": 1.22,
+    "physicalStorageMB": 0.28,
+    "indexMB": 0.04,
+    "logicalFootprintMB": 1.26,
+    "physicalFootprintMB": 0.32
+  },
+  "mustNotDeleteRetained": {
+    "count": 30,
+    "documents": 138756,
+    "logicalDataMB": 288.98,
+    "physicalStorageMB": 102.96,
+    "indexMB": 26.45,
+    "logicalFootprintMB": 315.43,
+    "physicalFootprintMB": 129.41
+  },
+  "projectedLogicalAfterApprovedArchivalAndDropMB": 315.42,
+  "projectedFreeLogicalCapacityOnM0MB": 196.58
+}
