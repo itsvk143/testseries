@@ -2,6 +2,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import Navbar from '../../components/Navbar';
 import styles from './page.module.css';
 import { neetTests } from '../../data/exams/neet';
