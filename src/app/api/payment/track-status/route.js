@@ -1,12 +1,18 @@
 import { auth } from '@/lib/auth';
 import clientPromise from '@/lib/mongodb';
 import { recordPaymentStatusTransition } from '@/lib/paymentService';
+import { checkRateLimit, getClientIp } from '@/lib/security';
 
 export async function POST(request) {
     try {
         const session = await auth();
         if (!session?.user?.email) {
             return Response.json({ error: 'Unauthorized' }, { status: 401 });
+        }
+
+        const rl = checkRateLimit(`track-status:${session.user.email.toLowerCase()}:${getClientIp(request)}`, { maxRequests: 20, windowMs: 60_000 });
+        if (!rl.allowed) {
+            return Response.json({ error: 'Too many requests' }, { status: 429 });
         }
 
         const body = await request.json().catch(() => ({}));
@@ -22,6 +28,10 @@ export async function POST(request) {
         const payment = await db.collection('payments').findOne({ razorpayOrderId: orderId });
         if (!payment) {
             return Response.json({ error: 'Payment record not found' }, { status: 404 });
+        }
+
+        if ((payment.email || '').toLowerCase().trim() !== session.user.email.toLowerCase().trim()) {
+            return Response.json({ error: 'Forbidden. You do not own this payment order.' }, { status: 403 });
         }
 
         // Never transition an already PAID payment to CANCELLED or FAILED

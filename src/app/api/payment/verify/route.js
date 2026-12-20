@@ -3,6 +3,8 @@ import clientPromise from '@/lib/mongodb';
 import { verifyPaymentSignature, activateStudentTestAccess } from '@/lib/paymentService';
 import { getRazorpayClient } from '@/lib/paymentConfig';
 import { POLL_PRACTICE_ROUTE } from '@/lib/subscriptionUtils';
+import { logSecurityEvent } from '@/lib/securityAudit';
+import { getClientIp } from '@/lib/security';
 
 export async function POST(request) {
     try {
@@ -114,6 +116,18 @@ export async function POST(request) {
 
         if (!isValidSignature) {
             console.error('❌ Cryptographic signature verification failed for order:', razorpay_order_id);
+            logSecurityEvent({
+                eventType: 'PAYMENT_SIGNATURE_INVALID',
+                userEmail,
+                actorType: 'USER',
+                source: 'PAYMENT_VERIFY_API',
+                result: 'REJECTED',
+                severity: 'HIGH',
+                ip: getClientIp(request),
+                paymentId: razorpay_payment_id,
+                metadata: { orderId: razorpay_order_id },
+                db
+            });
             await db.collection('payments').updateOne(
                 { _id: paymentRecord._id },
                 {
@@ -174,6 +188,18 @@ export async function POST(request) {
                 // Ensure actual amount matches expected amount
                 if (rzpPayment.amount && Number(rzpPayment.amount) !== expectedAmountInPaise) {
                     console.error(`🚨 Amount mismatch! Expected ${expectedAmountInPaise} paise, but Razorpay reports ${rzpPayment.amount} paise.`);
+                    logSecurityEvent({
+                        eventType: 'PAYMENT_AMOUNT_MISMATCH',
+                        userEmail,
+                        actorType: 'USER',
+                        source: 'PAYMENT_VERIFY_API',
+                        result: 'REJECTED',
+                        severity: 'CRITICAL',
+                        ip: getClientIp(request),
+                        paymentId: razorpay_payment_id,
+                        metadata: { orderId: razorpay_order_id, expectedAmountInPaise, actualAmountInPaise: rzpPayment.amount },
+                        db
+                    });
                     await db.collection('payments').updateOne(
                         { _id: paymentRecord._id },
                         {
@@ -244,7 +270,11 @@ export async function POST(request) {
                 }
             }
         } catch (rzpFetchErr) {
-            console.warn('Note: Razorpay API payment fetch:', rzpFetchErr.message);
+            console.error('Razorpay API payment fetch failed (fail-closed):', rzpFetchErr.message);
+            return Response.json({
+                error: 'GATEWAY_VERIFICATION_UNAVAILABLE',
+                message: 'Could not confirm payment status with Razorpay right now. Please retry verification in a moment without paying again.'
+            }, { status: 503 });
         }
 
         // 6. Check for duplicate processing of razorpayPaymentId across other orders
@@ -255,6 +285,18 @@ export async function POST(request) {
         });
 
         if (duplicateProcessing) {
+            logSecurityEvent({
+                eventType: 'PAYMENT_FRAUD_DUPLICATE',
+                userEmail,
+                actorType: 'USER',
+                source: 'PAYMENT_VERIFY_API',
+                result: 'REJECTED',
+                severity: 'CRITICAL',
+                ip: getClientIp(request),
+                paymentId: razorpay_payment_id,
+                metadata: { orderId: razorpay_order_id, existingOrderId: duplicateProcessing.razorpayOrderId },
+                db
+            });
             return Response.json({
                 error: 'DUPLICATE_PAYMENT',
                 message: 'This Razorpay payment transaction has already been applied to another record.'
@@ -327,6 +369,18 @@ export async function POST(request) {
         }
 
         console.log(`✅ Automated 732-day test access activated for ${userEmail} (Payment: ${razorpay_payment_id})`);
+        logSecurityEvent({
+            eventType: 'SUBSCRIPTION_ACTIVATED',
+            userEmail,
+            actorType: 'SYSTEM',
+            source: 'PAYMENT_VERIFY_API',
+            result: 'SUCCESS',
+            severity: 'INFO',
+            ip: getClientIp(request),
+            paymentId: razorpay_payment_id,
+            metadata: { orderId: razorpay_order_id, amount: expectedFinalAmount, exam: paymentRecord.exam },
+            db
+        });
 
         return Response.json({
             success: true,

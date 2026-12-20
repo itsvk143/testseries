@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-12-18T01:55:46.427Z",
+  "status": "CONDITIONAL PASS",
+  "conditionalReason": "Runtime deterministic difficulty + diagram-priority sorting is active in pollCore.mjs and /api/poll/questions; persistent MongoDB questionBank metadata bulkWrite was blocked by Atlas M0 512 MB storage quota (513/512 MB used).",
+  "coverage": {
+    "subjectsAudited": 5,
+    "subtopicsAudited": 544,
+    "totalPolls": 2589,
+    "totalQuestionsAudited": 56668,
+    "bySubject": {
+      "Chemistry": 15633,
+      "Botany": 8894,
+      "Physics": 16969,
+      "Mathematics": 7479,
+      "Zoology": 7693
+    }
+  },
+  "difficulty": {
+    "byDifficulty": {
+      "1": 8309,
+      "2": 27305,
+      "3": 19771,
+      "4": 1275,
+      "5": 8
+    },
+    "pollsReordered": 7,
+    "questionsReordered": 54696,
+    "unresolvedTies": 823
+  },
+  "diagrams": {
+    "totalDiagramQuestions": 292,
+    "diagramsBySubject": {
+      "Physics": 155,
+      "Zoology": 1,
+      "Botany": 5,
+      "Chemistry": 131
+    },
+    "diagramsInPoll1": 31,
+    "diagramsInPoll2": 12,
+    "diagramsInOtherPolls": 246
+  },
+  "integrity": {
+    "questionsDeleted": 0,
+    "questionsDuplicated": 0,
+    "pollsDeleted": 0,
+    "questionContentModifications": 0,
+    "answerKeyModifications": 0,
+    "explanationModifications": 0,
+    "studentHistoryCorruption": 0
+  },
+  "liveSubjectVerification": {
+    "Physics": {
+      "sampledQuestions": 400,
+      "checkedPolls": 19,
+      "status": "PASS"
+    },
+    "Chemistry": {
+      "sampledQuestions": 400,
+      "checkedPolls": 18,
+      "status": "PASS"
+    },
+    "Botany": {
+      "sampledQuestions": 400,
+      "checkedPolls": 19,
+      "status": "PASS"
+    },
+    "Zoology": {
+      "sampledQuestions": 400,
+      "checkedPolls": 19,
+      "status": "PASS"
+    },
+    "Mathematics": {
+      "sampledQuestions": 400,
+      "checkedPolls": 16,
+      "status": "PASS"
+    }
+  }
+}

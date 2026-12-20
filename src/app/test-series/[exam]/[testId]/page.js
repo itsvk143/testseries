@@ -293,7 +293,7 @@ export default function TestPage({ params }) {
                         // Fetch fresh questions to guarantee latest audited LaTeX formatting, typo fixes, and diagrams
                         let liveQuestions = [];
                         try {
-                            const liveRes = await fetch(`/api/questions?testId=${encodeURIComponent(testId)}&exam=${encodeURIComponent(exam || 'neet')}`, { cache: 'no-store' });
+                            const liveRes = await fetch(`/api/questions?testId=${encodeURIComponent(testId)}&exam=${encodeURIComponent(exam || 'neet')}&review=1`, { cache: 'no-store' });
                             if (liveRes.ok) {
                                 liveQuestions = await liveRes.json();
                             }
@@ -481,7 +481,15 @@ export default function TestPage({ params }) {
                 if (res.ok) {
                     const dbData = await res.json();
                     if (Array.isArray(dbData) && dbData.length > 0) {
-                        const formatted = dbData.map((q, idx) => formatQuestionToLegacy(q, idx + 1));
+                        const formatted = dbData.map((q, idx) => {
+                            const hasKey = q.correctOption !== undefined || q.correctAnswer !== undefined || q.answer !== undefined;
+                            const legacy = formatQuestionToLegacy(q, idx + 1);
+                            if (!hasKey) {
+                                const { correctOption: _co, explanation: _exp, ...sanitized } = legacy;
+                                return sanitized;
+                            }
+                            return legacy;
+                        });
                         setQuestions(formatted);
                         setExpandedPalette({ [formatted[0]?.subject || 'General']: true });
                         setIsLoading(false);
@@ -831,6 +839,9 @@ export default function TestPage({ params }) {
 
             const submitData = await submitRes.json();
             const serverScore = typeof submitData.verifiedScore === 'number' ? submitData.verifiedScore : calculatedScore;
+            if (Array.isArray(submitData.questions) && submitData.questions.length > 0) {
+                setQuestions(submitData.questions);
+            }
 
             setScore(serverScore);
             setSubmitted(true);

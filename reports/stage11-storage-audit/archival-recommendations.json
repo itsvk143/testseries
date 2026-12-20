@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-12-18T01:59:22.199Z",
+  "currentDataSizeMB": 474.98,
+  "currentStoragePlusIndexMB": 255.84,
+  "atlasM0QuotaMB": 512,
+  "projectedSavingsIfAllBackupsArchivedOffClusterMB": 127.61,
+  "projectedRemainingStoragePlusIndexMB": 128.23,
+  "projectedFreeCapacityOnM0MB": 383.77,
+  "recommendation": "Archive all 180 backup_* collections off-cluster as gzip-compressed JSON/BSON, verify SHA-256 checksums, and obtain explicit human approval before dropping any backup_* collection—OR upgrade MongoDB Atlas from M0 to M2/M10.",
+  "requiresHumanApprovalBeforeDrop": true
+}

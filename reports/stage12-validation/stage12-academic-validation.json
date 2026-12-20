@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-18T02:05:08.766Z",
+  "manifestIntegrity": {
+    "expectedStage10ValidCount": 25508,
+    "actualLoadedCount": 25508,
+    "duplicateIds": 0,
+    "overlapRejected": 0,
+    "overlapManual": 0,
+    "invalidTargetScore": 0,
+    "dbMissingCount": 0,
+    "dbTagMismatchCount": 0,
+    "integrityPassed": true
+  },
+  "totals": {
+    "checked": 25508,
+    "approved": 25434,
+    "rejectedInStage12": 74,
+    "manualReviewPreserved": 194
+  },
+  "stratified1500Sample": {
+    "Physics": {
+      "checked": 300,
+      "agreed": 300,
+      "disagreed": 0
+    },
+    "Chemistry": {
+      "checked": 300,
+      "agreed": 300,
+      "disagreed": 0
+    },
+    "Botany": {
+      "checked": 300,
+      "agreed": 300,
+      "disagreed": 0
+    },
+    "Zoology": {
+      "checked": 300,
+      "agreed": 300,
+      "disagreed": 0
+    },
+    "Mathematics": {
+      "checked": 300,
+      "agreed": 297,
+      "disagreed": 3
+    }
+  },
+  "sampleDisagreementsCount": 3
+}

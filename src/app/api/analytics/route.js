@@ -5,6 +5,7 @@ import { computeAnalytics } from '@/lib/analyticsEngine';
 import { formatQuestionToLegacy } from '@/lib/questionFormatter';
 import { getTestLeaderboard } from '@/lib/rankingEngine';
 import { normalizeToCanonicalExam, canonicalToExamSlug } from '@/lib/authorization';
+import { buildExactEmailRegex } from '@/lib/security';
 
 export async function GET(request) {
     try {
@@ -54,7 +55,7 @@ export async function GET(request) {
         let effectiveExam = exam;
         if (effectiveExam === 'ALL') {
             const studentUser = await db.collection('users').findOne({
-                email: { $regex: new RegExp(`^${effectiveEmail}$`, 'i') }
+                email: buildExactEmailRegex(effectiveEmail)
             });
             if (studentUser?.exam || studentUser?.examPreparingFor) {
                 const canon = normalizeToCanonicalExam(studentUser.exam || studentUser.examPreparingFor);
@@ -67,7 +68,7 @@ export async function GET(request) {
         // Fetch active test attempts for this student
         const rawResults = await db.collection('testResults')
             .find({
-                userEmail: { $regex: new RegExp(`^${effectiveEmail}$`, 'i') },
+                userEmail: buildExactEmailRegex(effectiveEmail),
                 status: { $nin: ['RESET', 'DELETED'] },
                 isReset: { $ne: true },
                 isDeleted: { $ne: true }

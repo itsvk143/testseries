@@ -1,9 +1,14 @@
 import clientPromise from '@/lib/mongodb';
 import { findTeacherCoupon, normalizeCouponCode } from '@/lib/couponService';
 import { auth } from '@/lib/auth';
+import { checkRateLimit, getClientIp } from '@/lib/security';
 
 export async function POST(request) {
     try {
+        const rl = checkRateLimit(`validate-coupon:${getClientIp(request)}`, { maxRequests: 25, windowMs: 60_000 });
+        if (!rl.allowed) {
+            return Response.json({ valid: false, error: 'Too many coupon attempts. Please wait a minute.' }, { status: 429 });
+        }
         const session = await auth().catch(() => null);
         const body = await request.json().catch(() => ({}));
         const rawCoupon = body.couponCode || '';

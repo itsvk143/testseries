@@ -29,6 +29,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+.auth-error.log
 
 # env files (can opt-in for committing if needed)
 .env*
@@ -46,5 +47,6 @@ next-env.d.ts
 scratch/
 migration_backups/
 mongodb-backup/
+mongodb-local-backups/
 __pycache__/
 *.pyc

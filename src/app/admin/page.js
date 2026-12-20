@@ -17,7 +17,14 @@ import TestMappingPanel from './TestMappingPanel';
 import BitsatBlueprintPanel from './BitsatBlueprintPanel';
 import BitsatSubtopicManager from './BitsatSubtopicManager';
 import QuestionMappingModal, { normalizeDifficulty } from './QuestionMappingModal';
+import DifficultyScorePanel from './DifficultyScorePanel';
 import { normalizeQuestion } from '../../lib/questionFormatter';
+import {
+    EXPLORER_DIFFICULTY_GROUPS,
+    getDifficultyBadgeMeta,
+    normalizeCanonicalDifficulty,
+    validateDifficultyForPersistence,
+} from '../../lib/difficulty';
 import AdminReportedQuestions from '../../components/AdminReportedQuestions';
 import AdminTestAudit from '../../components/AdminTestAudit';
 import AdminPollPerformance from '../../components/AdminPollPerformance';
@@ -716,7 +723,7 @@ export default function AdminPanel() {
     const [explorerChapter, setExplorerChapter] = useState('');
     const [explorerSubtopic, setExplorerSubtopic] = useState('ALL');
     const [explorerTypeFilter, setExplorerTypeFilter] = useState('ALL'); // 'ALL' | 'MCQ' | 'NUMERICAL' | 'ASSERTION_REASON'
-    const [explorerDifficultyFilter, setExplorerDifficultyFilter] = useState('ALL'); // 'ALL' | 'EASY' | 'MODERATE' | 'DIFFICULT'
+    const [explorerDifficultyFilter, setExplorerDifficultyFilter] = useState('ALL'); // 'ALL' | 'EASY' | 'MODERATE' | 'DIFFICULT' | 'VERY_DIFFICULT' | 'EXTREMELY_DIFFICULT' | 'UNSPECIFIED'
     const [explorerSearchText, setExplorerSearchText] = useState('');
     const [explorerQuestions, setExplorerQuestions] = useState([]);
     const [loadingExplorerQs, setLoadingExplorerQs] = useState(false);
@@ -741,7 +748,7 @@ export default function AdminPanel() {
         subject: 'Physics',
         chapter: '',
         subtopic: '',
-        difficulty: 'Medium',
+        difficulty: 'Moderate',
         correctOption: 'a',
         explanation: '',
         optionA: '',
@@ -1145,14 +1152,17 @@ export default function AdminPanel() {
                 return s === explorerSubtopic;
             });
         }
-        let easy = 0, moderate = 0, difficult = 0;
+        const counts = { easy: 0, moderate: 0, difficult: 0, veryDifficult: 0, extremelyDifficult: 0, unspecified: 0 };
         for (const q of pool) {
             const d = normalizeDifficulty(q.difficulty);
-            if (d === 'EASY') easy++;
-            else if (d === 'DIFFICULT') difficult++;
-            else moderate++;
+            if (d === 'EASY') counts.easy++;
+            else if (d === 'MODERATE') counts.moderate++;
+            else if (d === 'DIFFICULT') counts.difficult++;
+            else if (d === 'VERY_DIFFICULT') counts.veryDifficult++;
+            else if (d === 'EXTREMELY_DIFFICULT') counts.extremelyDifficult++;
+            else counts.unspecified++;
         }
-        return { easy, moderate, difficult };
+        return counts;
     }, [explorerQuestions, explorerSubtopic]);
 
     const handleUpdateDifficulty = async (qId, newDiff) => {
@@ -1168,20 +1178,21 @@ export default function AdminPanel() {
             });
             const data = await res.json();
             if (data.success) {
+                const persistedDiff = data.difficulty ?? newDiff;
                 setExplorerQuestions(prev => prev.map(q => {
                     if (q._id === qId) {
-                        return { ...q, difficulty: newDiff };
+                        return { ...q, difficulty: persistedDiff };
                     }
                     return q;
                 }));
                 setQuestions(prev => prev.map(q => {
                     if (q._id === qId) {
-                        return { ...q, difficulty: newDiff };
+                        return { ...q, difficulty: persistedDiff };
                     }
                     return q;
                 }));
                 if (editingQuestion?._id === qId) {
-                    setEditingQuestion(prev => ({ ...prev, difficulty: newDiff }));
+                    setEditingQuestion(prev => ({ ...prev, difficulty: persistedDiff }));
                     setFormData(prev => ({ ...prev, difficulty: newDiff }));
                 }
                 if (mappingModalQuestion?._id === qId) {
@@ -1306,6 +1317,12 @@ export default function AdminPanel() {
             }
         }
 
+        const diffValidation = validateDifficultyForPersistence(formData.difficulty, { required: false });
+        if (!diffValidation.ok) {
+            alert(`⚠️ ${diffValidation.error}`);
+            return;
+        }
+
         const targetTestId = selectedTestId || 'global';
 
         const questionPayload = {
@@ -1318,7 +1335,7 @@ export default function AdminPanel() {
             chapter: formData.chapter,
             subtopic: formData.subtopic,
             subTopic: formData.subtopic,
-            difficulty: formData.difficulty || 'Medium',
+            difficulty: diffValidation.value,
             explanation: formData.explanation,
             ...(formData.type === 'NUMERICAL' ? {
                 correctOption: String(formData.correctOption).trim(),
@@ -1746,7 +1763,7 @@ export default function AdminPanel() {
         setEditingQuestionAssignedTests(q.assignedTests || []);
         setFormData({
             type: q.type || 'MCQ',
-            difficulty: q.difficulty || 'Medium',
+            difficulty: normalizeCanonicalDifficulty(q.difficulty, { fallback: '' }),
             text: q.text,
             image: q.image || '',
             subject: q.subject,
@@ -1772,7 +1789,7 @@ export default function AdminPanel() {
         setSavingQuestion(false);
         setFormData({
             type: 'MCQ',
-            difficulty: 'Medium',
+            difficulty: 'Moderate',
             text: '',
             image: '',
             subject: selectedSubject !== 'ALL' ? selectedSubject : (availableSubjects[0] || 'Physics'),
@@ -1901,6 +1918,27 @@ export default function AdminPanel() {
                     >
                         <span>🗳️</span> Poll Performance
                     </button>
+                    <button
+                        className={`${styles.tab} ${activeTab === 'difficulty-scores' ? styles.activeTab : ''}`}
+                        onClick={() => setActiveTab('difficulty-scores')}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                    >
+                        <span>📊</span> Difficulty Scores
+                    </button>
+                    <Link
+                        href="/admin/security"
+                        className={styles.tab}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+                    >
+                        <span>🛡️</span> Security
+                    </Link>
+                    <Link
+                        href="/admin/system-monitor"
+                        className={styles.tab}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+                    >
+                        <span>🖥️</span> System Monitor
+                    </Link>
                 </div>
  
                 {activeTab === 'tests' && (
@@ -1921,6 +1959,10 @@ export default function AdminPanel() {
 
                 {activeTab === 'audit' ? (
                     <AdminTestAudit />
+                ) : activeTab === 'difficulty-scores' ? (
+                    <div style={{ marginTop: '20px' }}>
+                        <DifficultyScorePanel />
+                    </div>
                 ) : activeTab === 'poll-performance' ? (
                     <div style={{ marginTop: '20px' }}>
                         <AdminPollPerformance />
@@ -2023,19 +2065,38 @@ export default function AdminPanel() {
                                             const subData = stats[explorerSubject] || {};
                                             const uncategorizedCount = subData._uncategorized || 0;
                                             
-                                            // Determine canonical chapter list in configured order
-                                            let canonicalList = subData._order || STATIC_CHAPTER_MAP[explorerSubject] || [];
-                                            
+                                            // Determine canonical chapter list in configured order, plus ALL live DB chapters
+                                            const configuredOrder = subData._order || STATIC_CHAPTER_MAP[explorerSubject] || [];
+                                            const seenKeys = new Set();
                                             let chapterEntries = [];
-                                            if (canonicalList.length > 0) {
-                                                chapterEntries = canonicalList
-                                                    .filter(ch => !LEGACY_UMBRELLAS.has(ch.toLowerCase()) && !EXCLUDED_NEET_CHAPTERS.has(ch.toLowerCase()))
-                                                    .map(ch => [ch, subData._chapters?.[ch]?.total ?? subData[ch] ?? 0]);
+
+                                            if (subData._order && subData._order.length > 0) {
+                                                // Explicit server-driven canonical order (e.g., Botany / Zoology)
+                                                for (const ch of subData._order) {
+                                                    if (LEGACY_UMBRELLAS.has(ch.toLowerCase()) || EXCLUDED_NEET_CHAPTERS.has(ch.toLowerCase())) continue;
+                                                    seenKeys.add(ch);
+                                                    chapterEntries.push([ch, subData._chapters?.[ch]?.total ?? subData[ch] ?? 0]);
+                                                }
                                             } else {
-                                                chapterEntries = Object.entries(subData)
-                                                    .filter(([k]) => !k.startsWith('_') && !LEGACY_UMBRELLAS.has(k.toLowerCase()) && !EXCLUDED_NEET_CHAPTERS.has(k.toLowerCase()))
-                                                    .sort((a, b) => b[1] - a[1]);
+                                                // Follow configured order ONLY for chapters with live docs, hiding stale 0-count aliases
+                                                for (const ch of configuredOrder) {
+                                                    if (LEGACY_UMBRELLAS.has(ch.toLowerCase()) || EXCLUDED_NEET_CHAPTERS.has(ch.toLowerCase())) continue;
+                                                    const cnt = subData._chapters?.[ch]?.total ?? subData[ch] ?? 0;
+                                                    if (cnt > 0) {
+                                                        seenKeys.add(ch);
+                                                        chapterEntries.push([ch, cnt]);
+                                                    }
+                                                }
                                             }
+
+                                            // Append any live DB chapters missing from configured order (e.g., Coordination Compounds, d- and f-Block Elements, Electrochemistry, Redox Reactions, Organic Name Reactions)
+                                            const liveChapterKeys = Object.keys(subData._chapters || subData)
+                                                .filter(k => !k.startsWith('_') && !seenKeys.has(k) && !LEGACY_UMBRELLAS.has(k.toLowerCase()) && !EXCLUDED_NEET_CHAPTERS.has(k.toLowerCase()));
+                                            const extraEntries = liveChapterKeys
+                                                .map(k => [k, subData._chapters?.[k]?.total ?? subData[k] ?? 0])
+                                                .filter(([, cnt]) => cnt > 0)
+                                                .sort((a, b) => b[1] - a[1]);
+                                            chapterEntries = [...chapterEntries, ...extraEntries];
 
                                             if (chapterEntries.length === 0 && uncategorizedCount === 0) {
                                                 return <p style={{ color: '#64748b', fontSize: '0.85rem' }}>No questions found for this subject.</p>;
@@ -2396,101 +2457,47 @@ export default function AdminPanel() {
                                             )}
                                         </div>
 
-                                        {/* EASY */}
-                                        <div
-                                            onClick={() => {
-                                                setExplorerDifficultyFilter(explorerDifficultyFilter === 'EASY' ? 'ALL' : 'EASY');
-                                            }}
-                                            style={{
-                                                background: explorerDifficultyFilter === 'EASY' ? 'linear-gradient(135deg, rgba(16,185,129,0.28), rgba(5,150,105,0.16))' : 'rgba(255,255,255,0.02)',
-                                                border: `1.5px solid ${explorerDifficultyFilter === 'EASY' ? '#34d399' : 'rgba(255,255,255,0.08)'}`,
-                                                boxShadow: explorerDifficultyFilter === 'EASY' ? '0 0 16px rgba(16,185,129,0.3)' : 'none',
-                                                borderRadius: '12px',
-                                                padding: '12px 14px',
-                                                cursor: 'pointer',
-                                                transition: 'all 0.2s',
-                                                position: 'relative'
-                                            }}
-                                        >
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                                                <span style={{ fontSize: '0.72rem', color: '#34d399', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.3px', whiteSpace: 'nowrap' }}>
-                                                    Easy
-                                                </span>
-                                                <span style={{ fontSize: '1.1rem' }}>🟢</span>
-                                            </div>
-                                            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#10b981' }}>
-                                                {explorerDifficultyCounts.easy}
-                                            </div>
-                                            {explorerDifficultyFilter === 'EASY' && (
-                                                <span style={{ fontSize: '0.62rem', background: '#059669', color: 'white', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold', position: 'absolute', bottom: '8px', right: '8px' }}>
-                                                    FILTERED
-                                                </span>
-                                            )}
-                                        </div>
-
-                                        {/* MODERATE */}
-                                        <div
-                                            onClick={() => {
-                                                setExplorerDifficultyFilter(explorerDifficultyFilter === 'MODERATE' ? 'ALL' : 'MODERATE');
-                                            }}
-                                            style={{
-                                                background: explorerDifficultyFilter === 'MODERATE' ? 'linear-gradient(135deg, rgba(245,158,11,0.28), rgba(217,119,6,0.16))' : 'rgba(255,255,255,0.02)',
-                                                border: `1.5px solid ${explorerDifficultyFilter === 'MODERATE' ? '#fbbf24' : 'rgba(255,255,255,0.08)'}`,
-                                                boxShadow: explorerDifficultyFilter === 'MODERATE' ? '0 0 16px rgba(245,158,11,0.3)' : 'none',
-                                                borderRadius: '12px',
-                                                padding: '12px 14px',
-                                                cursor: 'pointer',
-                                                transition: 'all 0.2s',
-                                                position: 'relative'
-                                            }}
-                                        >
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                                                <span style={{ fontSize: '0.72rem', color: '#fbbf24', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.3px', whiteSpace: 'nowrap' }}>
-                                                    Moderate
-                                                </span>
-                                                <span style={{ fontSize: '1.1rem' }}>🟡</span>
-                                            </div>
-                                            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#f59e0b' }}>
-                                                {explorerDifficultyCounts.moderate}
-                                            </div>
-                                            {explorerDifficultyFilter === 'MODERATE' && (
-                                                <span style={{ fontSize: '0.62rem', background: '#d97706', color: 'white', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold', position: 'absolute', bottom: '8px', right: '8px' }}>
-                                                    FILTERED
-                                                </span>
-                                            )}
-                                        </div>
-
-                                        {/* DIFFICULT */}
-                                        <div
-                                            onClick={() => {
-                                                setExplorerDifficultyFilter(explorerDifficultyFilter === 'DIFFICULT' ? 'ALL' : 'DIFFICULT');
-                                            }}
-                                            style={{
-                                                background: explorerDifficultyFilter === 'DIFFICULT' ? 'linear-gradient(135deg, rgba(239,68,68,0.28), rgba(220,38,38,0.16))' : 'rgba(255,255,255,0.02)',
-                                                border: `1.5px solid ${explorerDifficultyFilter === 'DIFFICULT' ? '#f87171' : 'rgba(255,255,255,0.08)'}`,
-                                                boxShadow: explorerDifficultyFilter === 'DIFFICULT' ? '0 0 16px rgba(239,68,68,0.3)' : 'none',
-                                                borderRadius: '12px',
-                                                padding: '12px 14px',
-                                                cursor: 'pointer',
-                                                transition: 'all 0.2s',
-                                                position: 'relative'
-                                            }}
-                                        >
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                                                <span style={{ fontSize: '0.72rem', color: '#f87171', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.3px', whiteSpace: 'nowrap' }}>
-                                                    Difficult
-                                                </span>
-                                                <span style={{ fontSize: '1.1rem' }}>🔴</span>
-                                            </div>
-                                            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#ef4444' }}>
-                                                {explorerDifficultyCounts.difficult}
-                                            </div>
-                                            {explorerDifficultyFilter === 'DIFFICULT' && (
-                                                <span style={{ fontSize: '0.62rem', background: '#dc2626', color: 'white', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold', position: 'absolute', bottom: '8px', right: '8px' }}>
-                                                    FILTERED
-                                                </span>
-                                            )}
-                                        </div>
+                                        {EXPLORER_DIFFICULTY_GROUPS.map(g => {
+                                            const countMap = {
+                                                EASY: explorerDifficultyCounts.easy,
+                                                MODERATE: explorerDifficultyCounts.moderate,
+                                                DIFFICULT: explorerDifficultyCounts.difficult,
+                                                VERY_DIFFICULT: explorerDifficultyCounts.veryDifficult,
+                                                EXTREMELY_DIFFICULT: explorerDifficultyCounts.extremelyDifficult,
+                                            };
+                                            const active = explorerDifficultyFilter === g.key;
+                                            return (
+                                                <div
+                                                    key={g.key}
+                                                    onClick={() => setExplorerDifficultyFilter(active ? 'ALL' : g.key)}
+                                                    style={{
+                                                        background: active ? g.activeBg : 'rgba(255,255,255,0.02)',
+                                                        border: `1.5px solid ${active ? g.color : 'rgba(255,255,255,0.08)'}`,
+                                                        boxShadow: active ? g.activeShadow : 'none',
+                                                        borderRadius: '12px',
+                                                        padding: '12px 14px',
+                                                        cursor: 'pointer',
+                                                        transition: 'all 0.2s',
+                                                        position: 'relative'
+                                                    }}
+                                                >
+                                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                                                        <span style={{ fontSize: '0.72rem', color: g.color, fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.3px', whiteSpace: 'nowrap' }}>
+                                                            {g.label}
+                                                        </span>
+                                                        <span style={{ fontSize: '1.1rem' }}>{g.emoji}</span>
+                                                    </div>
+                                                    <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: g.strongColor }}>
+                                                        {countMap[g.key] ?? 0}
+                                                    </div>
+                                                    {active && (
+                                                        <span style={{ fontSize: '0.62rem', background: g.activeBadgeBg, color: 'white', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold', position: 'absolute', bottom: '8px', right: '8px' }}>
+                                                            FILTERED
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            );
+                                        })}
                                     </div>
 
                                     {/* Test Mapping Filter Toolbar */}
@@ -2594,7 +2601,10 @@ export default function AdminPanel() {
                                                 { id: 'ALL', label: `All (${explorerQuestions.length})`, color: '#818cf8', bg: 'rgba(99,102,241,0.25)' },
                                                 { id: 'EASY', label: `🟢 Easy (${explorerDifficultyCounts.easy})`, color: '#34d399', bg: 'rgba(16,185,129,0.25)' },
                                                 { id: 'MODERATE', label: `🟡 Moderate (${explorerDifficultyCounts.moderate})`, color: '#fbbf24', bg: 'rgba(245,158,11,0.25)' },
-                                                { id: 'DIFFICULT', label: `🔴 Difficult (${explorerDifficultyCounts.difficult})`, color: '#f87171', bg: 'rgba(239,68,68,0.25)' }
+                                                { id: 'DIFFICULT', label: `🔴 Difficult (${explorerDifficultyCounts.difficult})`, color: '#f87171', bg: 'rgba(239,68,68,0.25)' },
+                                                { id: 'VERY_DIFFICULT', label: `🟠 Very Difficult (${explorerDifficultyCounts.veryDifficult})`, color: '#fb923c', bg: 'rgba(249,115,22,0.25)' },
+                                                { id: 'EXTREMELY_DIFFICULT', label: `🟣 Extremely Difficult (${explorerDifficultyCounts.extremelyDifficult})`, color: '#c084fc', bg: 'rgba(168,85,247,0.25)' },
+                                                ...(explorerDifficultyCounts.unspecified > 0 ? [{ id: 'UNSPECIFIED', label: `⚪ Unspecified (${explorerDifficultyCounts.unspecified})`, color: '#94a3b8', bg: 'rgba(148,163,184,0.2)' }] : [])
                                             ].map(btn => (
                                                 <button
                                                     key={btn.id}
@@ -2714,10 +2724,11 @@ export default function AdminPanel() {
                                                 const typeBadgeColor = isAR ? '#f59e0b' : isNum ? '#3b82f6' : '#10b981';
                                                 const typeBadgeBg = isAR ? 'rgba(245,158,11,0.15)' : isNum ? 'rgba(59,130,246,0.15)' : 'rgba(16,185,129,0.15)';
                                                 const typeBadgeLabel = isAR ? 'Assertion–Reason' : isNum ? 'Numerical' : 'MCQ';
-                                                const dNorm = normalizeDifficulty(q.difficulty);
-                                                const dColor = dNorm === 'EASY' ? '#34d399' : dNorm === 'DIFFICULT' ? '#f87171' : '#fbbf24';
-                                                const dBg = dNorm === 'EASY' ? 'rgba(16,185,129,0.18)' : dNorm === 'DIFFICULT' ? 'rgba(239,68,68,0.18)' : 'rgba(245,158,11,0.18)';
-                                                const dBorder = dNorm === 'EASY' ? '#10b981' : dNorm === 'DIFFICULT' ? '#ef4444' : '#f59e0b';
+                                                const dMeta = getDifficultyBadgeMeta(q.difficulty);
+                                                const dNorm = dMeta.key;
+                                                const dColor = dMeta.color;
+                                                const dBg = dMeta.bg;
+                                                const dBorder = dMeta.border;
 
                                                 return (
                                                     <div key={q._id || q.id} style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '10px', padding: '16px 20px' }}>
@@ -2742,7 +2753,7 @@ export default function AdminPanel() {
                                                                     fontWeight: 'bold',
                                                                     letterSpacing: '0.5px'
                                                                 }}>
-                                                                    {dNorm === 'EASY' ? '🟢 EASY' : dNorm === 'DIFFICULT' ? '🔴 DIFFICULT' : '🟡 MODERATE'}
+                                                                    {dMeta.emoji} {dMeta.shortLabel}
                                                                 </span>
                                                                 {q.subTopic && (
                                                                     <span style={{ fontSize: '0.7rem', background: 'rgba(20,184,166,0.15)', color: '#2dd4bf', border: '1px solid rgba(20,184,166,0.3)', padding: '2px 8px', borderRadius: '6px' }}>
@@ -2755,8 +2766,8 @@ export default function AdminPanel() {
                                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '5px', background: 'rgba(15,23,42,0.75)', padding: '3px 8px', borderRadius: '6px', border: `1px solid ${dBorder}55` }}>
                                                                     <span style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 600 }}>Level:</span>
                                                                     <select
-                                                                        value={dNorm}
-                                                                        onChange={(e) => handleUpdateDifficulty(q._id, e.target.value)}
+                                                                        value={dNorm === 'UNSPECIFIED' ? '' : dNorm}
+                                                                        onChange={(e) => { if (e.target.value) handleUpdateDifficulty(q._id, e.target.value); }}
                                                                         style={{
                                                                             background: 'transparent',
                                                                             border: 'none',
@@ -2767,9 +2778,12 @@ export default function AdminPanel() {
                                                                             outline: 'none'
                                                                         }}
                                                                     >
-                                                                        <option value="EASY" style={{ background: '#0f172a', color: '#34d399' }}>🟢 Easy</option>
-                                                                        <option value="MODERATE" style={{ background: '#0f172a', color: '#fbbf24' }}>🟡 Moderate</option>
-                                                                        <option value="DIFFICULT" style={{ background: '#0f172a', color: '#f87171' }}>🔴 Difficult</option>
+                                                                        {dNorm === 'UNSPECIFIED' && (
+                                                                            <option value="" style={{ background: '#0f172a', color: '#94a3b8' }}>⚪ Unspecified</option>
+                                                                        )}
+                                                                        {EXPLORER_DIFFICULTY_GROUPS.map(g => (
+                                                                            <option key={g.key} value={g.key} style={{ background: '#0f172a', color: g.color }}>{g.emoji} {g.label}</option>
+                                                                        ))}
                                                                     </select>
                                                                 </div>
                                                                 <button 
@@ -3128,8 +3142,10 @@ export default function AdminPanel() {
                                     <select value={aiForm.difficulty} onChange={e => setAiForm(f => ({ ...f, difficulty: e.target.value }))} style={{ background: 'rgba(30,41,59,0.9)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', padding: '7px 10px', color: 'white', fontSize: '14px' }}>
                                         <option value="Mixed">Mixed</option>
                                         <option value="Easy">Easy</option>
-                                        <option value="Medium">Medium</option>
-                                        <option value="Hard">Hard</option>
+                                        <option value="Moderate">Moderate</option>
+                                        <option value="Difficult">Difficult</option>
+                                        <option value="Very Difficult">Very Difficult</option>
+                                        <option value="Extremely Difficult">Extremely Difficult</option>
                                     </select>
                                 </label>
                                 {/* Class Grade */}
@@ -3822,18 +3838,21 @@ ANSWER KEY
 
                             <label>Difficulty Level
                                 <select
-                                    value={formData.difficulty || 'Medium'}
+                                    value={normalizeCanonicalDifficulty(formData.difficulty, { fallback: '' })}
                                     onChange={e => setFormData({ ...formData, difficulty: e.target.value })}
                                     className={styles.input}
                                     style={{
-                                        borderColor: (formData.difficulty === 'Easy') ? 'rgba(16, 185, 129, 0.45)' : (formData.difficulty === 'Hard' || formData.difficulty === 'Difficult') ? 'rgba(239, 68, 68, 0.45)' : 'rgba(245, 158, 11, 0.45)',
-                                        color: (formData.difficulty === 'Easy') ? '#34d399' : (formData.difficulty === 'Hard' || formData.difficulty === 'Difficult') ? '#f87171' : '#fbbf24',
+                                        borderColor: getDifficultyBadgeMeta(formData.difficulty).border + '88',
+                                        color: getDifficultyBadgeMeta(formData.difficulty).color,
                                         fontWeight: 600
                                     }}
                                 >
+                                    <option value="">⚪ Unspecified</option>
                                     <option value="Easy">🟢 Easy</option>
-                                    <option value="Medium">🟡 Medium / Moderate</option>
-                                    <option value="Hard">🔴 Hard / Difficult</option>
+                                    <option value="Moderate">🟡 Moderate</option>
+                                    <option value="Difficult">🔴 Difficult</option>
+                                    <option value="Very Difficult">🟠 Very Difficult</option>
+                                    <option value="Extremely Difficult">🟣 Extremely Difficult</option>
                                 </select>
                             </label>
                         </div>

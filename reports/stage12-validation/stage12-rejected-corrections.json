@@ -1,0 +1,1260 @@
+[
+  {
+    "questionId": "6a72f96eb0179203eda838a3",
+    "subject": "Chemistry",
+    "chapter": "Some Basic Concepts in Chemistry",
+    "subtopic": "Stoichiometry and Stoichiometric Calculations",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a72f981b0179203eda839c0",
+    "subject": "Chemistry",
+    "chapter": "Coordination Compounds",
+    "subtopic": "Isomerism in Coordination Compounds (Structural and Stereoisomerism)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98e2438f372d5292e1322a",
+    "subject": "Physics",
+    "chapter": "Kinematics",
+    "subtopic": "Relative Velocity, River-Boat and Rain-Man Problems",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98e33e910bb37b0e557ecb",
+    "subject": "Physics",
+    "chapter": "Kinematics",
+    "subtopic": "Projectile Motion",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98e34e910bb37b0e557efb",
+    "subject": "Physics",
+    "chapter": "Laws of Motion",
+    "subtopic": "Impulse and Conservation of Momentum",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98e3f6910bb37b0e557f9c",
+    "subject": "Physics",
+    "chapter": "Mechanical Properties of Fluids",
+    "subtopic": "Viscosity, Stokes Law and Terminal Velocity",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98e481910bb37b0e558041",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "subtopic": "Wheatstone Bridge and Meter Bridge",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98e525910bb37b0e55812c",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation and Matter",
+    "subtopic": "Photoelectric Effect and Einstein Photoelectric Equation (Work Function)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98e525910bb37b0e558125",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation and Matter",
+    "subtopic": "Photoelectric Effect and Einstein Photoelectric Equation (Work Function)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98e525910bb37b0e558135",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation and Matter",
+    "subtopic": "de Broglie Wavelength and Wave-Particle Duality",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98e59b910bb37b0e558228",
+    "subject": "Chemistry",
+    "chapter": "Atomic Structure",
+    "subtopic": "Electronic Configuration (Aufbau, Pauli, Hund Rules)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98e658910bb37b0e5585a4",
+    "subject": "Mathematics",
+    "chapter": "Complex Numbers",
+    "subtopic": "Argand Plane, Modulus and Argument",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98e658910bb37b0e5585b2",
+    "subject": "Mathematics",
+    "chapter": "Complex Numbers",
+    "subtopic": "Square Roots and Triangle Inequality",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98e658910bb37b0e5585bb",
+    "subject": "Mathematics",
+    "chapter": "Complex Numbers",
+    "subtopic": "Square Roots and Triangle Inequality",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98f9f6b89acd4c6047d0bb",
+    "subject": "Physics",
+    "chapter": "Thermal Properties of Matter",
+    "subtopic": "Blackbody Radiation, Stefan Law and Wien Displacement Law",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98fa00b89acd4c6047d0d9",
+    "subject": "Physics",
+    "chapter": "Thermal Properties of Matter",
+    "subtopic": "Calorimetry and Change of State",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98fa23b89acd4c6047d12a",
+    "subject": "Physics",
+    "chapter": "Oscillations and Waves",
+    "subtopic": "Superposition of Waves and Beats",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98fa23b89acd4c6047d127",
+    "subject": "Physics",
+    "chapter": "Oscillations and Waves",
+    "subtopic": "Superposition of Waves and Beats",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98fa48b89acd4c6047d16a",
+    "subject": "Physics",
+    "chapter": "Magnetic Effects of Current and Magnetism",
+    "subtopic": "Biot-Savart Law and Magnetic Field Calculations",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98fa6db89acd4c6047d1bf",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "subtopic": "Wheatstone Bridge and Meter Bridge",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98faaeb89acd4c6047d2f7",
+    "subject": "Chemistry",
+    "chapter": "Chemical Kinetics",
+    "subtopic": "Integrated Rate Equations and Half-Life",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98fae8b89acd4c6047d497",
+    "subject": "Mathematics",
+    "chapter": "Sets, Relations, and Functions",
+    "subtopic": "Types of Relations (Reflexive, Symmetric, Transitive, Equivalence)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98fae8b89acd4c6047d495",
+    "subject": "Mathematics",
+    "chapter": "Sets, Relations, and Functions",
+    "subtopic": "Types of Relations (Reflexive, Symmetric, Transitive, Equivalence)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98fae8b89acd4c6047d49d",
+    "subject": "Mathematics",
+    "chapter": "Sets, Relations, and Functions",
+    "subtopic": "Types of Relations (Reflexive, Symmetric, Transitive, Equivalence)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98ffbc3f04f6b32d4987ba",
+    "subject": "Chemistry",
+    "chapter": "Equilibrium",
+    "subtopic": "pH Calculations, Polyprotic Acids and Common Ion Effect",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98ffc93f04f6b32d49923b",
+    "subject": "Mathematics",
+    "chapter": "Sets, Relations, and Functions",
+    "subtopic": "Sets, Subsets, Power Set and Venn Diagrams",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98ffc93f04f6b32d49926c",
+    "subject": "Mathematics",
+    "chapter": "Sets, Relations, and Functions",
+    "subtopic": "Types of Relations (Reflexive, Symmetric, Transitive, Equivalence)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98ffc93f04f6b32d499271",
+    "subject": "Mathematics",
+    "chapter": "Sets, Relations, and Functions",
+    "subtopic": "Types of Relations (Reflexive, Symmetric, Transitive, Equivalence)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98ffc93f04f6b32d499269",
+    "subject": "Mathematics",
+    "chapter": "Sets, Relations, and Functions",
+    "subtopic": "Types of Relations (Reflexive, Symmetric, Transitive, Equivalence)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98ffca3f04f6b32d4992ee",
+    "subject": "Mathematics",
+    "chapter": "Complex Numbers",
+    "subtopic": "Square Roots and Triangle Inequality",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98ffca3f04f6b32d499307",
+    "subject": "Mathematics",
+    "chapter": "Complex Numbers",
+    "subtopic": "Argand Plane, Modulus and Argument",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98ffcb3f04f6b32d4993c8",
+    "subject": "Mathematics",
+    "chapter": "Quadratic Equations",
+    "subtopic": "Common Roots and Transformation of Equations",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98ffcc3f04f6b32d49948f",
+    "subject": "Mathematics",
+    "chapter": "Permutations and Combinations",
+    "subtopic": "Fundamental Principles and Linear Permutations",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98ffd13f04f6b32d499846",
+    "subject": "Mathematics",
+    "chapter": "Matrices and Determinants",
+    "subtopic": "Types of Matrices (Symmetric, Skew-Symmetric, Orthogonal)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98ffd13f04f6b32d499898",
+    "subject": "Mathematics",
+    "chapter": "Matrices and Determinants",
+    "subtopic": "System of Linear Equations (Consistency, Rank, Solution and Cramer Rule)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98ffd13f04f6b32d4998af",
+    "subject": "Mathematics",
+    "chapter": "Matrices and Determinants",
+    "subtopic": "Determinant Properties, Area of Triangle and Collinearity",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98ffd23f04f6b32d49993f",
+    "subject": "Mathematics",
+    "chapter": "Limits, Continuity and Differentiability",
+    "subtopic": "Continuity",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a98ffd63f04f6b32d499b5d",
+    "subject": "Mathematics",
+    "chapter": "Areas",
+    "subtopic": "Area Under a Curve (Horizontal Strips and x = f(y))",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6a9e21376947c9168a0a71fb",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation and Matter",
+    "subtopic": "Photoelectric Effect and Einstein Photoelectric Equation (Work Function)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa1825e7f1b24aff13f4b0f",
+    "subject": "Physics",
+    "chapter": "Electromagnetic Induction and Alternating Currents",
+    "subtopic": "AC Circuits and RMS Values",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa1846aab64b618c1b10aff",
+    "subject": "Physics",
+    "chapter": "Optics",
+    "subtopic": "Huygens Principle and Interference (YDSE)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa20cb9398e4a87bc53c39d",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation and Matter",
+    "subtopic": "Photoelectric Effect and Einstein Photoelectric Equation (Work Function)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa20cc0398e4a87bc53c3c8",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation and Matter",
+    "subtopic": "Photoelectric Effect and Einstein Photoelectric Equation (Work Function)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa20cc3398e4a87bc53c3dd",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation and Matter",
+    "subtopic": "de Broglie Wavelength and Wave-Particle Duality",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa234dbb013bbea9b1e65ef",
+    "subject": "Mathematics",
+    "chapter": "Complex Numbers",
+    "subtopic": "Square Roots and Triangle Inequality",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa234ddb013bbea9b1e661c",
+    "subject": "Mathematics",
+    "chapter": "Quadratic Equations",
+    "subtopic": "Location of Roots",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa234e2b013bbea9b1e666f",
+    "subject": "Mathematics",
+    "chapter": "Binomial Theorem",
+    "subtopic": "Coefficient Estimation and Multinomial Theorem",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa234e5b013bbea9b1e66a8",
+    "subject": "Mathematics",
+    "chapter": "Circles",
+    "subtopic": "Standard, General, Parametric Equations and Circle Through Three Points",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa234f1b013bbea9b1e6790",
+    "subject": "Mathematics",
+    "chapter": "Areas",
+    "subtopic": "Area Under a Curve (Horizontal Strips and x = f(y))",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa234f1b013bbea9b1e67a0",
+    "subject": "Mathematics",
+    "chapter": "Areas",
+    "subtopic": "Symmetrical Areas and Piecewise Integration",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa234f4b013bbea9b1e67da",
+    "subject": "Mathematics",
+    "chapter": "Probability",
+    "subtopic": "Conditional Probability, Multiplication Theorem and Independent Events",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa234f5b013bbea9b1e67e5",
+    "subject": "Mathematics",
+    "chapter": "Probability",
+    "subtopic": "Probability Distribution, Random Variables, Expectation and Variance",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa23b4eb013bbea9b1e6a36",
+    "subject": "Physics",
+    "chapter": "Optics",
+    "subtopic": "Huygens Principle and Interference (YDSE)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa23b4fb013bbea9b1e6a52",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation and Matter",
+    "subtopic": "Photoelectric Effect and Einstein Photoelectric Equation (Work Function)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6aa23b4fb013bbea9b1e6a55",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation and Matter",
+    "subtopic": "Photoelectric Effect and Einstein Photoelectric Equation (Work Function)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6af5f42bd19d4ee05ce3d12e",
+    "subject": "Botany",
+    "chapter": "Plant Kingdom",
+    "subtopic": "Angiosperms and Plant Life Cycles (Alternation of Generations)",
+    "oldDifficulty": {
+      "score": 1,
+      "label": "Easy"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6af5f4c837cdd9744d0c0b5b",
+    "subject": "Botany",
+    "chapter": "Morphology of Flowering Plants",
+    "subtopic": "Root, Stem and Leaf (Structure and Modifications)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6af5f4cd37cdd9744d0c0b79",
+    "subject": "Botany",
+    "chapter": "Morphology of Flowering Plants",
+    "subtopic": "Root, Stem and Leaf (Structure and Modifications)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6af6e4bf1cde01c56e932b81",
+    "subject": "Botany",
+    "chapter": "Morphology of Flowering Plants",
+    "subtopic": "Inflorescence and Flower Structure",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6af6e4c21cde01c56e932b94",
+    "subject": "Botany",
+    "chapter": "Morphology of Flowering Plants",
+    "subtopic": "Aestivation and Floral Symmetry",
+    "oldDifficulty": {
+      "score": 1,
+      "label": "Easy"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6af6e4c41cde01c56e932b9f",
+    "subject": "Botany",
+    "chapter": "Morphology of Flowering Plants",
+    "subtopic": "Placentation, Fruit and Seed",
+    "oldDifficulty": {
+      "score": 1,
+      "label": "Easy"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6af6e5d0eb1623bd609f5dc2",
+    "subject": "Botany",
+    "chapter": "Morphology of Flowering Plants",
+    "subtopic": "Placentation, Fruit and Seed",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6af6e5d5eb1623bd609f5de0",
+    "subject": "Botany",
+    "chapter": "Morphology of Flowering Plants",
+    "subtopic": "Placentation, Fruit and Seed",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6b1173a16423f8ba0771efbe",
+    "subject": "Botany",
+    "chapter": "The Living World",
+    "subtopic": "Taxonomic Categories and Hierarchy",
+    "oldDifficulty": {
+      "score": 1,
+      "label": "Easy"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6b1179dca80fa4d3ca4c398a",
+    "subject": "Chemistry",
+    "chapter": "Coordination Compounds",
+    "subtopic": "Isomerism in Coordination Compounds (Structural and Stereoisomerism)",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6b117aadbf230b31d4b06ceb",
+    "subject": "Physics",
+    "chapter": "Kinematics",
+    "subtopic": "Projectile Motion",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6b13c3e0fa35b72fef7b071e",
+    "subject": "Mathematics",
+    "chapter": "Quadratic Equations",
+    "subtopic": "Maximum, Minimum Values and Quadratic Inequalities",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6b13f269e9494f43b363258e",
+    "subject": "Mathematics",
+    "chapter": "Matrices and Determinants",
+    "subtopic": "Determinant Properties, Area of Triangle and Collinearity",
+    "oldDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "newDifficulty": {
+      "score": 4,
+      "label": "Very Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6b13f269e9494f43b3632592",
+    "subject": "Mathematics",
+    "chapter": "Matrices and Determinants",
+    "subtopic": "Determinant Properties, Area of Triangle and Collinearity",
+    "oldDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "newDifficulty": {
+      "score": 4,
+      "label": "Very Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6b1ed196a2745fd342aa4b85",
+    "subject": "Botany",
+    "chapter": "Anatomy of Flowering Plants",
+    "subtopic": "Secondary Growth in Dicot Stem and Root",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6b1ed197a2745fd342aa4b9e",
+    "subject": "Botany",
+    "chapter": "Anatomy of Flowering Plants",
+    "subtopic": "Internal Structure of Dicot and Monocot Root, Stem and Leaf",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6b20cf147d3269f641291e86",
+    "subject": "Chemistry",
+    "chapter": "Chemical Kinetics",
+    "subtopic": "Temperature Dependence and Arrhenius Equation",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6b20e44c0717dc9761a1b893",
+    "subject": "Physics",
+    "chapter": "Kinetic Theory of Gases",
+    "subtopic": "RMS, Average and Most Probable Speeds",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  },
+  {
+    "questionId": "6b22e54759cb3c1625a517b2",
+    "subject": "Botany",
+    "chapter": "Organisms and Populations",
+    "subtopic": "Adaptations",
+    "oldDifficulty": {
+      "score": 2,
+      "label": "Moderate"
+    },
+    "newDifficulty": {
+      "score": 3,
+      "label": "Difficult"
+    },
+    "auditStatus": "INCORRECT_TAG",
+    "reason": "Length-only promotion without multi-step math, statement, or deep conceptual signals",
+    "validationStatus": "REJECTED_LENGTH_ONLY_PROMOTION"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-17T23:20:00+05:30",
+  "build": {
+    "command": "npm --prefix /Users/laxmikumari/Desktop/web/testseries run build",
+    "exitCode": 0,
+    "routesCompiled": 87,
+    "status": "PASS"
+  },
+  "securityUnitChecks": {
+    "escapeRegex": "PASS",
+    "buildExactEmailRegex": "PASS",
+    "isAdminIdentity": "PASS",
+    "stripQuestionAnswerKeys": "PASS",
+    "checkRateLimit": "PASS",
+    "legacyPaymentEndpoints410": "PASS",
+    "nextConfigSecurityHeaders": "PASS"
+  },
+  "staticRouteAudit": {
+    "adminRoutesChecked": 54,
+    "missingAdminChecks": 0,
+    "status": "PASS"
+  },
+  "liveStagingPenetrationTests": {
+    "status": "NOT TESTED",
+    "note": "No live staging server or Razorpay test-mode checkout flow was executed in this CLI session; live HTTP replay and E2E browser verification remain required before production release."
+  }
+}

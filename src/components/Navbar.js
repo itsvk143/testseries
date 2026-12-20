@@ -2,10 +2,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSession, signIn, signOut } from 'next-auth/react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { Download } from 'lucide-react';
 import styles from './Navbar.module.css';
 import { normalizeToCanonicalExam } from '@/lib/authorization';
 import ThemeToggle from './ThemeToggle';
+import { subscribePwaInstall, getPwaInstallSnapshot, triggerPwaInstall } from '@/lib/pwaInstallStore';
 
 const Navbar = () => {
     const pathname = usePathname();
@@ -13,6 +15,16 @@ const Navbar = () => {
     const [userProfile, setUserProfile] = useState(null);
     const [menuOpen, setMenuOpen] = useState(false);
     const [pendingUsersCount, setPendingUsersCount] = useState(0);
+    const installState = useSyncExternalStore(
+        subscribePwaInstall,
+        getPwaInstallSnapshot,
+        getPwaInstallSnapshot
+    );
+    const showInstallButton =
+        !installState.isInstalled &&
+        (installState.canInstallNatively ||
+            installState.platform === 'ios' ||
+            installState.platform === 'desktop-chromium');
 
     useEffect(() => {
         if (session?.user) {
@@ -80,8 +92,19 @@ const Navbar = () => {
                     PollTest<span className={styles.highlight}>Series</span>
                 </Link>
 
-                {/* Mobile Right Actions: Theme Toggle + Sign Up + Hamburger */}
+                {/* Mobile Right Actions: Install App + Theme Toggle + Sign Up + Hamburger */}
                 <div className={styles.mobileRightActions}>
+                    {showInstallButton && (
+                        <button
+                            type="button"
+                            onClick={() => triggerPwaInstall()}
+                            className={styles.mobileInstallBtn}
+                            aria-label="Install PollTest App"
+                            title="Install PollTest App"
+                        >
+                            <Download size={16} aria-hidden="true" />
+                        </button>
+                    )}
                     <ThemeToggle variant="compact" />
 
                     {!session && status !== 'loading' && (
@@ -122,6 +145,19 @@ const Navbar = () => {
                     {shouldShowNEET && <Link href="/test-series/neet" className={styles.link}>{neetLabel}</Link>}
                     {shouldShowJEEMains && <Link href="/test-series/jee-mains" className={styles.link}>{jeeLabel}</Link>}
                     {shouldShowBITSAT && <Link href="/test-series/bitsat" className={styles.link}>{bitsatLabel}</Link>}
+
+                    {showInstallButton && (
+                        <button
+                            type="button"
+                            onClick={() => triggerPwaInstall()}
+                            className={styles.installBtn}
+                            aria-label="Install PollTest App"
+                            title="Install PollTest App"
+                        >
+                            <Download size={15} aria-hidden="true" />
+                            <span>Install App</span>
+                        </button>
+                    )}
 
                     {/* Day / Night Theme Toggle */}
                     <ThemeToggle variant="segmented" />
@@ -179,6 +215,16 @@ const Navbar = () => {
                     <span className={styles.mobileThemeLabel}>Theme</span>
                     <ThemeToggle variant="segmented" />
                 </div>
+                {showInstallButton && (
+                    <button
+                        type="button"
+                        onClick={() => { closeMenu(); triggerPwaInstall(); }}
+                        className={styles.mobileMenuInstallBtn}
+                    >
+                        <Download size={16} aria-hidden="true" />
+                        <span>Install App</span>
+                    </button>
+                )}
                 <Link
                     href="/about"
                     className={`${styles.mobileLink} ${pathname === '/about' ? styles.activeMobileLink : ''}`}

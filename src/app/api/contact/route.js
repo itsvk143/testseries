@@ -1,7 +1,15 @@
 import clientPromise from '@/lib/mongodb';
+import { checkRateLimit, getClientIp } from '@/lib/security';
 
 export async function POST(request) {
     try {
+        const rl = checkRateLimit(`contact:${getClientIp(request)}`, { maxRequests: 5, windowMs: 60_000 });
+        if (!rl.allowed) {
+            return Response.json(
+                { error: 'Too many messages sent. Please try again in a minute.' },
+                { status: 429 }
+            );
+        }
         const body = await request.json();
         const { name, email, phone, exam, subject, message } = body;
 

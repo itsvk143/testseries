@@ -1,6 +1,7 @@
 import { auth } from '@/lib/auth';
 import clientPromise from '@/lib/mongodb';
-import { normalizeToCanonicalExam, getCanonicalExamDisplay, CANONICAL_EXAMS, hasActiveFreeAccess } from '@/lib/authorization';
+import { normalizeToCanonicalExam, getCanonicalExamDisplay, CANONICAL_EXAMS, hasActiveFreeAccess, normalizeStudentClass } from '@/lib/authorization';
+import { buildExactEmailRegex } from '@/lib/security';
 
 export async function POST(request) {
     try {
@@ -17,6 +18,13 @@ export async function POST(request) {
         // Validate required fields (schoolName and coachingName are OPTIONAL)
         if (!name || !mobileNo || !city || !state || !rawExam || !studentClass) {
             return Response.json({ error: 'Name, mobile, class, exam, state and city are required' }, { status: 400 });
+        }
+
+        const canonicalClass = normalizeStudentClass(studentClass);
+        if (!canonicalClass) {
+            return Response.json({
+                error: 'Invalid class selected. Allowed options are Class 11, Class 12, or Dropper.'
+            }, { status: 400 });
         }
 
         // Validate mobile number format
@@ -63,7 +71,7 @@ export async function POST(request) {
 
         // Check if student already has a locked assigned exam
         const existingUser = await db.collection('users').findOne({
-            email: { $regex: new RegExp(`^${userEmail}$`, 'i') }
+            email: buildExactEmailRegex(userEmail)
         });
 
         const isUserAdmin = existingUser?.role === 'admin' || existingUser?.isAdmin === true;
@@ -80,7 +88,7 @@ export async function POST(request) {
 
         // Use findOneAndUpdate to atomically update or insert
         const result = await db.collection('users').findOneAndUpdate(
-            { email: { $regex: new RegExp(`^${userEmail}$`, 'i') } },
+            { email: buildExactEmailRegex(userEmail) },
             {
                 $set: {
                     name,
@@ -89,6 +97,7 @@ export async function POST(request) {
                     coachingName: coachingName || '',
                     city,
                     state,
+                    studentClass: canonicalClass,
                     exam: canonicalExam,
                     examPreparingFor: examDisplay,
                     examAssignedAt: existingUser?.examAssignedAt || new Date(),
@@ -137,7 +146,7 @@ export async function POST(request) {
                         state,
                         exam: canonicalExam,
                         examPreparingFor: examDisplay,
-                        studentClass,
+                        studentClass: canonicalClass,
                         profileCompleted: true
                     })
                 }).then(res => {
@@ -154,12 +163,13 @@ export async function POST(request) {
             }
         }
 
+        const { authorizationHistory: _ahPost, ...safePostUser } = result || {};
         return Response.json({
             success: true,
             message: 'Profile updated successfully',
             profileCompleted: true,
             isApproved: !!result?.isApproved,
-            user: result
+            user: safePostUser
         });
     } catch (error) {
         console.error('❌ Error updating profile:', error);
@@ -184,7 +194,7 @@ export async function GET(request) {
 
         if (!user) {
             // Fallback to case-insensitive search
-            user = await db.collection('users').findOne({ email: { $regex: new RegExp(`^${userEmail}$`, 'i') } });
+            user = await db.collection('users').findOne({ email: buildExactEmailRegex(userEmail) });
         }
 
         if (!user) {
@@ -234,7 +244,10 @@ export async function GET(request) {
         if (isAdmin) {
             isAuthorized = true;
             daysRemaining = Infinity;
-        } else if (user.paymentStatus === 'CONFIRMED' && user.authorizationExpiryDate) {
+        } else if (user.accountStatus === 'SUSPENDED') {
+            isAuthorized = false;
+            daysRemaining = 0;
+        } else if ((user.paymentStatus === 'CONFIRMED' || user.paymentStatus === 'PAID') && user.accountStatus !== 'PENDING_APPROVAL' && user.authorizationExpiryDate) {
             const expiryTime = new Date(user.authorizationExpiryDate).getTime();
             if (!isNaN(expiryTime) && expiryTime > now) {
                 isAuthorized = true;
@@ -247,9 +260,10 @@ export async function GET(request) {
 
         const canonicalExam = normalizeToCanonicalExam(user.exam || user.examPreparingFor);
         const examDisplay = getCanonicalExamDisplay(canonicalExam);
+        const { authorizationHistory: _ahGet, ...safeUser } = user;
 
         return Response.json({
-            ...user,
+            ...safeUser,
             freeAccess: effectiveFreeAccess,
             hasFreeAccess: isFreeAccessActive,
             serverNow: new Date(now).toISOString(),

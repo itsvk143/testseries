@@ -54,22 +54,40 @@ export async function GET(request) {
 
         // Mode 1: All Students Poll Performance Directory Summary
         if (!studentIdParam) {
-            const users = await db.collection('users').find({}, {
-                projection: {
-                    name: 1,
-                    email: 1,
-                    image: 1,
-                    role: 1,
-                    isAdmin: 1,
-                    exam: 1,
-                    examPreparingFor: 1,
-                    paymentStatus: 1,
-                    studentCode: 1,
-                    createdAt: 1
-                }
-            }).toArray();
-
-            const allProgress = await db.collection('pollCompletions').find({}).toArray();
+            const [users, allProgress] = await Promise.all([
+                db.collection('users').find({}, {
+                    projection: {
+                        name: 1,
+                        email: 1,
+                        image: 1,
+                        role: 1,
+                        isAdmin: 1,
+                        exam: 1,
+                        examPreparingFor: 1,
+                        paymentStatus: 1,
+                        studentCode: 1,
+                        createdAt: 1
+                    }
+                }).limit(500).toArray(),
+                db.collection('pollCompletions').find({}, {
+                    projection: {
+                        pollId: 1,
+                        exam: 1,
+                        subject: 1,
+                        chapter: 1,
+                        pollNumber: 1,
+                        studentId: 1,
+                        userId: 1,
+                        studentEmail: 1,
+                        attemptCount: 1,
+                        latestScore: 1,
+                        scoreUnavailable: 1,
+                        totalMarks: 1,
+                        lastAttemptAt: 1,
+                        updatedAt: 1
+                    }
+                }).limit(5000).toArray()
+            ]);
             const statsByStudentKey = new Map();
 
             const addProgressToKey = (key, doc) => {

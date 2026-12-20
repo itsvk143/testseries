@@ -6,6 +6,7 @@ const LatexRenderer = dynamic(() => import('../../components/LatexRenderer'), { 
 import { neetChapters, neetTests } from '../../data/exams/neet';
 import { jeeMainsChapters, jeeMainsTests } from '../../data/exams/jeeMains';
 import { bitsatChapters } from '../../data/exams/bitsat';
+import { normalizeCanonicalDifficulty } from '../../lib/difficulty';
 
 const subjectsByExam = {
     neet: ['Physics', 'Chemistry', 'Botany', 'Zoology'],
@@ -65,7 +66,7 @@ function AIGeneratePanel({ selectedTest, selectedExam, onSaved }) {
                 chapter: q.chapter || aiForm.chapter,
                 subtopic: q.subtopic || '',
                 class: q.class || aiForm.classGrade || 'Class 12',
-                difficulty: q.difficulty || 'Medium',
+                difficulty: normalizeCanonicalDifficulty(q.difficulty, { fallback: null }),
                 type: q.type || 'MCQ'
             }));
 

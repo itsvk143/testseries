@@ -1,4 +1,5 @@
 import { ObjectId } from 'mongodb';
+import { escapeRegex } from './security.js';
 
 /**
  * Normalizes coupon code to uppercase and trims whitespace.
@@ -63,7 +64,7 @@ export async function findTeacherCoupon(db, couponCode) {
     }
 
     return await db.collection('teacherCoupons').findOne({
-        couponCode: { $regex: new RegExp(`^${normalized}$`, 'i') }
+        couponCode: { $regex: new RegExp(`^${escapeRegex(normalized)}$`, 'i') }
     });
 }
 

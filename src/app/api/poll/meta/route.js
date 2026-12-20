@@ -81,8 +81,9 @@ export async function GET(request) {
                             st.subtopic
                         );
 
+                        const { avgDifficultyScore: _avgScore, ...publicPoll } = p;
                         return {
-                            ...p,
+                            ...(isAdmin ? p : publicPoll),
                             pollId,
                             completed: Boolean(progress?.isCompleted),
                             isCompleted: Boolean(progress?.isCompleted),

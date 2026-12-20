@@ -4,6 +4,8 @@ import { checkTestAccess } from '@/lib/authorization';
 import { normalizeCorrectOption, formatQuestionToLegacy } from '@/lib/questionFormatter';
 import { calculateTestResult } from '@/lib/scoringEngine';
 import { getTestLeaderboard } from '@/lib/rankingEngine';
+import { getQuestionsForTest, getTestById } from '@/data/testService';
+import { buildExactEmailRegex } from '@/lib/security';
 
 export async function POST(request) {
     const session = await auth();
@@ -41,9 +43,16 @@ export async function POST(request) {
         adminEmails.includes(userEmail);
 
     if (!isUserAdmin) {
-        const user = await db.collection('users').findOne({
-            email: { $regex: new RegExp(`^${userEmail}$`, 'i') }
-        });
+        let user = await db.collection('users').findOne(
+            { email: userEmail },
+            { projection: { _id: 1, email: 1, paymentStatus: 1, accountStatus: 1, exam: 1, paidExam: 1, approvals: 1, authorizationExpiryDate: 1, freeAccess: 1, isApproved: 1, hasPaidAccess: 1 } }
+        );
+        if (!user) {
+            user = await db.collection('users').findOne(
+                { email: buildExactEmailRegex(userEmail) },
+                { projection: { _id: 1, email: 1, paymentStatus: 1, accountStatus: 1, exam: 1, paidExam: 1, approvals: 1, authorizationExpiryDate: 1, freeAccess: 1, isApproved: 1, hasPaidAccess: 1 } }
+            );
+        }
 
         const access = checkTestAccess(user, testId, examType);
         if (!access.allowed && !access.authorized) {
@@ -86,10 +95,24 @@ export async function POST(request) {
         console.warn('Could not fetch DB questions for score verification:', qErr.message);
     }
 
-    // Use DB questions if available, otherwise fall back to client-supplied snapshot (legacy)
-    const evalQuestions = (authoritativeQuestions && authoritativeQuestions.length > 0)
+    // Use DB questions if available, otherwise fall back to server-side static testService (NEVER trust client-supplied questions)
+    let evalQuestions = authoritativeQuestions && authoritativeQuestions.length > 0
         ? authoritativeQuestions
-        : (Array.isArray(questions) ? questions : []);
+        : null;
+
+    if (!evalQuestions && testId) {
+        const staticQs = getQuestionsForTest(testId);
+        if (Array.isArray(staticQs) && staticQs.length > 0) {
+            evalQuestions = staticQs.map((q, idx) => formatQuestionToLegacy(q, idx + 1));
+        }
+    }
+
+    if (!evalQuestions || evalQuestions.length === 0) {
+        return Response.json({
+            error: 'TEST_QUESTIONS_NOT_FOUND',
+            message: 'Authoritative test questions could not be verified on the server.'
+        }, { status: 404 });
+    }
 
     const evalResult = calculateTestResult({
         answers,
@@ -116,26 +139,41 @@ export async function POST(request) {
     }
     const finalViolationCount = typeof violationCount === 'number' ? violationCount : finalViolations.length;
 
-    // Idempotency check: if this exact attempt has already been submitted and is active, return existing result
-    if (testAttemptId) {
-        const existingAttempt = await db.collection('testResults').findOne({
+    // Idempotency & single-attempt lock: if this test already has an active submission for this student, return it
+    if (testId) {
+        const existingSubmission = await db.collection('testResults').findOne({
             userEmail,
-            testAttemptId,
+            testId,
             status: { $nin: ['RESET', 'DELETED'] },
             isReset: { $ne: true },
             isDeleted: { $ne: true }
         });
-        if (existingAttempt) {
-            // Clean up any remaining in-progress session
+        if (existingSubmission) {
             await db.collection('testSessions').deleteOne({ userEmail, testId }).catch(() => {});
             return Response.json({
                 success: true,
-                resultId: existingAttempt._id,
-                verifiedScore: existingAttempt.score,
+                resultId: existingSubmission._id,
+                verifiedScore: existingSubmission.score,
+                questions: existingSubmission.questions || evalQuestions,
                 alreadySubmitted: true
             });
         }
     }
+
+    // Server-authoritative elapsed time from testSessions when available
+    let serverTimeTaken = typeof timeTaken === 'number' && timeTaken >= 0 ? timeTaken : 0;
+    try {
+        const activeSession = await db.collection('testSessions').findOne(
+            { userEmail, testId },
+            { projection: { startedAt: 1 } }
+        );
+        if (activeSession?.startedAt) {
+            const elapsedSec = Math.max(0, Math.round((Date.now() - new Date(activeSession.startedAt).getTime()) / 1000));
+            const staticMeta = getTestById(testId);
+            const maxSec = ((staticMeta?.duration || 180) + 5) * 60;
+            serverTimeTaken = Math.min(elapsedSec, maxSec);
+        }
+    } catch {}
 
     const result = {
         userEmail,
@@ -156,8 +194,8 @@ export async function POST(request) {
         subjectStats: evalResult.subjectWiseResults,
         subjectWiseResults: evalResult.subjectWiseResults,
         answers,
-        questions: evalQuestions.length > 0 ? evalQuestions : questions,
-        timeTaken,
+        questions: evalQuestions,
+        timeTaken: serverTimeTaken,
         timeSpent,
         isLiveAttempt: isLiveAttempt || false,
         status: 'SUBMITTED',
@@ -178,7 +216,8 @@ export async function POST(request) {
         success: true,
         resultId: result._id,
         verifiedScore: evalResult.marksObtained,
-        evalResult
+        evalResult,
+        questions: evalQuestions
     });
 }
 
@@ -193,6 +232,16 @@ export async function GET(request) {
     const testId = searchParams.get('testId');
     // Fix #4 — lean=1 strips heavy questions[] snapshot, used by dashboard
     const lean = searchParams.get('lean') === '1';
+    const rawPage = searchParams.get('page');
+    const rawLimit = searchParams.get('limit');
+    const hasPaginationParam = rawPage !== null || rawLimit !== null;
+    const page = rawPage !== null ? Number(rawPage) : 1;
+    const limit = rawLimit !== null ? Number(rawLimit) : 100;
+
+    if ((rawPage !== null && (!Number.isInteger(page) || page < 1)) ||
+        (rawLimit !== null && (!Number.isInteger(limit) || limit < 1 || limit > 100))) {
+        return Response.json({ error: 'Invalid pagination parameters. page >= 1 and 1 <= limit <= 100 required.' }, { status: 400 });
+    }
 
     const client = await clientPromise;
     const db = client.db('testseries');
@@ -210,9 +259,16 @@ export async function GET(request) {
             adminEmails.includes(userEmail);
 
         if (!isUserAdmin) {
-            const user = await db.collection('users').findOne({
-                email: { $regex: new RegExp(`^${userEmail}$`, 'i') }
-            });
+            let user = await db.collection('users').findOne(
+                { email: userEmail },
+                { projection: { _id: 1, email: 1, paymentStatus: 1, accountStatus: 1, exam: 1, paidExam: 1, approvals: 1, authorizationExpiryDate: 1, freeAccess: 1, isApproved: 1, hasPaidAccess: 1 } }
+            );
+            if (!user) {
+                user = await db.collection('users').findOne(
+                    { email: buildExactEmailRegex(userEmail) },
+                    { projection: { _id: 1, email: 1, paymentStatus: 1, accountStatus: 1, exam: 1, paidExam: 1, approvals: 1, authorizationExpiryDate: 1, freeAccess: 1, isApproved: 1, hasPaidAccess: 1 } }
+                );
+            }
             const access = checkTestAccess(user, testId);
             if (!access.allowed && !access.authorized) {
                 return Response.json({ error: 'ACCESS_DENIED', message: access.message || 'Access denied to this test.' }, { status: 403 });
@@ -223,13 +279,22 @@ export async function GET(request) {
 
     // Build projection — always exclude questions[] in lean mode
     const projection = lean ? { questions: 0 } : {};
+    const skip = (page - 1) * limit;
 
+    const total = rawPage !== null ? await db.collection('testResults').countDocuments(query) : null;
     const results = await db.collection('testResults')
         .find(query, { projection })
-        .sort({ attemptedAt: -1 })
+        .sort({ attemptedAt: -1, _id: -1 })
+        .skip(skip)
+        .limit(limit)
         .toArray();
 
-    if (results.length === 0) return Response.json([]);
+    if (results.length === 0) {
+        if (rawPage !== null) {
+            return Response.json({ items: [], page, limit, total, totalPages: Math.ceil(total / limit), hasNextPage: false, hasPreviousPage: page > 1 });
+        }
+        return Response.json([]);
+    }
 
     const activeRankFilter = {
         status: { $nin: ['RESET', 'DELETED'] },
@@ -280,6 +345,19 @@ export async function GET(request) {
             totalLiveStudents: boards.liveBoard.totalStudents,
         };
     });
+
+    if (rawPage !== null) {
+        const totalPages = Math.ceil(total / limit);
+        return Response.json({
+            items: resultsWithRank,
+            page,
+            limit,
+            total,
+            totalPages,
+            hasNextPage: page < totalPages,
+            hasPreviousPage: page > 1,
+        });
+    }
 
     return Response.json(resultsWithRank);
 }

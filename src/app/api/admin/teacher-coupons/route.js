@@ -19,7 +19,8 @@ export async function GET(request) {
 
         const filter = {};
         if (search) {
-            const regex = new RegExp(search, 'i');
+            const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(escaped, 'i');
             filter.$or = [
                 { teacherName: regex },
                 { couponCode: regex }
@@ -33,6 +34,7 @@ export async function GET(request) {
         const coupons = await db.collection('teacherCoupons')
             .find(filter)
             .sort({ createdAt: -1 })
+            .limit(500)
             .toArray();
 
         // Calculate statistics per coupon from payments collection (PAID payments only)
@@ -88,8 +90,11 @@ export async function GET(request) {
             };
         });
 
-        // Global metrics for cards
-        const allCoupons = await db.collection('teacherCoupons').find().toArray();
+        // Global metrics for cards (projected & bounded)
+        const allCoupons = await db.collection('teacherCoupons')
+            .find({}, { projection: { status: 1, teacherName: 1 } })
+            .limit(1000)
+            .toArray();
         const activeCount = allCoupons.filter(c => c.status === 'Active').length;
         const uniqueTeacherNames = new Set(allCoupons.map(c => (c.teacherName || '').trim().toLowerCase()).filter(Boolean));
 

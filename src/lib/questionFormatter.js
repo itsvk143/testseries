@@ -2,6 +2,8 @@
  * Utility to normalize, canonicalize, and auto-format questions and LaTeX expressions.
  */
 
+import { normalizeCanonicalDifficulty } from './difficulty.js';
+
 const cmdsWithBraces = 'sqrt|vec|hat|bar|dot|ddot|tilde|overline|underline|mathbf|mathrm|mathit|text|boldsymbol';
 const fixCommandParens = (str) => {
     const re = new RegExp(`\\\\(${cmdsWithBraces})\\(([^()]+)\\)`, 'g');
@@ -273,7 +275,7 @@ export const normalizeQuestion = (q) => {
         subtopic,
         subTopic: subtopic,
         topic: q.topic || chapter,
-        difficulty: q.difficulty || 'Medium',
+        difficulty: normalizeCanonicalDifficulty(q.difficulty, { fallback: null }),
         questionType: q.questionType || (type === 'NUMERICAL' ? 'Numerical' : type === 'ASSERTION_REASON' ? 'Assertion–Reasoning' : 'MCQ (Multiple Choice Question)'),
         marks: q.marks ?? 4,
         negativeMarks: q.negativeMarks ?? 1,
@@ -339,7 +341,7 @@ export const formatQuestionToLegacy = (q, index = 1) => {
         chapter: q.chapter || '',
         topic: q.topic || q.chapter || '',
         subTopic: q.subTopic || q.subtopic || '',
-        difficulty: q.difficulty || 'Medium',
+        difficulty: normalizeCanonicalDifficulty(q.difficulty, { fallback: null }),
         marks: q.marks ?? 4,
         negativeMarks: q.negativeMarks ?? 1,
         class: q.class || q.classGrade || 'Class 12',
@@ -371,9 +373,7 @@ export const formatQuestionToCentralized = (q) => {
         legacyType = 'SUBJECTIVE';
     }
 
-    let diff = q.difficulty || 'Medium';
-    if (diff === 'Hard') diff = 'Difficult';
-    if (!['Easy', 'Medium', 'Difficult'].includes(diff)) diff = 'Medium';
+    const diff = normalizeCanonicalDifficulty(q.difficulty, { fallback: null });
 
     let centralOptions = [];
     if (!isNumerical && Array.isArray(q.options)) {

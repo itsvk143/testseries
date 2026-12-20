@@ -32,6 +32,9 @@ export async function POST(request) {
                 console.error('Resend webhook signature verification failed:', verifyErr?.message);
                 return Response.json({ error: 'Invalid webhook signature' }, { status: 400 });
             }
+        } else if (process.env.NODE_ENV === 'production') {
+            console.error('RESEND_WEBHOOK_SECRET is not configured in production');
+            return Response.json({ error: 'Webhook verification not configured' }, { status: 500 });
         } else {
             body = JSON.parse(rawBody || '{}');
         }

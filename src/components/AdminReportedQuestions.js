@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import { REPORT_STATUSES, REPORT_SOURCES, SOLUTION_REVIEW_CATEGORIES } from '@/lib/reportConstants';
+import { normalizeDifficultyForDisplay } from '@/lib/difficulty';
 
 const LatexRenderer = dynamic(() => import('./LatexRenderer'), { ssr: false });
 
@@ -1219,7 +1220,7 @@ export default function AdminReportedQuestions({ onBadgeUpdate }) {
                                                     {investigationData?.report?.subject}
                                                 </span>
                                                 <span style={{ fontSize: '0.74rem', padding: '2px 8px', borderRadius: '6px', background: 'rgba(255,255,255,0.06)', color: '#cbd5e1' }}>
-                                                    {investigationData?.currentQuestion?.difficulty || investigationData?.report?.questionSnapshot?.difficulty || 'Medium'}
+                                                    {normalizeDifficultyForDisplay(investigationData?.currentQuestion?.difficulty || investigationData?.report?.questionSnapshot?.difficulty, 'Unspecified')}
                                                 </span>
                                             </div>
                                         </div>

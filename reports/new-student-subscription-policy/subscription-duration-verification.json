@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-17T23:32:00+05:30",
+  "policyRules": {
+    "Class 11": 732,
+    "Class 12": 366,
+    "Dropper": 366
+  },
+  "effectiveDateEnvVar": "CLASS_BASED_SUBSCRIPTION_EFFECTIVE_AT",
+  "unitTests": {
+    "script": "scripts/class_subscription_policy_test.mjs",
+    "unsetEffectiveAtDefaultsTo732": "PASS",
+    "existingClass11Retains732": "PASS",
+    "existingClass12Retains732": "PASS",
+    "existingDropperRetains732": "PASS",
+    "newClass11Receives732": "PASS",
+    "newClass12Receives366": "PASS",
+    "newDropperReceives366": "PASS",
+    "normalizationRejectsInvalidClass": "PASS"
+  }
+}

@@ -1,0 +1,1604 @@
+[
+  {
+    "collection": "backup_anatomy_test3_20261213",
+    "archiveFilename": "backup_anatomy_test3_20261213__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_anatomy_test3_20261214",
+    "archiveFilename": "backup_anatomy_test3_20261214__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_animal_kingdom_test3_20261213",
+    "archiveFilename": "backup_animal_kingdom_test3_20261213__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_animal_kingdom_test3_20261214",
+    "archiveFilename": "backup_animal_kingdom_test3_20261214__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_before_delete_chem_kinetics_20261202",
+    "archiveFilename": "backup_before_delete_chem_kinetics_20261202__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 132,
+    "verifiedCount": 132,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_before_delete_coordination_compounds_20261202",
+    "archiveFilename": "backup_before_delete_coordination_compounds_20261202__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 18,
+    "verifiedCount": 18,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_before_delete_df_block_20261202",
+    "archiveFilename": "backup_before_delete_df_block_20261202__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 196,
+    "verifiedCount": 196,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_before_delete_redox_electrochem_20261202",
+    "archiveFilename": "backup_before_delete_redox_electrochem_20261202__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 304,
+    "verifiedCount": 304,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_before_delete_testPapers_20261202",
+    "archiveFilename": "backup_before_delete_testPapers_20261202__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 30,
+    "verifiedCount": 30,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_before_regression_repair_20261202_questions",
+    "archiveFilename": "backup_before_regression_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_before_regression_repair_20261202_testPapers",
+    "archiveFilename": "backup_before_regression_repair_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 2,
+    "verifiedCount": 2,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_bot_master_20261215_questionBank",
+    "archiveFilename": "backup_bot_master_20261215_questionBank__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 7999,
+    "verifiedCount": 7999,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_bot_master_20261215_testPapers",
+    "archiveFilename": "backup_bot_master_20261215_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 261,
+    "verifiedCount": 261,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_botany_neet_complete_audit_20261205_questions",
+    "archiveFilename": "backup_botany_neet_complete_audit_20261205_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 10270,
+    "verifiedCount": 10270,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_botany_neet_complete_audit_20261205_testPapers",
+    "archiveFilename": "backup_botany_neet_complete_audit_20261205_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 167,
+    "verifiedCount": 167,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_botany_scientific_audit_20261217",
+    "archiveFilename": "backup_botany_scientific_audit_20261217__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 23,
+    "verifiedCount": 23,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_chem_complete_repair_20261217",
+    "archiveFilename": "backup_chem_complete_repair_20261217__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 131,
+    "verifiedCount": 131,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_chem_kinetics_test2_20261215",
+    "archiveFilename": "backup_chem_kinetics_test2_20261215__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_chem_kinetics_test3_20261215",
+    "archiveFilename": "backup_chem_kinetics_test3_20261215__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_chem_manual_14_20261217",
+    "archiveFilename": "backup_chem_manual_14_20261217__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 14,
+    "verifiedCount": 14,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_chem_master_20261215_questionBank",
+    "archiveFilename": "backup_chem_master_20261215_questionBank__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 12852,
+    "verifiedCount": 12852,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_chem_master_20261215_testPapers",
+    "archiveFilename": "backup_chem_master_20261215_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 767,
+    "verifiedCount": 767,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_chem_scientific_audit_20261217",
+    "archiveFilename": "backup_chem_scientific_audit_20261217__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 15,
+    "verifiedCount": 15,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_coord_test2_20261214",
+    "archiveFilename": "backup_coord_test2_20261214__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_coord_test3_20261214",
+    "archiveFilename": "backup_coord_test3_20261214__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_coordination_compounds_tests_20261207",
+    "archiveFilename": "backup_coordination_compounds_tests_20261207__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 2,
+    "verifiedCount": 2,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_electro_redox_audit_20261215_questionBank",
+    "archiveFilename": "backup_electro_redox_audit_20261215_questionBank__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 800,
+    "verifiedCount": 800,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_electro_redox_audit_20261215_testPapers",
+    "archiveFilename": "backup_electro_redox_audit_20261215_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 63,
+    "verifiedCount": 63,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_math_duplicate_cleanup_20261217",
+    "archiveFilename": "backup_math_duplicate_cleanup_20261217__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 30,
+    "verifiedCount": 30,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_math_jee_main_complete_audit_20261205_questions",
+    "archiveFilename": "backup_math_jee_main_complete_audit_20261205_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 5120,
+    "verifiedCount": 5120,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_math_jee_main_complete_audit_20261205_testPapers",
+    "archiveFilename": "backup_math_jee_main_complete_audit_20261205_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 23,
+    "verifiedCount": 23,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_math_master_20261215_questionBank",
+    "archiveFilename": "backup_math_master_20261215_questionBank__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 6797,
+    "verifiedCount": 6797,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_math_master_20261215_testPapers",
+    "archiveFilename": "backup_math_master_20261215_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 385,
+    "verifiedCount": 385,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_math_pyq_2diff_20261206_questions",
+    "archiveFilename": "backup_math_pyq_2diff_20261206_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 6317,
+    "verifiedCount": 6317,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_math_scientific_audit_20261217",
+    "archiveFilename": "backup_math_scientific_audit_20261217__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 7,
+    "verifiedCount": 7,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_neural_test3_20261213",
+    "archiveFilename": "backup_neural_test3_20261213__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_p0_answer_repair_20261216_questionBank",
+    "archiveFilename": "backup_p0_answer_repair_20261216_questionBank__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 5,
+    "verifiedCount": 5,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_photosynthesis_test3_20261213",
+    "archiveFilename": "backup_photosynthesis_test3_20261213__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_phys_master_20261215_questionBank",
+    "archiveFilename": "backup_phys_master_20261215_questionBank__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 15915,
+    "verifiedCount": 15915,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_phys_master_20261215_testPapers",
+    "archiveFilename": "backup_phys_master_20261215_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1593,
+    "verifiedCount": 1593,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_physics_duplicate_cleanup_20261217",
+    "archiveFilename": "backup_physics_duplicate_cleanup_20261217__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 100,
+    "verifiedCount": 100,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_physics_neet_jee_complete_audit_20261205_questions",
+    "archiveFilename": "backup_physics_neet_jee_complete_audit_20261205_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 15064,
+    "verifiedCount": 15064,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_physics_neet_jee_complete_audit_20261205_testPapers",
+    "archiveFilename": "backup_physics_neet_jee_complete_audit_20261205_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 5,
+    "verifiedCount": 5,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_physics_scientific_audit_20261217",
+    "archiveFilename": "backup_physics_scientific_audit_20261217__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 41,
+    "verifiedCount": 41,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_physics_user_replacements_20261217",
+    "archiveFilename": "backup_physics_user_replacements_20261217__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 27,
+    "verifiedCount": 27,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pollCompletions_pre_score_tracking_20261130",
+    "archiveFilename": "backup_pollCompletions_pre_score_tracking_20261130__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 47,
+    "verifiedCount": 47,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_atomic_structure_audit_20261202_questions",
+    "archiveFilename": "backup_pre_atomic_structure_audit_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 508,
+    "verifiedCount": 508,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_atomic_structure_dup_delete_20261202_questions",
+    "archiveFilename": "backup_pre_atomic_structure_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 3,
+    "verifiedCount": 3,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_atomic_structure_dup_replace_20261202_testPapers",
+    "archiveFilename": "backup_pre_atomic_structure_dup_replace_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 7,
+    "verifiedCount": 7,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_chem_kinetics_20261202_questions",
+    "archiveFilename": "backup_pre_audit_chem_kinetics_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 959,
+    "verifiedCount": 959,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_coord_compounds_20261202_questions",
+    "archiveFilename": "backup_pre_audit_coord_compounds_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 802,
+    "verifiedCount": 802,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_df_block_20261202_questions",
+    "archiveFilename": "backup_pre_audit_df_block_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 985,
+    "verifiedCount": 985,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_gravitation_20261117_questions",
+    "archiveFilename": "backup_pre_audit_gravitation_20261117_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 180,
+    "verifiedCount": 180,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_gravitation_20261117_testPapers",
+    "archiveFilename": "backup_pre_audit_gravitation_20261117_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 4,
+    "verifiedCount": 4,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_ktg_20261117_questions",
+    "archiveFilename": "backup_pre_audit_ktg_20261117_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 283,
+    "verifiedCount": 283,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_ktg_20261117_testPapers",
+    "archiveFilename": "backup_pre_audit_ktg_20261117_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 40,
+    "verifiedCount": 40,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_lom_20261116_questions",
+    "archiveFilename": "backup_pre_audit_lom_20261116_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 315,
+    "verifiedCount": 315,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_lom_20261116_testPapers",
+    "archiveFilename": "backup_pre_audit_lom_20261116_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 7,
+    "verifiedCount": 7,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_motion_straight_line_20261116_questions",
+    "archiveFilename": "backup_pre_audit_motion_straight_line_20261116_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 270,
+    "verifiedCount": 270,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_motion_straight_line_20261116_testPapers",
+    "archiveFilename": "backup_pre_audit_motion_straight_line_20261116_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 6,
+    "verifiedCount": 6,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_1_11_2_11_20261202_questions",
+    "archiveFilename": "backup_pre_audit_neet_mock_1_11_2_11_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 333,
+    "verifiedCount": 333,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_1_11_2_11_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_mock_1_11_2_11_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 2,
+    "verifiedCount": 2,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_1_12_20261202_questions",
+    "archiveFilename": "backup_pre_audit_neet_mock_1_12_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 160,
+    "verifiedCount": 160,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_1_12_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_mock_1_12_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_1_20261201_questions",
+    "archiveFilename": "backup_pre_audit_neet_mock_1_20261201_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 169,
+    "verifiedCount": 169,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_1_20261201_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_mock_1_20261201_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_2_12_20261202_questions",
+    "archiveFilename": "backup_pre_audit_neet_mock_2_12_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 156,
+    "verifiedCount": 156,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_2_12_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_mock_2_12_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_2_20261202_questions",
+    "archiveFilename": "backup_pre_audit_neet_mock_2_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 157,
+    "verifiedCount": 157,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_2_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_mock_2_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_3_11_4_11_20261202_questions",
+    "archiveFilename": "backup_pre_audit_neet_mock_3_11_4_11_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 360,
+    "verifiedCount": 360,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_3_11_4_11_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_mock_3_11_4_11_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 2,
+    "verifiedCount": 2,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_3_12_20261202_questions",
+    "archiveFilename": "backup_pre_audit_neet_mock_3_12_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 180,
+    "verifiedCount": 180,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_3_12_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_mock_3_12_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_3_4_20261202_questions",
+    "archiveFilename": "backup_pre_audit_neet_mock_3_4_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 335,
+    "verifiedCount": 335,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_3_4_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_mock_3_4_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 2,
+    "verifiedCount": 2,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_4_12_20261202_questions",
+    "archiveFilename": "backup_pre_audit_neet_mock_4_12_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 180,
+    "verifiedCount": 180,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_4_12_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_mock_4_12_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_5_11_20261202_questions",
+    "archiveFilename": "backup_pre_audit_neet_mock_5_11_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 180,
+    "verifiedCount": 180,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_5_11_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_mock_5_11_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_5_12_20261202_questions",
+    "archiveFilename": "backup_pre_audit_neet_mock_5_12_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 180,
+    "verifiedCount": 180,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_5_12_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_mock_5_12_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_5_6_20261202_questions",
+    "archiveFilename": "backup_pre_audit_neet_mock_5_6_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 332,
+    "verifiedCount": 332,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_5_6_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_mock_5_6_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 2,
+    "verifiedCount": 2,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_7_8_20261202_questions",
+    "archiveFilename": "backup_pre_audit_neet_mock_7_8_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 360,
+    "verifiedCount": 360,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_7_8_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_mock_7_8_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 2,
+    "verifiedCount": 2,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_9_10_20261202_questions",
+    "archiveFilename": "backup_pre_audit_neet_mock_9_10_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 360,
+    "verifiedCount": 360,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_9_10_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_mock_9_10_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 2,
+    "verifiedCount": 2,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_10_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_part_10_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_1_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_part_1_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_2_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_part_2_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_3_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_part_3_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_4_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_part_4_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_5_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_part_5_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_6_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_part_6_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_7_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_part_7_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_8_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_part_8_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_9_20261202_testPapers",
+    "archiveFilename": "backup_pre_audit_neet_part_9_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_oscillations_20261117_questions",
+    "archiveFilename": "backup_pre_audit_oscillations_20261117_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 291,
+    "verifiedCount": 291,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_oscillations_20261117_testPapers",
+    "archiveFilename": "backup_pre_audit_oscillations_20261117_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 37,
+    "verifiedCount": 37,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_redox_electrochem_20261202_questions",
+    "archiveFilename": "backup_pre_audit_redox_electrochem_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1064,
+    "verifiedCount": 1064,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_rotational_motion_20261117_questions",
+    "archiveFilename": "backup_pre_audit_rotational_motion_20261117_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 270,
+    "verifiedCount": 270,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_rotational_motion_20261117_testPapers",
+    "archiveFilename": "backup_pre_audit_rotational_motion_20261117_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 6,
+    "verifiedCount": 6,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_solids_20261117_questions",
+    "archiveFilename": "backup_pre_audit_solids_20261117_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 225,
+    "verifiedCount": 225,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_solids_20261117_testPapers",
+    "archiveFilename": "backup_pre_audit_solids_20261117_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 5,
+    "verifiedCount": 5,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_thermo_20261117_questions",
+    "archiveFilename": "backup_pre_audit_thermo_20261117_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 180,
+    "verifiedCount": 180,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_thermo_20261117_testPapers",
+    "archiveFilename": "backup_pre_audit_thermo_20261117_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 4,
+    "verifiedCount": 4,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_wep_20261116_questions",
+    "archiveFilename": "backup_pre_audit_wep_20261116_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 315,
+    "verifiedCount": 315,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_audit_wep_20261116_testPapers",
+    "archiveFilename": "backup_pre_audit_wep_20261116_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 7,
+    "verifiedCount": 7,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_basic_concepts_audit_20261202_questions",
+    "archiveFilename": "backup_pre_basic_concepts_audit_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 519,
+    "verifiedCount": 519,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_basic_concepts_dup_delete_20261202_questions",
+    "archiveFilename": "backup_pre_basic_concepts_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 2,
+    "verifiedCount": 2,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_basic_concepts_dup_delete_20261202_testPapers",
+    "archiveFilename": "backup_pre_basic_concepts_dup_delete_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 3,
+    "verifiedCount": 3,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_biomolecules_audit_repair_20261202_questions",
+    "archiveFilename": "backup_pre_biomolecules_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 516,
+    "verifiedCount": 516,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_biomolecules_audit_repair_20261202_test_mappings",
+    "archiveFilename": "backup_pre_biomolecules_audit_repair_20261202_test_mappings__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 18,
+    "verifiedCount": 18,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_biomolecules_dup_delete_20261202_questions",
+    "archiveFilename": "backup_pre_biomolecules_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 9,
+    "verifiedCount": 9,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_chem_bonding_audit_20261202_questions",
+    "archiveFilename": "backup_pre_chem_bonding_audit_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 509,
+    "verifiedCount": 509,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_chem_bonding_dup_delete_20261202_questions",
+    "archiveFilename": "backup_pre_chem_bonding_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 2,
+    "verifiedCount": 2,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_chem_bonding_dup_delete_20261202_testPapers",
+    "archiveFilename": "backup_pre_chem_bonding_dup_delete_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 2,
+    "verifiedCount": 2,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_chemical_thermodynamics_audit_20261202_questions",
+    "archiveFilename": "backup_pre_chemical_thermodynamics_audit_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 478,
+    "verifiedCount": 478,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_chemical_thermodynamics_dup_delete_20261202_questions",
+    "archiveFilename": "backup_pre_chemical_thermodynamics_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_chemical_thermodynamics_dup_replace_20261202_testPapers",
+    "archiveFilename": "backup_pre_chemical_thermodynamics_dup_replace_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_controlled_repair_20261203_questionBank",
+    "archiveFilename": "backup_pre_controlled_repair_20261203_questionBank__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 107,
+    "verifiedCount": 107,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_controlled_repair_20261203_testPapers",
+    "archiveFilename": "backup_pre_controlled_repair_20261203_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 69,
+    "verifiedCount": 69,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_global_neet_audit_20261202_testPapers",
+    "archiveFilename": "backup_pre_global_neet_audit_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 234,
+    "verifiedCount": 234,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_hydrocarbons_audit_repair_20261202_questions",
+    "archiveFilename": "backup_pre_hydrocarbons_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 479,
+    "verifiedCount": 479,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_hydrocarbons_audit_repair_20261203_questions",
+    "archiveFilename": "backup_pre_hydrocarbons_audit_repair_20261203_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 480,
+    "verifiedCount": 480,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_hydrocarbons_dup_delete_20261202_questions",
+    "archiveFilename": "backup_pre_hydrocarbons_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_hydrocarbons_dup_replace_20261202_testPapers",
+    "archiveFilename": "backup_pre_hydrocarbons_dup_replace_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 2,
+    "verifiedCount": 2,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_jee_mains_21_question_replacement_20261202_questions",
+    "archiveFilename": "backup_pre_jee_mains_21_question_replacement_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 18,
+    "verifiedCount": 18,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_jee_mains_21_question_replacement_20261202_testPapers",
+    "archiveFilename": "backup_pre_jee_mains_21_question_replacement_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 16,
+    "verifiedCount": 16,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_jee_mains_52_repair_20261202_questions",
+    "archiveFilename": "backup_pre_jee_mains_52_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 20,
+    "verifiedCount": 20,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_jee_mains_52_stage2_formatting_20261202_questions",
+    "archiveFilename": "backup_pre_jee_mains_52_stage2_formatting_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 53,
+    "verifiedCount": 53,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_jee_mains_52_stage2_repair_20261202_testPapers",
+    "archiveFilename": "backup_pre_jee_mains_52_stage2_repair_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 52,
+    "verifiedCount": 52,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_jee_mains_warning_targeted_repair_20261202_questions",
+    "archiveFilename": "backup_pre_jee_mains_warning_targeted_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 18,
+    "verifiedCount": 18,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_jee_subjectwise_repair_20261203_questionBank",
+    "archiveFilename": "backup_pre_jee_subjectwise_repair_20261203_questionBank__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 445,
+    "verifiedCount": 445,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_jee_subjectwise_repair_20261203_testPapers",
+    "archiveFilename": "backup_pre_jee_subjectwise_repair_20261203_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 36,
+    "verifiedCount": 36,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_live_neet_52_stage2_repair_20261202_testPapers",
+    "archiveFilename": "backup_pre_live_neet_52_stage2_repair_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 2,
+    "verifiedCount": 2,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_live_neet_52_stage3_repair_20261202_testPapers",
+    "archiveFilename": "backup_pre_live_neet_52_stage3_repair_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 7,
+    "verifiedCount": 7,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_neet_physics_4_chapter_audit_20261204_questions",
+    "archiveFilename": "backup_pre_neet_physics_4_chapter_audit_20261204_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 2330,
+    "verifiedCount": 2330,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_neet_physics_4_chapter_audit_20261204_testPapers",
+    "archiveFilename": "backup_pre_neet_physics_4_chapter_audit_20261204_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 21,
+    "verifiedCount": 21,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_neet_physics_9_chapter_audit_20261204_questions",
+    "archiveFilename": "backup_pre_neet_physics_9_chapter_audit_20261204_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 6412,
+    "verifiedCount": 6412,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_neet_physics_9_chapter_audit_20261204_testPapers",
+    "archiveFilename": "backup_pre_neet_physics_9_chapter_audit_20261204_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 22,
+    "verifiedCount": 22,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_neet_subtopic_45_repair_20261203_qb_letters",
+    "archiveFilename": "backup_pre_neet_subtopic_45_repair_20261203_qb_letters__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 126,
+    "verifiedCount": 126,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_neet_subtopic_45_repair_20261203_questionBank",
+    "archiveFilename": "backup_pre_neet_subtopic_45_repair_20261203_questionBank__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 90,
+    "verifiedCount": 90,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_neet_subtopic_45_repair_20261203_testPapers",
+    "archiveFilename": "backup_pre_neet_subtopic_45_repair_20261203_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1220,
+    "verifiedCount": 1220,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_nitrogen_audit_repair_20261202_questions",
+    "archiveFilename": "backup_pre_nitrogen_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 401,
+    "verifiedCount": 401,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_nitrogen_audit_repair_20261202_test_mappings",
+    "archiveFilename": "backup_pre_nitrogen_audit_repair_20261202_test_mappings__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 19,
+    "verifiedCount": 19,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_nitrogen_dup_delete_20261202_questions",
+    "archiveFilename": "backup_pre_nitrogen_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 3,
+    "verifiedCount": 3,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_organic_halogen_compounds_audit_repair_20261202_questions",
+    "archiveFilename": "backup_pre_organic_halogen_compounds_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 435,
+    "verifiedCount": 435,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_organic_oxygen_compounds_audit_repair_20261202_questions",
+    "archiveFilename": "backup_pre_organic_oxygen_compounds_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 571,
+    "verifiedCount": 571,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_organic_reaction_mechanism_audit_repair_20261202_questions",
+    "archiveFilename": "backup_pre_organic_reaction_mechanism_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 481,
+    "verifiedCount": 481,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_organic_reaction_mechanism_audit_repair_20261202_test_mappings",
+    "archiveFilename": "backup_pre_organic_reaction_mechanism_audit_repair_20261202_test_mappings__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 36,
+    "verifiedCount": 36,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_organic_reaction_mechanism_dup_delete_20261202_questions",
+    "archiveFilename": "backup_pre_organic_reaction_mechanism_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 398,
+    "verifiedCount": 398,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_pblock_audit_repair_20261203_questions",
+    "archiveFilename": "backup_pre_pblock_audit_repair_20261203_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 745,
+    "verifiedCount": 745,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_pblock_audit_repair_20261203_test_mappings",
+    "archiveFilename": "backup_pre_pblock_audit_repair_20261203_test_mappings__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 6,
+    "verifiedCount": 6,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_pblock_dup_delete_20261203_questions",
+    "archiveFilename": "backup_pre_pblock_dup_delete_20261203_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 49,
+    "verifiedCount": 49,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_physics_audit_repair_20261204_questions",
+    "archiveFilename": "backup_pre_physics_audit_repair_20261204_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 7002,
+    "verifiedCount": 7002,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_physics_audit_repair_20261204_testPapers",
+    "archiveFilename": "backup_pre_physics_audit_repair_20261204_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 10,
+    "verifiedCount": 10,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_plant_kingdom_audit_repair_20261203_questions",
+    "archiveFilename": "backup_pre_plant_kingdom_audit_repair_20261203_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1416,
+    "verifiedCount": 1416,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_plant_kingdom_audit_repair_20261203_testPapers",
+    "archiveFilename": "backup_pre_plant_kingdom_audit_repair_20261203_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 13,
+    "verifiedCount": 13,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_practical_chemistry_audit_repair_20261202_questions",
+    "archiveFilename": "backup_pre_practical_chemistry_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 323,
+    "verifiedCount": 323,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_practical_chemistry_audit_repair_20261202_test_mappings",
+    "archiveFilename": "backup_pre_practical_chemistry_audit_repair_20261202_test_mappings__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 4,
+    "verifiedCount": 4,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_practical_chemistry_dup_delete_20261202_questions",
+    "archiveFilename": "backup_pre_practical_chemistry_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_solutions_audit_repair_20261202_questions",
+    "archiveFilename": "backup_pre_solutions_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 770,
+    "verifiedCount": 770,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_solutions_dup_delete_20261202_questions",
+    "archiveFilename": "backup_pre_solutions_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 48,
+    "verifiedCount": 48,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_solutions_dup_replace_20261202_testPapers",
+    "archiveFilename": "backup_pre_solutions_dup_replace_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_stage2_live_52_20261202_testPapers",
+    "archiveFilename": "backup_pre_stage2_live_52_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 52,
+    "verifiedCount": 52,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_subtopic_audit_repair_20261203_testPapers",
+    "archiveFilename": "backup_pre_subtopic_audit_repair_20261203_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1854,
+    "verifiedCount": 1854,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_pre_tlw_insert_20261202_metadata",
+    "archiveFilename": "backup_pre_tlw_insert_20261202_metadata__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 1,
+    "verifiedCount": 1,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_quality_latex_repair_20261216_questionBank",
+    "archiveFilename": "backup_quality_latex_repair_20261216_questionBank__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 7,
+    "verifiedCount": 7,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_reactive_intermediates_20261217_questionBank",
+    "archiveFilename": "backup_reactive_intermediates_20261217_questionBank__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 101,
+    "verifiedCount": 101,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_testPapers_20261215",
+    "archiveFilename": "backup_testPapers_20261215__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 26,
+    "verifiedCount": 26,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_zoo_master_20261215_questionBank",
+    "archiveFilename": "backup_zoo_master_20261215_questionBank__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 7250,
+    "verifiedCount": 7250,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_zoo_master_20261215_testPapers",
+    "archiveFilename": "backup_zoo_master_20261215_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 187,
+    "verifiedCount": 187,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_zoology_duplicate_cleanup_20261217",
+    "archiveFilename": "backup_zoology_duplicate_cleanup_20261217__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 433,
+    "verifiedCount": 433,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_zoology_neet_complete_audit_20261205_questions",
+    "archiveFilename": "backup_zoology_neet_complete_audit_20261205_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 9341,
+    "verifiedCount": 9341,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_zoology_neet_complete_audit_20261205_testPapers",
+    "archiveFilename": "backup_zoology_neet_complete_audit_20261205_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 144,
+    "verifiedCount": 144,
+    "status": "VERIFIED"
+  },
+  {
+    "collection": "backup_zoology_scientific_audit_20261217",
+    "archiveFilename": "backup_zoology_scientific_audit_20261217__2026-12-18T02-11-37-837Z.ejson.gz",
+    "shaMatch": true,
+    "countMatch": true,
+    "sourceCount": 7,
+    "verifiedCount": 7,
+    "status": "VERIFIED"
+  }
+]

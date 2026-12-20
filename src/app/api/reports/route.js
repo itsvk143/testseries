@@ -5,12 +5,19 @@ import {
     generateReportId,
     validateCategories
 } from '@/lib/questionReportModel';
+import { checkRateLimit, getClientIp } from '@/lib/security';
+import { normalizeCanonicalDifficulty } from '@/lib/difficulty';
 
 export async function POST(request) {
     try {
         const session = await auth();
         if (!session?.user?.email) {
             return Response.json({ error: 'Authentication required to report questions.' }, { status: 401 });
+        }
+
+        const rl = checkRateLimit(`reports:${session.user.email.toLowerCase()}:${getClientIp(request)}`, { maxRequests: 20, windowMs: 60_000 });
+        if (!rl.allowed) {
+            return Response.json({ error: 'Too many reports submitted. Please wait a minute.' }, { status: 429 });
         }
 
         const studentEmail = session.user.email.toLowerCase();
@@ -73,7 +80,7 @@ export async function POST(request) {
                         correctOption: qDoc.correctOption || cleanSnapshot.correctOption || '',
                         correctAnswer: qDoc.correctAnswer !== undefined ? qDoc.correctAnswer : cleanSnapshot.correctAnswer,
                         explanation: qDoc.explanation || cleanSnapshot.explanation || '',
-                        difficulty: qDoc.difficulty || cleanSnapshot.difficulty || 'Medium',
+                        difficulty: normalizeCanonicalDifficulty(qDoc.difficulty ?? cleanSnapshot.difficulty, { fallback: null }),
                         type: qDoc.type || qDoc.questionType || cleanSnapshot.type || 'MCQ'
                     };
                 }
@@ -90,7 +97,7 @@ export async function POST(request) {
                 question: cleanSnapshot.question || '',
                 image: cleanSnapshot.image || '',
                 options: cleanSnapshot.options || [],
-                difficulty: cleanSnapshot.difficulty || 'Medium',
+                difficulty: normalizeCanonicalDifficulty(cleanSnapshot.difficulty, { fallback: null }),
                 type: cleanSnapshot.type || 'MCQ'
             };
         }

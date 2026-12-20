@@ -1,0 +1,14 @@
+{
+  "Easy -> Moderate": 6006,
+  "Moderate -> Difficult": 4618,
+  "Difficult -> Moderate": 11740,
+  "Easy -> Difficult": 1264,
+  "Moderate -> Easy": 1490,
+  "Difficult -> Very Difficult": 1943,
+  "Moderate -> Very Difficult": 1127,
+  "Easy -> Very Difficult": 421,
+  "Difficult -> Easy": 371,
+  "Difficult -> Extremely Difficult": 436,
+  "Moderate -> Extremely Difficult": 137,
+  "Easy -> Extremely Difficult": 58
+}

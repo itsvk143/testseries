@@ -1,5 +1,6 @@
 import clientPromise from '@/lib/mongodb';
 import { normalizeToCanonicalExam, getCanonicalExamDisplay } from '@/lib/authorization';
+import { buildExactEmailRegex } from '@/lib/security';
 
 export async function POST(request) {
     try {
@@ -27,7 +28,7 @@ export async function POST(request) {
 
         // Use findOneAndUpdate to atomically update or insert the user coming from teachingcommunity.in
         const result = await db.collection('users').findOneAndUpdate(
-            { email: { $regex: new RegExp(`^${userEmail}$`, 'i') } },
+            { email: buildExactEmailRegex(userEmail) },
             {
                 $set: {
                     name,

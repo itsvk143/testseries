@@ -1,0 +1,27 @@
+{
+  "Physics": {
+    "checkedQuestions": 500,
+    "diagramCount": 11,
+    "diagramFirstInvariant": "PASS"
+  },
+  "Chemistry": {
+    "checkedQuestions": 500,
+    "diagramCount": 0,
+    "diagramFirstInvariant": "PASS"
+  },
+  "Botany": {
+    "checkedQuestions": 500,
+    "diagramCount": 0,
+    "diagramFirstInvariant": "PASS"
+  },
+  "Zoology": {
+    "checkedQuestions": 500,
+    "diagramCount": 0,
+    "diagramFirstInvariant": "PASS"
+  },
+  "Mathematics": {
+    "checkedQuestions": 500,
+    "diagramCount": 0,
+    "diagramFirstInvariant": "PASS"
+  }
+}

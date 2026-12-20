@@ -1,0 +1,1472 @@
+[
+  {
+    "collection": "backup_before_delete_chem_kinetics_20261202",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/phase10_generate_deletion_reports.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/phase1_4_validate_and_backup_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/regression_audit_phases1_to_4_and_7.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.219,
+    "archiveFilename": "backup_before_delete_chem_kinetics_20261202__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "d7320c5ed1b9499d26b63cbbd74ffe745cf07c1e1fbc46de6bf46bcc2e2a3d9e"
+  },
+  {
+    "collection": "backup_before_delete_coordination_compounds_20261202",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/phase10_generate_deletion_reports.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/phase1_4_validate_and_backup_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/regression_audit_phases1_to_4_and_7.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.058,
+    "archiveFilename": "backup_before_delete_coordination_compounds_20261202__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "e2d574609a122edb38388e95a96d3e25e230e69c4bdfaf46a7a08f44309b4fa6"
+  },
+  {
+    "collection": "backup_before_delete_df_block_20261202",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/phase10_generate_deletion_reports.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/phase1_4_validate_and_backup_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/regression_audit_phases1_to_4_and_7.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.329,
+    "archiveFilename": "backup_before_delete_df_block_20261202__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "097c89a14e0e3d246f24d4edfdcdbbab31481c15eecb9d5dec195d60fd979300"
+  },
+  {
+    "collection": "backup_before_delete_redox_electrochem_20261202",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/phase10_generate_deletion_reports.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/phase1_4_validate_and_backup_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/regression_audit_phases1_to_4_and_7.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.472,
+    "archiveFilename": "backup_before_delete_redox_electrochem_20261202__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "205fb1c61400bb1d8f36e6acaac94bf3b9f70ae6dc881dd2c310ccf6fb673b71"
+  },
+  {
+    "collection": "backup_before_delete_testPapers_20261202",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/phase10_generate_deletion_reports.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/phase5_migrate_and_delete_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/regression_audit_phases1_to_4_and_7.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/regression_generate_reports_phase10.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      }
+    ],
+    "logicalFootprintMB": 0.095,
+    "archiveFilename": "backup_before_delete_testPapers_20261202__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "6fab9e5643e43e4085b2f35321480eed660478831d8e29f96782451e276acf0e"
+  },
+  {
+    "collection": "backup_before_regression_repair_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/regression_repair_phase9.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.021,
+    "archiveFilename": "backup_before_regression_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "0687be7a14e7d3bfda2b840e3425e280f167973c04c50686734d17132abbc99f"
+  },
+  {
+    "collection": "backup_before_regression_repair_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/regression_repair_phase9.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.023,
+    "archiveFilename": "backup_before_regression_repair_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "62277c9c6563fbe33ccf52d0ef85bc50ec734e5d6f9fc2e559f04da34edfab5b"
+  },
+  {
+    "collection": "backup_pollCompletions_pre_score_tracking_20261130",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/migrate_poll_progress_scores.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/verify_poll_score_tracking.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.057,
+    "archiveFilename": "backup_pollCompletions_pre_score_tracking_20261130__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "8b50246e6ad918efa26c6a03700af0a9f994321e399db94c4fa0f3666baf1f73"
+  },
+  {
+    "collection": "backup_pre_atomic_structure_audit_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/atomic_structure_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/atomic_structure_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.628,
+    "archiveFilename": "backup_pre_atomic_structure_audit_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "8b159b0b26b38aa2dac00cb9bc4175b596f58a5d7eb7f2bbdfc2dde8176f2353"
+  },
+  {
+    "collection": "backup_pre_atomic_structure_dup_delete_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/atomic_structure_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/atomic_structure_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.024,
+    "archiveFilename": "backup_pre_atomic_structure_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "796341ad1278442aae5ab998b9de86ccb7b0b267c8f9ada673f637b89d561065"
+  },
+  {
+    "collection": "backup_pre_atomic_structure_dup_replace_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/atomic_structure_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/atomic_structure_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.036,
+    "archiveFilename": "backup_pre_atomic_structure_dup_replace_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "74e9c06176e55468ae0460f6be543bf1eeee79f348fcc30276eba39fcf4731fb"
+  },
+  {
+    "collection": "backup_pre_audit_chem_kinetics_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_chem_kinetics.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 1.235,
+    "archiveFilename": "backup_pre_audit_chem_kinetics_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "8c4ebc5024aecd3d28aa076aa3dd70124ca440d8ccf4dbe8610d53f9b091ecf7"
+  },
+  {
+    "collection": "backup_pre_audit_coord_compounds_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_coord_compounds.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.995,
+    "archiveFilename": "backup_pre_audit_coord_compounds_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "83378ad836c7191f02cb8d0c63957700fe59744d4de24687b5d7654b62d6afe4"
+  },
+  {
+    "collection": "backup_pre_audit_df_block_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_df_block.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 1.206,
+    "archiveFilename": "backup_pre_audit_df_block_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "aad17fa7c03a8953df21cbdbc104f91b4431cf17a7b4629184ac334cb7cbe019"
+  },
+  {
+    "collection": "backup_pre_audit_gravitation_20261117_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_gravitation_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.259,
+    "archiveFilename": "backup_pre_audit_gravitation_20261117_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "07684af3c23ad1c91f3997d46a17e5ae858f56abc0dd2324df64644bb063ce37"
+  },
+  {
+    "collection": "backup_pre_audit_gravitation_20261117_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_gravitation_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.043,
+    "archiveFilename": "backup_pre_audit_gravitation_20261117_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "e18247316de1eaf3262008dc24801c461bcca979c53b5ee3f6e1ba20c1fb0dce"
+  },
+  {
+    "collection": "backup_pre_audit_ktg_20261117_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_ktg_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.338,
+    "archiveFilename": "backup_pre_audit_ktg_20261117_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "de3a84ee6f7ddb8cc7607c6a50f121167683fc214aaeba2c7d3cb7b1c9d124cd"
+  },
+  {
+    "collection": "backup_pre_audit_ktg_20261117_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_ktg_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.098,
+    "archiveFilename": "backup_pre_audit_ktg_20261117_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "1798668a247187b495eb0cac1fee11e31ac572700649c0eec5f3d2f568be5e5c"
+  },
+  {
+    "collection": "backup_pre_audit_lom_20261116_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_lom_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.401,
+    "archiveFilename": "backup_pre_audit_lom_20261116_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "430bbcda96c69a794d51731ebf80ed3f6a9cd98bf70411b8b380e31de5b5899a"
+  },
+  {
+    "collection": "backup_pre_audit_lom_20261116_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_lom_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.048,
+    "archiveFilename": "backup_pre_audit_lom_20261116_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "daf3902577e6822e3d9c7b5370baa72fcc078798b0e22146054d66429d489088"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_1_11_2_11_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_1_11_2_11.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.041,
+    "archiveFilename": "backup_pre_audit_neet_mock_1_11_2_11_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "73c233d99edee2c1d534bda6f3dc2d8366a6c2719091027bee0a15c0f95039e7"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_1_12_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_1_12.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.038,
+    "archiveFilename": "backup_pre_audit_neet_mock_1_12_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "182670b4faeb60bd3fe22a52c368d83cf38b759e4408ba0084f60094d042af71"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_1_20261201_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_1.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.038,
+    "archiveFilename": "backup_pre_audit_neet_mock_1_20261201_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "36c74bee136e2747876675bb5e0aa6df5a26b83066ce7ba4a5c915f416af80ac"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_2_12_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_2_12.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.038,
+    "archiveFilename": "backup_pre_audit_neet_mock_2_12_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "b5d42af2e03bebd646ca8d7b163e4c18b13e7802e06c9bc03dcaccf53f942df5"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_2_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_2.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.038,
+    "archiveFilename": "backup_pre_audit_neet_mock_2_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "6ed86c199c248285129f7191ef285be91ee8f4f4952b8d9de2689a6705b304c3"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_3_11_4_11_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_3_11_4_11.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.041,
+    "archiveFilename": "backup_pre_audit_neet_mock_3_11_4_11_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "4c4d9b1b5a7b2c01dd3d42c4abb395e38dd43cf7eef22ed65107d75b9ee710bc"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_3_4_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_3_4.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.041,
+    "archiveFilename": "backup_pre_audit_neet_mock_3_4_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "88ed8b3f7089e3d9fdc3575c0efff2a3e36b405d5539ffedd2ada98eab1ddcf3"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_4_12_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_4_12.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.038,
+    "archiveFilename": "backup_pre_audit_neet_mock_4_12_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "26e73edc0ca0d00825fbf8f9e559646926557908b80d48725b44b6901c4f4359"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_5_12_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_5_12.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.038,
+    "archiveFilename": "backup_pre_audit_neet_mock_5_12_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "a110463bf2f22ba959ef24e585dfc4db43a950e3789c4262dc95b810f7c79aca"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_5_6_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_5_6.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.041,
+    "archiveFilename": "backup_pre_audit_neet_mock_5_6_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "7ad3f037139991a632f6f82e32a872970990db2912176307214bf874e147903f"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_7_8_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_7_8.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.041,
+    "archiveFilename": "backup_pre_audit_neet_mock_7_8_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "4956be8f12eced02590aea3c8f1afa08bb7aa4f41ec30f105823960e31db9937"
+  },
+  {
+    "collection": "backup_pre_audit_neet_mock_9_10_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_mock_9_10.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.041,
+    "archiveFilename": "backup_pre_audit_neet_mock_9_10_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "947121c2a3deb445b85aba0238b8ea7e72b3df727b50cd974756990fe75b3949"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_10_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_10.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.038,
+    "archiveFilename": "backup_pre_audit_neet_part_10_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "0ef897a408d350cb573f96477acd9b8284fe9b8e5ad70023f153b09831f8241c"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_1_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_1.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.039,
+    "archiveFilename": "backup_pre_audit_neet_part_1_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "efb363170159076d6ec0c0f504bafd64bd271ca475de26ebd7fb5b1a1b183fb1"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_2_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_2.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.039,
+    "archiveFilename": "backup_pre_audit_neet_part_2_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "7b4be7d3990e0867eaca31663d5cb05d295357d1335a06c0b201ce4f63f1dc5f"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_3_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_3.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.038,
+    "archiveFilename": "backup_pre_audit_neet_part_3_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "d2d552e383cc8a824dd8d29b811d971ddde10908a33903d07172549e4aca27bd"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_4_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_4.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.038,
+    "archiveFilename": "backup_pre_audit_neet_part_4_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "bec1dd899788f6b2e9045ab03ced436163ac62c1dbce87480e8ff4227efcceb3"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_5_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_5.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.038,
+    "archiveFilename": "backup_pre_audit_neet_part_5_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "05a449aa3cf3f9aa8881a24dd85b0e224a143b323ffbf28188fbccc1e479853a"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_6_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_6.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.039,
+    "archiveFilename": "backup_pre_audit_neet_part_6_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "56fcbe6ecd98590fefd16cb2c5b66311c2e9f2fbd337b5f84c49e787b9c74eca"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_7_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_7.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.039,
+    "archiveFilename": "backup_pre_audit_neet_part_7_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "e13abab3b596192b15b1361d09db5406faa2769e260b1582f26ddac101b2804e"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_8_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_8.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.039,
+    "archiveFilename": "backup_pre_audit_neet_part_8_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "db203195c64263fb916b7c84eebbda65579f0e9749e864fb301910536e453a56"
+  },
+  {
+    "collection": "backup_pre_audit_neet_part_9_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_neet_part_9.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.039,
+    "archiveFilename": "backup_pre_audit_neet_part_9_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "45e8092b7b6d06b36b2db805a121d274ce6d0b95833c138521ed67e1b76d738d"
+  },
+  {
+    "collection": "backup_pre_audit_oscillations_20261117_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_oscillations_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.421,
+    "archiveFilename": "backup_pre_audit_oscillations_20261117_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "cf3994163506ebaf5631721f26deb6025d76bbf148143c3e60a4b2fefc76c35a"
+  },
+  {
+    "collection": "backup_pre_audit_oscillations_20261117_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_oscillations_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.087,
+    "archiveFilename": "backup_pre_audit_oscillations_20261117_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "f85a4ca2fb08d0f090363e6d8b7008d017967f277dae0f2bdb22e1bfc07bc8b7"
+  },
+  {
+    "collection": "backup_pre_audit_redox_electrochem_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/audit_fix_redox_electrochem.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 1.407,
+    "archiveFilename": "backup_pre_audit_redox_electrochem_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "3e62c0b815852346ee0e036c8083c833992476f35107e4200577622e8095b281"
+  },
+  {
+    "collection": "backup_pre_audit_solids_20261117_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_solids_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.371,
+    "archiveFilename": "backup_pre_audit_solids_20261117_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "1e539762c8e1ef2496d7331373e212d94fba50c2beaaebf547620dfebe370aa6"
+  },
+  {
+    "collection": "backup_pre_audit_solids_20261117_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_solids_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.046,
+    "archiveFilename": "backup_pre_audit_solids_20261117_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "eacf5222b64cf5c68739db6dd21895465643715503540444c00b8ef55f29e7dd"
+  },
+  {
+    "collection": "backup_pre_audit_thermo_20261117_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_thermo_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.257,
+    "archiveFilename": "backup_pre_audit_thermo_20261117_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "bd239b86f66670de41ae329ebf122ae5bf78ec4a44380638eedb318d64de506c"
+  },
+  {
+    "collection": "backup_pre_audit_thermo_20261117_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_thermo_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.043,
+    "archiveFilename": "backup_pre_audit_thermo_20261117_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "311af4d677439b2b0aff7318f29d8df196644e10bb6a1bf93db7c5473e1aa45f"
+  },
+  {
+    "collection": "backup_pre_audit_wep_20261116_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_wep_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.383,
+    "archiveFilename": "backup_pre_audit_wep_20261116_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "7b69ecdf150b2add7eb62dfe520d8381cdf0a9f11c96b49089d4980821dcfe1f"
+  },
+  {
+    "collection": "backup_pre_audit_wep_20261116_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/backup_wep_pre_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.049,
+    "archiveFilename": "backup_pre_audit_wep_20261116_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "90ffb793d8480ecbdbf13fd25406824a181f8ada467b65937c19d80967301084"
+  },
+  {
+    "collection": "backup_pre_basic_concepts_audit_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/basic_concepts_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/basic_concepts_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.691,
+    "archiveFilename": "backup_pre_basic_concepts_audit_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "bc6bc88802dfe353c70c65200dbb7e585dc01faac17a19011a432478b1d8fa72"
+  },
+  {
+    "collection": "backup_pre_basic_concepts_dup_delete_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/basic_concepts_step4_replace_and_delete_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/basic_concepts_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.023,
+    "archiveFilename": "backup_pre_basic_concepts_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "a04038d2bfba2de6ab43b5678aec3d9af7c268715976e456de0b14ffcd1eef26"
+  },
+  {
+    "collection": "backup_pre_basic_concepts_dup_delete_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/basic_concepts_step4_replace_and_delete_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/basic_concepts_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.027,
+    "archiveFilename": "backup_pre_basic_concepts_dup_delete_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "82612c3f691e3e327c010275c04db41e029b552d6138abf399bc276ec25bcc42"
+  },
+  {
+    "collection": "backup_pre_biomolecules_audit_repair_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/biomolecules_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/biomolecules_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.778,
+    "archiveFilename": "backup_pre_biomolecules_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "af8d24a80d7d90605c6d91934e3b3e5dcf3f13946dc4fad4b844e993cb48b3a8"
+  },
+  {
+    "collection": "backup_pre_biomolecules_audit_repair_20261202_test_mappings",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/biomolecules_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/biomolecules_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.073,
+    "archiveFilename": "backup_pre_biomolecules_audit_repair_20261202_test_mappings__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "6cd9af41f418a92ebcb1cf0be9b278f0ec8a5dae9e11ecb5a1f3e7df1f18057d"
+  },
+  {
+    "collection": "backup_pre_biomolecules_dup_delete_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/biomolecules_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/biomolecules_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.05,
+    "archiveFilename": "backup_pre_biomolecules_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "fcce2aedbc99a54d25c4264661541c727cb886cb94df0079a00595996ca023a6"
+  },
+  {
+    "collection": "backup_pre_chem_bonding_audit_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/chem_bonding_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/chem_bonding_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.691,
+    "archiveFilename": "backup_pre_chem_bonding_audit_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "285a576616a91ed9f045c64ce1362f11c5ff5b41f28bb350d00be006da76eaa7"
+  },
+  {
+    "collection": "backup_pre_chem_bonding_dup_delete_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/chem_bonding_step4_delete_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/chem_bonding_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.022,
+    "archiveFilename": "backup_pre_chem_bonding_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "66cc182846a796ee848809a30a209543988136f590a18fbbbd7aa4c6e081fa2d"
+  },
+  {
+    "collection": "backup_pre_chem_bonding_dup_delete_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/chem_bonding_step4_delete_dups.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/chem_bonding_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.026,
+    "archiveFilename": "backup_pre_chem_bonding_dup_delete_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "2fef5fd74abd80b4dd0e656617f65919a0428a9d294ea21e99f840300b4c39ce"
+  },
+  {
+    "collection": "backup_pre_chemical_thermodynamics_audit_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/thermodynamics_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/thermodynamics_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.617,
+    "archiveFilename": "backup_pre_chemical_thermodynamics_audit_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "52bd6fdd664e6785d45b9fb9e66345f4a92bbde64840031d31e774ac5a74251d"
+  },
+  {
+    "collection": "backup_pre_chemical_thermodynamics_dup_delete_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/thermodynamics_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/thermodynamics_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.037,
+    "archiveFilename": "backup_pre_chemical_thermodynamics_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "c7c88898ca6822aa363856c6599e14303963a686069c23195de67a33e75c8702"
+  },
+  {
+    "collection": "backup_pre_chemical_thermodynamics_dup_replace_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/thermodynamics_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/thermodynamics_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.023,
+    "archiveFilename": "backup_pre_chemical_thermodynamics_dup_replace_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "5649116fb5b401b893f4097f5411123163ae28e50d965eb7dd678b2ff8f1fb10"
+  },
+  {
+    "collection": "backup_pre_global_neet_audit_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/global_neet_audit_fix.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.816,
+    "archiveFilename": "backup_pre_global_neet_audit_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "cf6511037b7e03119c9cd16825226888652498506f58af1961ec2178d2f0634f"
+  },
+  {
+    "collection": "backup_pre_hydrocarbons_audit_repair_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/hydrocarbons_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/hydrocarbons_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.704,
+    "archiveFilename": "backup_pre_hydrocarbons_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "860085753b02de425176ff3972285b2dd748e42256f2565113c86ba0dc2d21aa"
+  },
+  {
+    "collection": "backup_pre_hydrocarbons_dup_delete_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/hydrocarbons_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/hydrocarbons_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.022,
+    "archiveFilename": "backup_pre_hydrocarbons_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "69018667c90336727828f445df3bfb51f8afc1852312622ee5b3b21347606747"
+  },
+  {
+    "collection": "backup_pre_hydrocarbons_dup_replace_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/hydrocarbons_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/hydrocarbons_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.028,
+    "archiveFilename": "backup_pre_hydrocarbons_dup_replace_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "c1a87eea1e0f25afb1a3f7ef86f40d1dfca1f6a9cc7b2a40e28e52d5a3ad5bdc"
+  },
+  {
+    "collection": "backup_pre_jee_mains_21_question_replacement_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/delete_safe_old_18_questions.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/jee_mains_21_generate_final_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/jee_mains_21_inspect_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/rollback_jee_mains_21_replacement.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.072,
+    "archiveFilename": "backup_pre_jee_mains_21_question_replacement_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "c761fce5c17b1b13cfb4e4696f13af3f57d1ab537c6722a3c6a9e26421cf1a3b"
+  },
+  {
+    "collection": "backup_pre_jee_mains_21_question_replacement_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/jee_mains_21_generate_final_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/jee_mains_21_inspect_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/rollback_jee_mains_21_replacement.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.043,
+    "archiveFilename": "backup_pre_jee_mains_21_question_replacement_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "d739d76cbb8eaeda8a0f82f2a834f423c56a6c3e0749421fd0dadd0d34dc6816"
+  },
+  {
+    "collection": "backup_pre_jee_mains_52_repair_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/jee_mains_52_generate_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/jee_mains_52_generate_stage2_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/jee_mains_stage3_academic_and_numerical_audit.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.056,
+    "archiveFilename": "backup_pre_jee_mains_52_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "f777c4d87d76dc57be362a8df957e4956b73da8807dfd211346c49b9bb98892b"
+  },
+  {
+    "collection": "backup_pre_jee_mains_52_stage2_formatting_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/jee_mains_52_generate_stage2_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/jee_mains_stage3_generate_reports.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/repair_jee_mains_formatting_and_llm.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.182,
+    "archiveFilename": "backup_pre_jee_mains_52_stage2_formatting_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "358b87b499f3ea0f5c3937a63f26a6e32caaeb8857473513b2b2eb1cb0cda91d"
+  },
+  {
+    "collection": "backup_pre_jee_mains_52_stage2_repair_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/jee_mains_52_generate_stage2_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/jee_mains_52_stage2_mismatch_inspection.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.111,
+    "archiveFilename": "backup_pre_jee_mains_52_stage2_repair_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "c2f47965e7dcce1f3ddb056bc176e1471482972d4a1f4a1da90b5b9185aa6a7b"
+  },
+  {
+    "collection": "backup_pre_jee_mains_warning_targeted_repair_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/jee_mains_warning_targeted_generate_reports.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/jee_mains_warning_targeted_inspect_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/jee_mains_warning_targeted_repair.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.087,
+    "archiveFilename": "backup_pre_jee_mains_warning_targeted_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "e89f2ca69a6b2bb668afded73386820498404fa1f9da09cf0d7082eeb4797c8a"
+  },
+  {
+    "collection": "backup_pre_live_neet_52_stage3_repair_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/live_neet_52_generate_stage3_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/repair_7_live_neet_tests_stage3.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.049,
+    "archiveFilename": "backup_pre_live_neet_52_stage3_repair_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "606de16fce7020afe077a08a0a64cde7278befd372823b22595117e44ca66f20"
+  },
+  {
+    "collection": "backup_pre_nitrogen_audit_repair_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/nitrogen_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/nitrogen_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.667,
+    "archiveFilename": "backup_pre_nitrogen_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "fe4c55e417ebf129432d4e4c2f6df38f0e984f768b7f60ee76f3d8674d799a07"
+  },
+  {
+    "collection": "backup_pre_nitrogen_audit_repair_20261202_test_mappings",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/nitrogen_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/nitrogen_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.067,
+    "archiveFilename": "backup_pre_nitrogen_audit_repair_20261202_test_mappings__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "396b0a555bd7bdbc6ebc00d26ad1beb95f3fdfc09c361b0178d37ee83015219a"
+  },
+  {
+    "collection": "backup_pre_nitrogen_dup_delete_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/nitrogen_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/nitrogen_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.039,
+    "archiveFilename": "backup_pre_nitrogen_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "2f211adc825f63b285bd9713322d5a8988a8f8ccbbef4bdc79b6ec272c4c6df0"
+  },
+  {
+    "collection": "backup_pre_organic_halogen_compounds_audit_repair_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/halogens_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/halogens_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.682,
+    "archiveFilename": "backup_pre_organic_halogen_compounds_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "3cdff361d12df18d26b63eb838ebe080f091a850f91f4e56632ded8701448785"
+  },
+  {
+    "collection": "backup_pre_organic_oxygen_compounds_audit_repair_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/oxygen_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/oxygen_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.89,
+    "archiveFilename": "backup_pre_organic_oxygen_compounds_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "9c698e75ed1fb5e0fcb0f112df81840d37ce9cd538c19ba8b9da1c8630179c2d"
+  },
+  {
+    "collection": "backup_pre_organic_reaction_mechanism_audit_repair_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/mechanism_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/mechanism_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.907,
+    "archiveFilename": "backup_pre_organic_reaction_mechanism_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "a25c10ccdfde834471668a4b749dfd0af96b3337e8b5dfd98b9940f5b13f7b21"
+  },
+  {
+    "collection": "backup_pre_organic_reaction_mechanism_audit_repair_20261202_test_mappings",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/mechanism_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/mechanism_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.136,
+    "archiveFilename": "backup_pre_organic_reaction_mechanism_audit_repair_20261202_test_mappings__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "3543d1b0151dfb67c0d1fdae6e01120e9a6f7f8e8b0223271e5953a67bc79040"
+  },
+  {
+    "collection": "backup_pre_organic_reaction_mechanism_dup_delete_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/mechanism_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/mechanism_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.811,
+    "archiveFilename": "backup_pre_organic_reaction_mechanism_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "adb148a05241e4984232ffac994124a4b41cd455bd2320f2afbbbf8d293dcf43"
+  },
+  {
+    "collection": "backup_pre_pblock_audit_repair_20261203_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/pblock_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/pblock_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.916,
+    "archiveFilename": "backup_pre_pblock_audit_repair_20261203_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "adaf78cbcf7be3a8e84e3e8aed3e278c17d6626b8c3158fde82833b80f7c5fe8"
+  },
+  {
+    "collection": "backup_pre_pblock_audit_repair_20261203_test_mappings",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/pblock_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/pblock_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.055,
+    "archiveFilename": "backup_pre_pblock_audit_repair_20261203_test_mappings__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "fb77e9bfa47164f519d64a399d646133a57dce96d2f6026070ab026345807353"
+  },
+  {
+    "collection": "backup_pre_pblock_dup_delete_20261203_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/pblock_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/pblock_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.093,
+    "archiveFilename": "backup_pre_pblock_dup_delete_20261203_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "61b8c2fb0c2cebaa0d72f7a8b662874148887f6fc6338f8b92325b361b375de3"
+  },
+  {
+    "collection": "backup_pre_practical_chemistry_audit_repair_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/practical_chem_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/practical_chem_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.506,
+    "archiveFilename": "backup_pre_practical_chemistry_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "22f728cc2850fa7bdcc11d4e7624296b6ae3189db9af34b372e6d954360712b3"
+  },
+  {
+    "collection": "backup_pre_practical_chemistry_audit_repair_20261202_test_mappings",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/practical_chem_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/practical_chem_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.04,
+    "archiveFilename": "backup_pre_practical_chemistry_audit_repair_20261202_test_mappings__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "9883c364a919d041b66380686496dc2878690143b044266b767cad41d9e458ba"
+  },
+  {
+    "collection": "backup_pre_practical_chemistry_dup_delete_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/practical_chem_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/practical_chem_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.036,
+    "archiveFilename": "backup_pre_practical_chemistry_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "5f7eca61071984d8955a15c31b12c609b1e386511712ebff9eb0ef8316eef26b"
+  },
+  {
+    "collection": "backup_pre_solutions_audit_repair_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/solutions_step1_discover_and_backup.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/solutions_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 1.003,
+    "archiveFilename": "backup_pre_solutions_audit_repair_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "c94b54ad29a8fbbc14c4dd2d9c33a91082cada4050166d640f7b069fc4efa573"
+  },
+  {
+    "collection": "backup_pre_solutions_dup_delete_20261202_questions",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/solutions_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/solutions_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.078,
+    "archiveFilename": "backup_pre_solutions_dup_delete_20261202_questions__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "9bd065866a7e2013ff8b95ed14fc355508cb7339e6473c6eece7e9a0ad81d4e7"
+  },
+  {
+    "collection": "backup_pre_solutions_dup_replace_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/solutions_step4_replace_and_delete_dups.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      },
+      {
+        "script": "scripts/solutions_step5_final_audit_and_report.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.026,
+    "archiveFilename": "backup_pre_solutions_dup_replace_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "77c7ece987792638df30ab3be8e7265ed3b149b080a2078b544c9248474ebd5f"
+  },
+  {
+    "collection": "backup_pre_stage2_live_52_20261202_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/repair_live_52_neet.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 0.222,
+    "archiveFilename": "backup_pre_stage2_live_52_20261202_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "baff4355b0335c3196bed4c8630f3b52fec862ffb45df496347d25f6b28c0731"
+  },
+  {
+    "collection": "backup_pre_subtopic_audit_repair_20261203_testPapers",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/subtopic_regression_verify.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/subtopic_repair_and_generate.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      }
+    ],
+    "logicalFootprintMB": 2.811,
+    "archiveFilename": "backup_pre_subtopic_audit_repair_20261203_testPapers__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "e4d8fb8e4c282a78299e7c32020f02b22ef5406a33c0beb9635979105b48d2ae"
+  },
+  {
+    "collection": "backup_pre_tlw_insert_20261202_metadata",
+    "status": "SCRIPT_DEPENDENCY_REVIEW_REQUIRED",
+    "scripts": [
+      {
+        "script": "scripts/insert_living_world_180.mjs",
+        "classification": "HISTORICAL_AUDIT_OR_MIGRATION_SCRIPT"
+      },
+      {
+        "script": "scripts/live_neet_52_generate_stage3_reports.mjs",
+        "classification": "ACTIVE_SCRIPT_REVIEW_NEEDED"
+      }
+    ],
+    "logicalFootprintMB": 0.021,
+    "archiveFilename": "backup_pre_tlw_insert_20261202_metadata__2026-12-18T02-11-37-837Z.ejson.gz",
+    "sha256": "ba247532cf1a518c07eb6779d2533a8917d46276a90ae1668df823721e76eba6"
+  }
+]

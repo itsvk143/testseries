@@ -3,6 +3,12 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import JeeChemAuditModal from './JeeChemAuditModal';
 const LatexRenderer = dynamic(() => import('../../components/LatexRenderer'), { ssr: false });
+import {
+    EXPLORER_DIFFICULTY_GROUPS,
+    getFiveLevelDifficultyKey,
+    getDifficultyBadgeMeta,
+    normalizeCanonicalDifficulty,
+} from '../../lib/difficulty';
 
 // ── Full static chapter map ─────────────────────────────────────────────────
 const STATIC_CHAPTERS = {
@@ -85,13 +91,7 @@ const TYPE_COLORS = {
 
 const TYPE_LABEL = { MCQ: 'MCQ', NUMERICAL: 'Numerical', ASSERTION_REASON: 'Assertion & Reason' };
 
-export const normalizeDifficulty = (diff) => {
-    if (!diff) return 'MODERATE';
-    const s = String(diff).trim().toUpperCase();
-    if (s.includes('EASY')) return 'EASY';
-    if (s.includes('HARD') || s.includes('DIFF')) return 'DIFFICULT';
-    return 'MODERATE';
-};
+export const normalizeDifficulty = (diff) => getFiveLevelDifficultyKey(diff);
 
 // ── Helper badges ─────────────────────────────────────────────────────────────
 function TypeBadge({ type }) {
@@ -107,17 +107,14 @@ function TypeBadge({ type }) {
 }
 
 function DifficultyBadge({ difficulty }) {
-    const d = normalizeDifficulty(difficulty);
-    const color = d === 'EASY' ? '#34d399' : d === 'DIFFICULT' ? '#f87171' : '#fbbf24';
-    const bg = d === 'EASY' ? 'rgba(16,185,129,0.18)' : d === 'DIFFICULT' ? 'rgba(239,68,68,0.18)' : 'rgba(245,158,11,0.18)';
-    const border = d === 'EASY' ? '#10b981' : d === 'DIFFICULT' ? '#ef4444' : '#f59e0b';
+    const meta = getDifficultyBadgeMeta(difficulty);
     return (
         <span style={{
             fontSize: '0.68rem', padding: '2px 7px', borderRadius: '5px',
-            background: bg, color: color, border: `1px solid ${border}44`, fontWeight: 700,
+            background: meta.bg, color: meta.color, border: `1px solid ${meta.border}44`, fontWeight: 700,
             whiteSpace: 'nowrap'
         }}>
-            {d === 'EASY' ? '🟢 EASY' : d === 'DIFFICULT' ? '🔴 DIFFICULT' : '🟡 MODERATE'}
+            {meta.emoji} {meta.shortLabel}
         </span>
     );
 }
@@ -328,7 +325,7 @@ function EditModal({ question, onSave, onClose }) {
         chapter: question.chapter || '',
         subtopic: question.subtopic || question.subTopic || '',
         type: question.type || 'MCQ',
-        difficulty: normalizeDifficulty(question.difficulty),
+        difficulty: normalizeCanonicalDifficulty(question.difficulty, { fallback: '' }),
         correctOption: question.correctOption || 'a',
         explanation: question.explanation || '',
         optionA: question.options?.[0]?.text || '',
@@ -351,7 +348,7 @@ function EditModal({ question, onSave, onClose }) {
                     _id: question._id,
                     id: question.id,
                     type: form.type,
-                    difficulty: form.difficulty || 'MODERATE',
+                    difficulty: normalizeCanonicalDifficulty(form.difficulty, { fallback: null }),
                     text: form.text,
                     subject: form.subject,
                     chapter: form.chapter,
@@ -436,9 +433,10 @@ function EditModal({ question, onSave, onClose }) {
                     </label>
                     <label style={labelStyle}>Difficulty Level
                         <select value={form.difficulty} onChange={e => setForm(f => ({ ...f, difficulty: e.target.value }))} style={inputStyle}>
-                            <option value="EASY">🟢 Easy</option>
-                            <option value="MODERATE">🟡 Moderate</option>
-                            <option value="DIFFICULT">🔴 Difficult</option>
+                            <option value="">⚪ Unspecified</option>
+                            {EXPLORER_DIFFICULTY_GROUPS.map(g => (
+                                <option key={g.key} value={g.label}>{g.emoji} {g.label}</option>
+                            ))}
                         </select>
                     </label>
                     {form.type === 'MCQ' && (
@@ -1631,9 +1629,10 @@ export default function TestMappingPanel({ allTests }) {
                                 Difficulty
                                 <select style={inputSty} value={pickerDifficulty} onChange={e => setPickerDifficulty(e.target.value)} disabled={!pickerSubject}>
                                     <option value="">All Difficulties</option>
-                                    <option value="EASY">🟢 Easy</option>
-                                    <option value="MODERATE">🟡 Moderate</option>
-                                    <option value="DIFFICULT">🔴 Difficult</option>
+                                    {EXPLORER_DIFFICULTY_GROUPS.map(g => (
+                                        <option key={g.key} value={g.key}>{g.emoji} {g.label}</option>
+                                    ))}
+                                    <option value="UNSPECIFIED">⚪ Unspecified</option>
                                 </select>
                             </div>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.78rem', color: '#94a3b8' }}>

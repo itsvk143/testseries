@@ -1,0 +1,702 @@
+[
+  {
+    "subject": "Chemistry",
+    "chapter": "Solutions",
+    "totalProposed": 360,
+    "valid": 336,
+    "rejected": 24
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Some Basic Concepts in Chemistry",
+    "totalProposed": 334,
+    "valid": 327,
+    "rejected": 7
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "d- and f-Block Elements",
+    "totalProposed": 441,
+    "valid": 411,
+    "rejected": 30
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Redox Reactions",
+    "totalProposed": 75,
+    "valid": 70,
+    "rejected": 5
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Electrochemistry",
+    "totalProposed": 280,
+    "valid": 266,
+    "rejected": 14
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Hydrocarbons",
+    "totalProposed": 275,
+    "valid": 254,
+    "rejected": 21
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "P-Block Elements",
+    "totalProposed": 424,
+    "valid": 391,
+    "rejected": 33
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Biomolecules",
+    "totalProposed": 214,
+    "valid": 212,
+    "rejected": 2
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Chemical Kinetics",
+    "totalProposed": 479,
+    "valid": 427,
+    "rejected": 52
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Chemical Bonding and Molecular Structure",
+    "totalProposed": 321,
+    "valid": 302,
+    "rejected": 19
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Chemical Thermodynamics",
+    "totalProposed": 315,
+    "valid": 290,
+    "rejected": 25
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Kinetic Theory of Gases",
+    "totalProposed": 448,
+    "valid": 346,
+    "rejected": 102
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Kinematics",
+    "totalProposed": 677,
+    "valid": 518,
+    "rejected": 159
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Electrostatics",
+    "totalProposed": 728,
+    "valid": 601,
+    "rejected": 127
+  },
+  {
+    "subject": "Physics",
+    "chapter": "System of Particles and Rotational Motion",
+    "totalProposed": 466,
+    "valid": 314,
+    "rejected": 152
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Gravitation",
+    "totalProposed": 500,
+    "valid": 378,
+    "rejected": 122
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Atoms and Nuclei",
+    "totalProposed": 522,
+    "valid": 446,
+    "rejected": 76
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Electromagnetic Induction and Alternating Currents",
+    "totalProposed": 532,
+    "valid": 448,
+    "rejected": 84
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Optics",
+    "totalProposed": 569,
+    "valid": 482,
+    "rejected": 87
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation and Matter",
+    "totalProposed": 381,
+    "valid": 302,
+    "rejected": 79
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Electronic Devices",
+    "totalProposed": 251,
+    "valid": 235,
+    "rejected": 16
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "totalProposed": 515,
+    "valid": 448,
+    "rejected": 67
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Electromagnetic Waves",
+    "totalProposed": 295,
+    "valid": 242,
+    "rejected": 53
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Coordination Compounds",
+    "totalProposed": 432,
+    "valid": 392,
+    "rejected": 40
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Atomic Structure",
+    "totalProposed": 303,
+    "valid": 268,
+    "rejected": 35
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Units and Measurements",
+    "totalProposed": 357,
+    "valid": 319,
+    "rejected": 38
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Laws of Motion",
+    "totalProposed": 491,
+    "valid": 417,
+    "rejected": 74
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Experimental Skills",
+    "totalProposed": 192,
+    "valid": 175,
+    "rejected": 17
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Photosynthesis in Higher Plants",
+    "totalProposed": 171,
+    "valid": 170,
+    "rejected": 1
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Biotechnology and Its Applications",
+    "totalProposed": 95,
+    "valid": 95,
+    "rejected": 0
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Neural Control and Coordination",
+    "totalProposed": 209,
+    "valid": 209,
+    "rejected": 0
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Work, Energy and Power",
+    "totalProposed": 594,
+    "valid": 478,
+    "rejected": 116
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Mechanical Properties of Solids",
+    "totalProposed": 97,
+    "valid": 81,
+    "rejected": 16
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Thermodynamics",
+    "totalProposed": 421,
+    "valid": 378,
+    "rejected": 43
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Mechanical Properties of Fluids",
+    "totalProposed": 191,
+    "valid": 165,
+    "rejected": 26
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Oscillations and Waves",
+    "totalProposed": 518,
+    "valid": 398,
+    "rejected": 120
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Magnetic Effects of Current and Magnetism",
+    "totalProposed": 565,
+    "valid": 454,
+    "rejected": 111
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Equilibrium",
+    "totalProposed": 351,
+    "valid": 315,
+    "rejected": 36
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Classification of Elements and Periodicity in Properties",
+    "totalProposed": 244,
+    "valid": 234,
+    "rejected": 10
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry: Some Basic Principles and Techniques",
+    "totalProposed": 321,
+    "valid": 297,
+    "rejected": 24
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Purification and Characterisation of Organic Compounds",
+    "totalProposed": 188,
+    "valid": 186,
+    "rejected": 2
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Organic Compounds Containing Halogens",
+    "totalProposed": 229,
+    "valid": 212,
+    "rejected": 17
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Organic Compounds Containing Oxygen",
+    "totalProposed": 387,
+    "valid": 375,
+    "rejected": 12
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Organic Compounds Containing Nitrogen",
+    "totalProposed": 236,
+    "valid": 226,
+    "rejected": 10
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Principles Related to Practical Chemistry",
+    "totalProposed": 152,
+    "valid": 149,
+    "rejected": 3
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Complex Numbers",
+    "totalProposed": 327,
+    "valid": 193,
+    "rejected": 134
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Quadratic Equations",
+    "totalProposed": 315,
+    "valid": 280,
+    "rejected": 35
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Sequences and Series",
+    "totalProposed": 253,
+    "valid": 175,
+    "rejected": 78
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Permutations and Combinations",
+    "totalProposed": 228,
+    "valid": 196,
+    "rejected": 32
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Straight Lines",
+    "totalProposed": 279,
+    "valid": 175,
+    "rejected": 104
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Circles",
+    "totalProposed": 204,
+    "valid": 119,
+    "rejected": 85
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Conic Sections",
+    "totalProposed": 274,
+    "valid": 177,
+    "rejected": 97
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Trigonometric Identities",
+    "totalProposed": 158,
+    "valid": 86,
+    "rejected": 72
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Matrices and Determinants",
+    "totalProposed": 308,
+    "valid": 232,
+    "rejected": 76
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Limits, Continuity and Differentiability",
+    "totalProposed": 232,
+    "valid": 140,
+    "rejected": 92
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Application of Derivatives",
+    "totalProposed": 213,
+    "valid": 148,
+    "rejected": 65
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Integrals",
+    "totalProposed": 284,
+    "valid": 103,
+    "rejected": 181
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Differential Equations",
+    "totalProposed": 251,
+    "valid": 81,
+    "rejected": 170
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Areas",
+    "totalProposed": 174,
+    "valid": 79,
+    "rejected": 95
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Vectors",
+    "totalProposed": 249,
+    "valid": 127,
+    "rejected": 122
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Inverse Trigonometric Functions",
+    "totalProposed": 226,
+    "valid": 119,
+    "rejected": 107
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Probability",
+    "totalProposed": 306,
+    "valid": 206,
+    "rejected": 100
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Statistics",
+    "totalProposed": 227,
+    "valid": 187,
+    "rejected": 40
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Biological Classification",
+    "totalProposed": 366,
+    "valid": 364,
+    "rejected": 2
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Plant Kingdom",
+    "totalProposed": 554,
+    "valid": 550,
+    "rejected": 4
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Respiration in Plants",
+    "totalProposed": 137,
+    "valid": 136,
+    "rejected": 1
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Plant Growth and Development",
+    "totalProposed": 217,
+    "valid": 217,
+    "rejected": 0
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Cell Cycle and Cell Division",
+    "totalProposed": 411,
+    "valid": 409,
+    "rejected": 2
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Cell: The Unit of Life",
+    "totalProposed": 363,
+    "valid": 363,
+    "rejected": 0
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Biomolecules",
+    "totalProposed": 176,
+    "valid": 176,
+    "rejected": 0
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Molecular Basis of Inheritance",
+    "totalProposed": 224,
+    "valid": 224,
+    "rejected": 0
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Principles of Inheritance and Variation",
+    "totalProposed": 271,
+    "valid": 270,
+    "rejected": 1
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Organisms and Populations",
+    "totalProposed": 106,
+    "valid": 105,
+    "rejected": 1
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Ecosystem",
+    "totalProposed": 179,
+    "valid": 178,
+    "rejected": 1
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Structural Organisation in Animals",
+    "totalProposed": 300,
+    "valid": 299,
+    "rejected": 1
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Biodiversity and Conservation",
+    "totalProposed": 107,
+    "valid": 105,
+    "rejected": 2
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Morphology of Flowering Plants",
+    "totalProposed": 217,
+    "valid": 217,
+    "rejected": 0
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Anatomy of Flowering Plants",
+    "totalProposed": 293,
+    "valid": 293,
+    "rejected": 0
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Body Fluids and Circulation",
+    "totalProposed": 125,
+    "valid": 123,
+    "rejected": 2
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Breathing and Exchange of Gases",
+    "totalProposed": 114,
+    "valid": 113,
+    "rejected": 1
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Chemical Coordination and Integration",
+    "totalProposed": 120,
+    "valid": 118,
+    "rejected": 2
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Excretory Products and their Elimination",
+    "totalProposed": 185,
+    "valid": 184,
+    "rejected": 1
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Locomotion and Movement",
+    "totalProposed": 91,
+    "valid": 90,
+    "rejected": 1
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Reproductive Health",
+    "totalProposed": 152,
+    "valid": 151,
+    "rejected": 1
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Human Reproduction",
+    "totalProposed": 422,
+    "valid": 421,
+    "rejected": 1
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Human Health and Disease",
+    "totalProposed": 585,
+    "valid": 584,
+    "rejected": 1
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Microbes in Human Welfare",
+    "totalProposed": 211,
+    "valid": 210,
+    "rejected": 1
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Biotechnology: Principles and Processes",
+    "totalProposed": 125,
+    "valid": 124,
+    "rejected": 1
+  },
+  {
+    "subject": "Physics",
+    "chapter": "Thermal Properties of Matter",
+    "totalProposed": 170,
+    "valid": 155,
+    "rejected": 15
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Sets, Relations, and Functions",
+    "totalProposed": 319,
+    "valid": 257,
+    "rejected": 62
+  },
+  {
+    "subject": "Botany",
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "totalProposed": 392,
+    "valid": 392,
+    "rejected": 0
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Animal Kingdom",
+    "totalProposed": 394,
+    "valid": 390,
+    "rejected": 4
+  },
+  {
+    "subject": "Zoology",
+    "chapter": "Evolution",
+    "totalProposed": 591,
+    "valid": 590,
+    "rejected": 1
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Organic Name Reactions",
+    "totalProposed": 727,
+    "valid": 628,
+    "rejected": 99
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "Binomial Theorem",
+    "totalProposed": 171,
+    "valid": 127,
+    "rejected": 44
+  },
+  {
+    "subject": "Mathematics",
+    "chapter": "3D Geometry",
+    "totalProposed": 97,
+    "valid": 38,
+    "rejected": 59
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "States of Matter",
+    "totalProposed": 10,
+    "valid": 10,
+    "rejected": 0
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Solid State",
+    "totalProposed": 10,
+    "valid": 10,
+    "rejected": 0
+  },
+  {
+    "subject": "Chemistry",
+    "chapter": "Surface Chemistry",
+    "totalProposed": 10,
+    "valid": 10,
+    "rejected": 0
+  },
+  {
+    "subject": "Botany",
+    "chapter": "The Living World",
+    "totalProposed": 15,
+    "valid": 15,
+    "rejected": 0
+  }
+]

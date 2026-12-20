@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-17T23:20:00+05:30",
+  "mainTestEngine": {
+    "questionsApi": "Strips correctOption, correctAnswer, answer, explanation, solution, solutionText pre-submission; reveals only for admins or review=1 with verified submitted testResults record",
+    "testResultsApi": "Removed client-supplied questions fallback; enforces single active submission per (userEmail, testId); computes server-authoritative timeTaken from testSessions.startedAt when available"
+  },
+  "pollPracticeEngine": {
+    "questionsApi": "Already strips correctAnswer and explanation",
+    "submitApi": "Server-side grading with idempotency key",
+    "sessionApi": "Server-authoritative serverTimeLeft with monotonic clientUpdatedAt guard"
+  },
+  "status": "PASS"
+}

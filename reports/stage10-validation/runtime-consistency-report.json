@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-18T01:55:33.477Z",
+  "sharedEvaluator": "src/lib/pollOrdering.mjs",
+  "consumers": [
+    "src/lib/pollCore.mjs",
+    "src/app/api/poll/questions/route.js"
+  ],
+  "cacheVersion": "v5",
+  "orderingHierarchy": [
+    "1. Diagram-based questions first (hasDiagram = true)",
+    "2. Within diagram-based: difficulty 5 -> 4 -> 3 -> 2 -> 1",
+    "3. Then non-diagram: difficulty 5 -> 4 -> 3 -> 2 -> 1",
+    "4. Deterministic tie-breakers: diagramPriority DESC -> reasoningComplexity DESC -> _id ASC"
+  ],
+  "status": "PASS"
+}

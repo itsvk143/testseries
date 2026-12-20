@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-17T23:20:00+05:30",
+  "legacyEndpointsDecommissioned": [
+    "/api/create-order -> HTTP 410",
+    "/api/verify-payment -> HTTP 410"
+  ],
+  "activePaymentFlow": {
+    "createOrder": "/api/payment/create-order (server-side pricing, coupon validation, rate-limited)",
+    "verify": "/api/payment/verify (HMAC-SHA256 timingSafeEqual, order ownership, fail-closed Razorpay API fetch, amount/currency/status verification, duplicate paymentId rejection)",
+    "webhook": "/api/payment/webhook (HMAC-SHA256 webhook signature, idempotency, amount verification)",
+    "trackStatus": "/api/payment/track-status (order ownership enforced, rate-limited)"
+  },
+  "status": "PASS (Code & Unit Verified; Live Razorpay Test-Mode E2E NOT TESTED)"
+}

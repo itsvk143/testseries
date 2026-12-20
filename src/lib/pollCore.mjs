@@ -3,6 +3,7 @@ import { CANONICAL_CHEMISTRY_CHAPTERS } from './chemistryMasterTaxonomy.js';
 import { CANONICAL_MATHEMATICS_CHAPTERS } from './mathematicsMasterTaxonomy.js';
 import { CANONICAL_BOTANY_CHAPTERS } from './botanyMasterTaxonomy.js';
 import { CANONICAL_ZOOLOGY_CHAPTERS } from './zoologyMasterTaxonomy.js';
+import { sortSubtopicQuestionsForPolls, getPollDifficultyLabel } from './pollOrdering.mjs';
 
 const TAXONOMY_BY_SUBJECT = {
     physics: CANONICAL_PHYSICS_CHAPTERS,
@@ -384,7 +385,7 @@ const subjectMetaMemoryCache = new Map();
 const SUBJECT_META_TTL_MS = 5 * 60 * 1000;
 
 export async function getSubjectChaptersMetadata(db, examForQuery, subject) {
-    const cacheKey = `v3:${examForQuery}:${subject.toLowerCase()}`;
+    const cacheKey = `v5:${examForQuery}:${subject.toLowerCase()}`;
     let cachedSubjectData = subjectMetaMemoryCache.get(cacheKey);
 
     if (cachedSubjectData && Date.now() - cachedSubjectData.timestamp <= SUBJECT_META_TTL_MS) {
@@ -402,7 +403,29 @@ export async function getSubjectChaptersMetadata(db, examForQuery, subject) {
     const query = buildQuestionQuery(examForQuery, subject);
     const questions = await db.collection('questionBank').find(
         { ...query, chapter: { $exists: true, $nin: ['', null] } },
-        { projection: { chapter: 1, subtopic: 1, subTopic: 1, type: 1, questionType: 1, difficulty: 1, level: 1 } }
+        {
+            projection: {
+                chapter: 1,
+                subtopic: 1,
+                subTopic: 1,
+                type: 1,
+                questionType: 1,
+                difficulty: 1,
+                level: 1,
+                exam: 1,
+                targetExams: 1,
+                question: 1,
+                text: 1,
+                image: 1,
+                img: 1,
+                difficultyScore: 1,
+                difficultyLevel: 1,
+                hasDiagram: 1,
+                diagramType: 1,
+                diagramPriority: 1,
+                reasoningComplexity: 1
+            }
+        }
     ).sort({ _id: 1 }).toArray();
 
     const byChapter = {};
@@ -442,7 +465,7 @@ export async function getSubjectChaptersMetadata(db, examForQuery, subject) {
         });
 
         const subtopics = sortedSubtopics.map(subtopicName => {
-            const qs = subMap[subtopicName];
+            const qs = sortSubtopicQuestionsForPolls(subMap[subtopicName]);
             const totalQuestions = qs.length;
             const totalPolls = Math.floor(totalQuestions / STANDARD_POLL_QUESTION_COUNT);
 
@@ -452,18 +475,18 @@ export async function getSubjectChaptersMetadata(db, examForQuery, subject) {
                 const isAllAR = slice.length === STANDARD_POLL_QUESTION_COUNT && slice.every(q =>
                     /assertion/i.test(q.type || '') || /assertion/i.test(q.questionType || '')
                 );
-                const isAllDiff = slice.length === STANDARD_POLL_QUESTION_COUNT && slice.every(q =>
-                    /difficult|hard/i.test(q.difficulty || '') || /difficult|hard/i.test(q.level || '')
-                );
+                const avgScore = slice.reduce((acc, q) => acc + (q.difficultyScore || 2), 0) / (slice.length || 1);
+                const computedDiffLabel = getPollDifficultyLabel(avgScore);
+                const diagramCount = slice.filter(q => q.hasDiagram).length;
 
                 let colorType = 'default';
-                let difficulty = 'Standard';
+                let difficulty = computedDiffLabel;
                 if (isAllAR) {
                     colorType = 'yellow';
                     difficulty = 'Assertion–Reasoning';
-                } else if (isAllDiff) {
+                } else if (avgScore >= 2.5) {
                     colorType = 'orange';
-                    difficulty = 'Difficult';
+                    difficulty = computedDiffLabel;
                 }
 
                 polls.push({
@@ -472,6 +495,8 @@ export async function getSubjectChaptersMetadata(db, examForQuery, subject) {
                     endQ: i * STANDARD_POLL_QUESTION_COUNT,
                     colorType,
                     difficulty,
+                    avgDifficultyScore: Number(avgScore.toFixed(2)),
+                    diagramCount,
                     totalQuestions: STANDARD_POLL_QUESTION_COUNT,
                     durationMinutes: 30
                 });
@@ -727,12 +752,13 @@ export async function recordPollSubmission({
         ];
     }
 
-    const rawQuestions = await db.collection('questionBank')
+    const allSubtopicQuestions = await db.collection('questionBank')
         .find(fullQuery)
         .sort({ _id: 1 })
-        .skip(skipCount)
-        .limit(STANDARD_POLL_QUESTION_COUNT)
         .toArray();
+
+    const sortedSubtopicQuestions = sortSubtopicQuestionsForPolls(allSubtopicQuestions);
+    const rawQuestions = sortedSubtopicQuestions.slice(skipCount, skipCount + STANDARD_POLL_QUESTION_COUNT);
 
     if (rawQuestions.length < STANDARD_POLL_QUESTION_COUNT) {
         return {

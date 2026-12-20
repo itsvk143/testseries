@@ -1,0 +1,24 @@
+{
+  "atlasLimitMB": 512,
+  "totalLogicalDataMB": 474.98,
+  "totalPhysicalStorageMB": 217.77,
+  "totalIndexSizeMB": 38.07,
+  "atlasConsumedMB": 513.05,
+  "percentConsumed": 100.2,
+  "severity": "EMERGENCY",
+  "collectionCount": 209,
+  "totalDocuments": 281009,
+  "categoryTotals": {
+    "Active": 70.44,
+    "Backup": 127.67,
+    "Audit": 57.32,
+    "Temporary": 0.46
+  },
+  "forecast": {
+    "measured": false,
+    "estimationBasis": "Current capacity utilization",
+    "reached80Percent": "EXCEEDED",
+    "reached90Percent": "EXCEEDED",
+    "reached100Percent": "EXCEEDED (Quota Reached)"
+  }
+}

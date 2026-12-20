@@ -15,8 +15,8 @@ export async function POST(request) {
         const body = await request.json();
         const { userIds, approvals, category } = body;
 
-        if (!userIds || !Array.isArray(userIds) || userIds.length === 0) {
-            return Response.json({ error: 'Invalid or empty userIds array' }, { status: 400 });
+        if (!userIds || !Array.isArray(userIds) || userIds.length === 0 || userIds.length > 500) {
+            return Response.json({ error: 'userIds must be a non-empty array of at most 500 IDs' }, { status: 400 });
         }
 
         const client = await clientPromise;

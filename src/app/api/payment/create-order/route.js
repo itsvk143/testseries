@@ -5,6 +5,7 @@ import { normalizeToCanonicalExam, getCanonicalExamDisplay } from '@/lib/authori
 import { resolveCouponAndPricing, ensureCouponAndPaymentIndexes } from '@/lib/couponService';
 import { evaluateSubscriptionAccess, POLL_PRACTICE_ROUTE } from '@/lib/subscriptionUtils';
 import { activateStudentTestAccess } from '@/lib/paymentService';
+import { buildExactEmailRegex, checkRateLimit, getClientIp } from '@/lib/security';
 
 export async function POST(request) {
     try {
@@ -12,6 +13,11 @@ export async function POST(request) {
 
         if (!session?.user?.email) {
             return Response.json({ error: 'Unauthorized. Please sign in to make a payment.' }, { status: 401 });
+        }
+
+        const rl = checkRateLimit(`create-order:${session.user.email.toLowerCase()}:${getClientIp(request)}`, { maxRequests: 15, windowMs: 60_000 });
+        if (!rl.allowed) {
+            return Response.json({ error: 'RATE_LIMITED', message: 'Too many order attempts. Please wait a minute.' }, { status: 429 });
         }
 
         const body = await request.json().catch(() => ({}));
@@ -24,7 +30,7 @@ export async function POST(request) {
         const userEmail = session.user.email.toLowerCase().trim();
 
         const user = await db.collection('users').findOne({
-            email: { $regex: new RegExp(`^${userEmail}$`, 'i') }
+            email: buildExactEmailRegex(userEmail)
         });
 
         if (!user) {
@@ -64,7 +70,7 @@ export async function POST(request) {
         if (!subState.isExpired) {
             const existingPaidOrder = await db.collection('payments').findOne(
                 {
-                    email: { $regex: new RegExp(`^${userEmail}$`, 'i') },
+                    email: buildExactEmailRegex(userEmail),
                     paymentStatus: 'PAID',
                     amountVerified: true,
                     activationStatus: { $ne: 'ACTIVATED' }
@@ -249,8 +255,7 @@ export async function POST(request) {
 
         return Response.json({
             error: 'ORDER_CREATION_FAILED',
-            message: userFriendlyMsg,
-            details: error.error || error.message || null
+            message: userFriendlyMsg
         }, { status: 500 });
     }
 }

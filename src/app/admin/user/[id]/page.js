@@ -674,7 +674,7 @@ export default function AdminUserDetail({ params }) {
                                         <option>Class 10</option>
                                         <option>Class 11</option>
                                         <option>Class 12</option>
-                                        <option>12 Passed</option>
+                                        <option>Dropper</option>
                                     </select>
                                 </label>
                                 <label style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -735,6 +735,30 @@ export default function AdminUserDetail({ params }) {
                             <span style={{ display: 'block', color: 'rgba(255,255,255,0.5)', fontSize: '13px', marginBottom: '4px' }}>Class</span>
                             <span style={{ color: '#fbbf24', fontSize: '14px', fontWeight: '600', background: 'rgba(251,191,36,0.1)', padding: '4px 10px', borderRadius: '6px', display: 'inline-block' }}>
                                 {userProfile.studentClass || 'N/A'}
+                            </span>
+                        </div>
+                        <div>
+                            <span style={{ display: 'block', color: 'rgba(255,255,255,0.5)', fontSize: '13px', marginBottom: '4px' }}>Registration Date</span>
+                            <span style={{ color: 'white', fontSize: '14px', fontWeight: '500' }}>
+                                {userProfile.createdAt ? new Date(userProfile.createdAt).toLocaleString() : 'N/A'}
+                            </span>
+                        </div>
+                        <div>
+                            <span style={{ display: 'block', color: 'rgba(255,255,255,0.5)', fontSize: '13px', marginBottom: '4px' }}>Subscription Duration</span>
+                            <span style={{ color: '#34d399', fontSize: '14px', fontWeight: '600' }}>
+                                {userProfile.applicableSubscriptionDurationDays || 732} days ({userProfile.subscriptionPolicyType || (userProfile.eligibleForClassBasedPolicy ? 'CLASS_BASED' : 'LEGACY_732')})
+                            </span>
+                        </div>
+                        <div>
+                            <span style={{ display: 'block', color: 'rgba(255,255,255,0.5)', fontSize: '13px', marginBottom: '4px' }}>Subscription Start / Expiry</span>
+                            <span style={{ color: 'white', fontSize: '13px' }}>
+                                {userProfile.authorizationStartDate ? new Date(userProfile.authorizationStartDate).toLocaleDateString() : 'N/A'} → {userProfile.authorizationExpiryDate ? new Date(userProfile.authorizationExpiryDate).toLocaleDateString() : 'N/A'}
+                            </span>
+                        </div>
+                        <div>
+                            <span style={{ display: 'block', color: 'rgba(255,255,255,0.5)', fontSize: '13px', marginBottom: '4px' }}>Payment Status / Policy Effective Date</span>
+                            <span style={{ color: '#cbd5e1', fontSize: '13px' }}>
+                                {userProfile.paymentStatus || 'PENDING'} • {userProfile.policyEffectiveDate ? new Date(userProfile.policyEffectiveDate).toLocaleString() : 'Not Yet Active (Legacy 732d)'}
                             </span>
                         </div>
                         <div>

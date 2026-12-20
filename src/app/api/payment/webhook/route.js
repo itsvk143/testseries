@@ -1,5 +1,7 @@
 import clientPromise from '@/lib/mongodb';
 import { verifyWebhookSignature, activateStudentTestAccess } from '@/lib/paymentService';
+import { logSecurityEvent } from '@/lib/securityAudit';
+import { getClientIp } from '@/lib/security';
 
 export async function POST(request) {
     try {
@@ -15,18 +17,50 @@ export async function POST(request) {
         const isValid = verifyWebhookSignature({ rawBody, signature });
         if (!isValid) {
             console.error('❌ Invalid Razorpay webhook signature');
+            logSecurityEvent({
+                eventType: 'PAYMENT_WEBHOOK_SIGNATURE_INVALID',
+                actorType: 'EXTERNAL',
+                source: 'RAZORPAY_WEBHOOK',
+                result: 'REJECTED',
+                severity: 'HIGH',
+                ip: getClientIp(request)
+            });
             return Response.json({ error: 'Invalid webhook signature' }, { status: 400 });
         }
 
         const eventData = JSON.parse(rawBody);
         const event = eventData.event;
         const payload = eventData.payload;
+        const razorpayEventId = request.headers.get('x-razorpay-event-id') || null;
 
         console.log(`🔔 Razorpay Webhook Event Received: ${event}`);
 
         const client = await clientPromise;
         const db = client.db('testseries');
         const now = new Date();
+
+        // Webhook replay protection via x-razorpay-event-id
+        if (razorpayEventId) {
+            const existingWebhook = await db.collection('webhookEvents').findOne({ eventId: razorpayEventId });
+            if (existingWebhook) {
+                logSecurityEvent({
+                    eventType: 'PAYMENT_WEBHOOK_REPLAY',
+                    actorType: 'EXTERNAL',
+                    source: 'RAZORPAY_WEBHOOK',
+                    result: 'IGNORED',
+                    severity: 'MEDIUM',
+                    ip: getClientIp(request),
+                    metadata: { razorpayEventId, event },
+                    db
+                });
+                return Response.json({ status: 'already_processed_replay_guard' }, { status: 200 });
+            }
+            await db.collection('webhookEvents').insertOne({
+                eventId: razorpayEventId,
+                event,
+                receivedAt: now
+            }).catch(() => {});
+        }
 
         if (event === 'payment.captured' || event === 'order.paid') {
             const paymentObj = payload.payment?.entity;

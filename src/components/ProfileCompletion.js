@@ -278,7 +278,7 @@ export default function ProfileCompletion({ user, onComplete }) {
                                 <option value="">Select your class</option>
                                 <option value="Class 11">Class 11</option>
                                 <option value="Class 12">Class 12</option>
-                                <option value="12 Passed">12 Passed</option>
+                                <option value="Dropper">Dropper</option>
                             </select>
                             {errors.studentClass && <span className={styles.error}>{errors.studentClass}</span>}
                         </div>

@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth';
 import { normalizeToCanonicalExam } from '@/lib/authorization';
 import { isAdminUser, isPaidStudent, getAuthorizedSubjects, buildQuestionQuery, resolveExamForPoll } from '@/lib/pollService';
 import { canonicalizeLatex } from '@/lib/questionFormatter';
+import { sortSubtopicQuestionsForPolls } from '@/lib/pollOrdering.mjs';
 
 export async function GET(request) {
     try {
@@ -67,14 +68,35 @@ export async function GET(request) {
 
         const skipCount = (pollNumber - 1) * 20;
 
-        // Fetch only required fields deterministically sorted by _id
-        const rawQuestions = await db.collection('questionBank')
+        // Fetch subtopic questions and sort deterministically by difficultyScore DESC -> diagramPriority DESC -> reasoningComplexity DESC -> _id ASC
+        const allSubtopicQuestions = await db.collection('questionBank')
             .find(fullQuery)
-            .project({ _id: 1, question: 1, text: 1, options: 1, image: 1, img: 1 })
+            .project({
+                _id: 1,
+                question: 1,
+                text: 1,
+                options: 1,
+                image: 1,
+                img: 1,
+                difficulty: 1,
+                level: 1,
+                type: 1,
+                questionType: 1,
+                exam: 1,
+                targetExams: 1,
+                explanation: 1,
+                difficultyScore: 1,
+                difficultyLevel: 1,
+                hasDiagram: 1,
+                diagramType: 1,
+                diagramPriority: 1,
+                reasoningComplexity: 1
+            })
             .sort({ _id: 1 })
-            .skip(skipCount)
-            .limit(20)
             .toArray();
+
+        const sortedSubtopicQuestions = sortSubtopicQuestionsForPolls(allSubtopicQuestions);
+        const rawQuestions = sortedSubtopicQuestions.slice(skipCount, skipCount + 20);
 
         // Incomplete polls rule: only full 20 questions can form a poll
         if (rawQuestions.length < 20) {

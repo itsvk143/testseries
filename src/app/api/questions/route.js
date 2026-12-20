@@ -9,6 +9,8 @@ import { balanceTestQuestions, toValidObjectId } from '@/lib/testQuestionBalance
 import { isEligibleNeetFullTest, validateNeetTest } from '@/lib/neetTestValidator';
 import { checkTestAccess } from '@/lib/authorization';
 import { getCanonicalChapter } from '@/lib/chapterMapping';
+import { buildExactEmailRegex, stripQuestionAnswerKeys } from '@/lib/security';
+import { validateDifficultyForPersistence } from '@/lib/difficulty';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -581,7 +583,7 @@ export async function GET(request) {
                 }
 
                 const user = await db.collection('users').findOne({
-                    email: { $regex: new RegExp(`^${session.user.email}$`, 'i') }
+                    email: buildExactEmailRegex(session.user.email)
                 });
 
                 const access = checkTestAccess(user, testId);
@@ -590,6 +592,23 @@ export async function GET(request) {
                         error: access.reason || 'ACCESS_DENIED',
                         message: access.message || 'Access denied to this test.'
                     }, { status: 403 });
+                }
+            }
+
+            let canRevealAnswers = isUserAdmin;
+            if (!canRevealAnswers && searchParams.get('review') === '1' && session?.user?.email) {
+                const submittedResult = await db.collection('testResults').findOne(
+                    {
+                        userEmail: session.user.email.toLowerCase().trim(),
+                        testId,
+                        status: { $nin: ['RESET', 'DELETED'] },
+                        isReset: { $ne: true },
+                        isDeleted: { $ne: true }
+                    },
+                    { projection: { _id: 1 } }
+                );
+                if (submittedResult) {
+                    canRevealAnswers = true;
                 }
             }
 
@@ -726,7 +745,7 @@ export async function GET(request) {
                         }
                     }
 
-                    return Response.json(finalQuestions);
+                    return Response.json(canRevealAnswers ? finalQuestions : finalQuestions.map(stripQuestionAnswerKeys));
                 }
             }
 
@@ -738,7 +757,7 @@ export async function GET(request) {
                 fbQs = getQuestionsForTest(testId) || [];
             }
             if (fbQs.length > 0) {
-                return Response.json(fbQs);
+                return Response.json(canRevealAnswers ? fbQs : fbQs.map(stripQuestionAnswerKeys));
             }
 
             return Response.json([]);
@@ -1038,20 +1057,28 @@ export async function POST(request) {
 
         } else if (action === 'UPDATE_DIFFICULTY') {
             const { questionId, difficulty } = body;
-            if (!questionId || !difficulty) {
-                return Response.json({ error: 'questionId and difficulty are required' }, { status: 400 });
+            if (!questionId) {
+                return Response.json({ error: 'questionId is required' }, { status: 400 });
+            }
+            const validation = validateDifficultyForPersistence(difficulty, { required: true });
+            if (!validation.ok) {
+                return Response.json({ error: validation.error }, { status: 400 });
             }
             await db.collection('questionBank').updateOne(
                 { _id: typeof questionId === 'string' ? new ObjectId(questionId) : questionId },
-                { $set: { difficulty, updatedAt: new Date() } }
+                { $set: { difficulty: validation.value, updatedAt: new Date() } }
             );
-            return Response.json({ success: true, difficulty });
+            return Response.json({ success: true, difficulty: validation.value });
 
         } else if (action === 'EDIT') {
             if (!question) {
                 return Response.json({ error: 'Question data is required' }, { status: 400 });
             }
-            const centralQ = formatQuestionToCentralized(question);
+            const editDiffValidation = validateDifficultyForPersistence(question.difficulty, { required: false });
+            if (!editDiffValidation.ok) {
+                return Response.json({ error: editDiffValidation.error }, { status: 400 });
+            }
+            const centralQ = formatQuestionToCentralized({ ...question, difficulty: editDiffValidation.value });
             let qId = question._id;
             if (!qId && testId && testId !== 'global') {
                 const testPaper = await db.collection('testPapers').findOne({ testId });

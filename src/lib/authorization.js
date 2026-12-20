@@ -5,8 +5,76 @@
  */
 
 export const AUTHORIZATION_DAYS = 732;
+export const CLASS_11_AUTHORIZATION_DAYS = 732;
+export const CLASS_12_AUTHORIZATION_DAYS = 366;
+export const DROPPER_AUTHORIZATION_DAYS = 366;
 export const FREE_ACCESS_HOURS = 6;
 export const CANONICAL_EXAMS = ['NEET', 'JEE_MAIN', 'BITSAT'];
+
+/**
+ * Returns the configured production effective Date for class-based subscription validity,
+ * or null if CLASS_BASED_SUBSCRIPTION_EFFECTIVE_AT is not configured.
+ */
+export function getClassBasedPolicyEffectiveDate() {
+    const raw = process.env.CLASS_BASED_SUBSCRIPTION_EFFECTIVE_AT;
+    if (!raw || typeof raw !== 'string') return null;
+    const parsed = new Date(raw.trim());
+    if (isNaN(parsed.getTime())) return null;
+    return parsed;
+}
+
+/**
+ * Normalizes student registration class to 'Class 11' | 'Class 12' | 'Dropper' | ''.
+ */
+export function normalizeStudentClass(rawClass) {
+    if (!rawClass || typeof rawClass !== 'string') return '';
+    const norm = rawClass.trim().toLowerCase().replace(/\s+/g, ' ');
+    if (norm === 'class 11' || norm === '11' || norm === '11th') return 'Class 11';
+    if (norm === 'class 12' || norm === '12' || norm === '12th') return 'Class 12';
+    if (norm === 'dropper' || norm === '12 passed' || norm === '12th passed' || norm === 'repeater') return 'Dropper';
+    return '';
+}
+
+/**
+ * Determines whether a student account qualifies for the new class-based subscription policy.
+ * Only accounts with a trusted server-side createdAt >= production effective timestamp qualify.
+ */
+export function isEligibleForClassBasedPolicy(user) {
+    const effectiveDate = getClassBasedPolicyEffectiveDate();
+    if (!effectiveDate || !user?.createdAt) return false;
+    const createdMs = new Date(user.createdAt).getTime();
+    if (isNaN(createdMs)) return false;
+    return createdMs >= effectiveDate.getTime();
+}
+
+/**
+ * Computes subscription validity duration in days exclusively on the server.
+ * Existing students (created before effective timestamp or when policy is unset) always retain 732 days.
+ * New eligible students receive: Class 11 -> 732 days, Class 12 -> 366 days, Dropper -> 366 days.
+ */
+export function getSubscriptionDurationDaysForUser(user) {
+    if (!isEligibleForClassBasedPolicy(user)) {
+        return AUTHORIZATION_DAYS;
+    }
+    const normalizedClass = normalizeStudentClass(user?.studentClass);
+    if (normalizedClass === 'Class 11') return CLASS_11_AUTHORIZATION_DAYS;
+    if (normalizedClass === 'Class 12') return CLASS_12_AUTHORIZATION_DAYS;
+    if (normalizedClass === 'Dropper') return DROPPER_AUTHORIZATION_DAYS;
+    return CLASS_12_AUTHORIZATION_DAYS;
+}
+
+/**
+ * Calculates subscription expiry Date for a specific user based on server-side policy eligibility.
+ */
+export function calculateSubscriptionExpiryForUser(user, startDate = new Date()) {
+    const start = new Date(startDate);
+    const days = getSubscriptionDurationDaysForUser(user);
+    return {
+        durationDays: days,
+        policyType: isEligibleForClassBasedPolicy(user) ? 'CLASS_BASED' : 'LEGACY_732',
+        expiryDate: new Date(start.getTime() + days * 24 * 60 * 60 * 1000)
+    };
+}
 
 /**
  * Checks whether a user currently has an active 6-hour free access window.
