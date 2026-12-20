@@ -1,8 +1,40 @@
 import clientPromise from '@/lib/mongodb';
 import { auth } from '@/lib/auth';
 import { formatQuestionToLegacy } from '@/lib/questionFormatter';
+import {
+    JOBS_COLLECTION,
+    runAdaptiveLatexJob,
+    retryFailedLatexRecords,
+} from '@/lib/latexBatchProcessor';
 
-// Debug: shows raw option text for a specific question in the database
+function formatJobProgress(job) {
+    const remainingQuestions = Math.max(0, (job.totalEligible || 0) - (job.totalScanned || 0));
+    const elapsedSec = job.createdAt
+        ? Math.max(0.001, ((job.completedAt || job.lastCheckpointAt || new Date()) - new Date(job.createdAt)) / 1000)
+        : 0;
+    return {
+        jobId: job.jobId,
+        status: job.status,
+        dryRun: job.dryRun,
+        totalEligible: job.totalEligible,
+        totalScanned: job.totalScanned,
+        totalProcessed: job.totalProcessed,
+        totalRepaired: job.totalRepaired,
+        totalUnchanged: job.totalUnchanged,
+        totalFailed: job.totalFailed,
+        remainingQuestions,
+        currentBatchSize: job.currentBatchSize,
+        batchNumber: job.batchNumber,
+        processingSpeedDocsPerSec: elapsedSec > 0 ? Number((job.totalScanned / elapsedSec).toFixed(2)) : 0,
+        lastCheckpoint: job.lastCheckpointAt,
+        lastProcessedId: job.lastProcessedId ? String(job.lastProcessedId) : null,
+        reconciliation: job.reconciliation || null,
+        recentBatchMetrics: (job.batchMetrics || []).slice(-10),
+        errorDetails: (job.errorDetails || []).slice(-20),
+    };
+}
+
+// GET: Job progress reporting (?jobId=... or ?mode=jobs) OR legacy raw option debug (?testId=...)
 export async function GET(request) {
     try {
         const session = await auth();
@@ -11,11 +43,30 @@ export async function GET(request) {
         }
 
         const { searchParams } = new URL(request.url);
-        const testId = searchParams.get('testId') || 'neet-CHAPTER-Physics-Physics-and-Measurement-11';
+        const jobId = searchParams.get('jobId');
+        const mode = searchParams.get('mode');
 
         const client = await clientPromise;
-        const db = client.db();
+        const db = client.db('testseries');
 
+        if (jobId) {
+            const job = await db.collection(JOBS_COLLECTION).findOne({ jobId });
+            if (!job) {
+                return Response.json({ error: 'Job not found' }, { status: 404 });
+            }
+            return Response.json(formatJobProgress(job));
+        }
+
+        if (mode === 'jobs') {
+            const jobs = await db.collection(JOBS_COLLECTION)
+                .find({}, { projection: { batchMetrics: 0, failedRecordIds: 0 } })
+                .sort({ createdAt: -1 })
+                .limit(20)
+                .toArray();
+            return Response.json({ jobs: jobs.map(formatJobProgress) });
+        }
+
+        const testId = searchParams.get('testId') || 'neet-CHAPTER-Physics-Physics-and-Measurement-11';
         const testPaper = await db.collection('testPapers').findOne({ testId });
         if (!testPaper || !testPaper.questions) {
             return Response.json({ error: 'Test paper not found' });
@@ -26,7 +77,6 @@ export async function GET(request) {
             .find({ _id: { $in: questionIds } })
             .toArray();
 
-        // Sort questions to maintain original order and map to legacy format
         const questionsMap = new Map(questions.map(q => [q._id.toString(), q]));
         const orderedQuestions = questionIds
             .map((id, index) => {
@@ -36,7 +86,6 @@ export async function GET(request) {
             })
             .filter(Boolean);
 
-        // Return raw option text so we can see exactly what's stored
         const result = orderedQuestions.map(q => ({
             id: q.id,
             text: (q.text || '').substring(0, 80),
@@ -44,13 +93,12 @@ export async function GET(request) {
         }));
 
         return Response.json({ total: orderedQuestions.length, testId, questions: result });
-
     } catch (e) {
         return Response.json({ error: e.message }, { status: 500 });
     }
 }
 
-// Fix: directly update option text and question text in questionBank
+// POST: Adaptive cursor-based batch LaTeX audit & repair (no artificial total-record limit)
 export async function POST(request) {
     try {
         const session = await auth();
@@ -58,62 +106,59 @@ export async function POST(request) {
             return Response.json({ error: 'Unauthorized' }, { status: 403 });
         }
 
-        const client = await clientPromise;
-        const db = client.db();
-        const collection = db.collection('questionBank');
+        const body = await request.json().catch(() => ({}));
+        const {
+            action = 'start',
+            jobId = null,
+            dryRun = true,
+            confirmProductionRepair = false,
+            batchDelayMs = 50,
+            maxBatchesThisRun = Infinity,
+        } = body;
 
-        let fixed = 0;
-        const allQuestions = await collection.find({}).toArray();
-
-        for (const q of allQuestions) {
-            if (!q.options || !Array.isArray(q.options)) continue;
-
-            let needsUpdate = false;
-            const newOptions = q.options.map(opt => {
-                if (typeof opt !== 'string') return opt;
-
-                let text = opt;
-
-                // Fix 1: \command(expr) → \command{expr}
-                const cmds = 'sqrt|vec|hat|bar|dot|ddot|tilde|overline|underline|mathbf|mathrm|mathit';
-                const re = new RegExp(`\\\\(${cmds})\\(([^)]+)\\)`, 'g');
-                text = text.replace(re, (m, cmd, content) => `\\${cmd}{${content}}`);
-
-                // Fix 2: No $ at all, starts with LaTeX command → wrap in $$
-                if (!text.includes('$') && /^\\[a-zA-Z]/.test(text.trim())) {
-                    text = `$$${text.trim()}$$`;
-                }
-
-                if (text !== opt) {
-                    needsUpdate = true;
-                    return text;
-                }
-                return opt;
-            });
-
-            // Also fix question text
-            let newQuestionText = q.question || '';
-            const cmdsQ = 'sqrt|vec|hat|bar|dot|ddot|tilde|overline|underline|mathbf|mathrm|mathit';
-            const reQ = new RegExp(`\\\\(${cmdsQ})\\(([^)]+)\\)`, 'g');
-            const fixedText = newQuestionText.replace(reQ, (m, cmd, content) => `\\${cmd}{${content}}`);
-            
-            if (fixedText !== newQuestionText) {
-                needsUpdate = true;
-                newQuestionText = fixedText;
-            }
-
-            if (needsUpdate) {
-                await collection.updateOne(
-                    { _id: q._id },
-                    { $set: { options: newOptions, question: newQuestionText, updatedAt: new Date() } }
-                );
-                fixed++;
-            }
+        if (!dryRun && !confirmProductionRepair && (action === 'start' || action === 'resume' || action === 'retry_failed')) {
+            return Response.json(
+                { error: 'Explicit confirmProductionRepair: true is required to write repairs to questionBank.' },
+                { status: 400 }
+            );
         }
 
-        return Response.json({ success: true, message: `Fixed ${fixed} questions in the centralized Question Bank`, fixed });
+        const client = await clientPromise;
+        const db = client.db('testseries');
 
+        if (action === 'pause' || action === 'cancel') {
+            if (!jobId) return Response.json({ error: 'jobId is required' }, { status: 400 });
+            const nextStatus = action === 'pause' ? 'PAUSED' : 'CANCELLED';
+            const res = await db.collection(JOBS_COLLECTION).findOneAndUpdate(
+                { jobId },
+                { $set: { status: nextStatus, updatedAt: new Date() } },
+                { returnDocument: 'after' }
+            );
+            if (!res) return Response.json({ error: 'Job not found' }, { status: 404 });
+            return Response.json({ success: true, ...formatJobProgress(res) });
+        }
+
+        if (action === 'retry_failed') {
+            if (!jobId) return Response.json({ error: 'jobId is required' }, { status: 400 });
+            const retryRes = await retryFailedLatexRecords(db, jobId, { dryRun });
+            return Response.json({ success: true, ...retryRes });
+        }
+
+        const job = await runAdaptiveLatexJob(db, {
+            jobId: action === 'resume' ? jobId : null,
+            dryRun,
+            batchDelayMs: Math.max(0, Math.min(5000, Number(batchDelayMs) || 50)),
+            maxBatchesThisRun: Number.isFinite(Number(maxBatchesThisRun)) ? Number(maxBatchesThisRun) : Infinity,
+        });
+
+        return Response.json({
+            success: job.status === 'COMPLETED' || job.status === 'PAUSED',
+            message: `LaTeX adaptive batch job ${job.jobId} is ${job.status} (repaired: ${job.totalRepaired}, scanned: ${job.totalScanned}/${job.totalEligible})`,
+            fixed: job.totalRepaired,
+            ...formatJobProgress(job),
+        });
     } catch (e) {
-        return Response.json({ error: e.message }, { status: 500 });
+        const status = e.statusCode || 500;
+        return Response.json({ error: e.message }, { status });
     }
 }

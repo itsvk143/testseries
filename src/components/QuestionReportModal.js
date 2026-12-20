@@ -7,6 +7,7 @@ import {
     CATEGORY_GROUPS,
     REPORT_STATUSES
 } from '@/lib/reportConstants';
+import { normalizeCanonicalDifficulty } from '@/lib/difficulty';
 
 export default function QuestionReportModal({
     isOpen,
@@ -84,7 +85,7 @@ export default function QuestionReportModal({
                     correctAnswer: question.correctAnswer,
                     explanation: question.explanation || '',
                     type: question.type || 'MCQ',
-                    difficulty: question.difficulty || 'Medium'
+                    difficulty: normalizeCanonicalDifficulty(question.difficulty, { fallback: null })
                 }
             };
 

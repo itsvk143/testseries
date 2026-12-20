@@ -60,9 +60,13 @@ function CustomMongoDBAdapter(clientPromise) {
             }
 
             if (!user && account.email) {
-                user = await db.collection('users').findOne({
-                    email: { $regex: new RegExp(`^${account.email.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') }
-                });
+                const normalizedAccEmail = account.email.toLowerCase().trim();
+                user = await db.collection('users').findOne({ email: normalizedAccEmail });
+                if (!user) {
+                    user = await db.collection('users').findOne({
+                        email: { $regex: new RegExp(`^${normalizedAccEmail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') }
+                    });
+                }
             }
 
             if (!user) {
@@ -91,11 +95,13 @@ function CustomMongoDBAdapter(clientPromise) {
             const client = await clientPromise;
             const db = client.db('testseries');
             const normalizedEmail = email.toLowerCase().trim();
-            const escaped = normalizedEmail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-            const user = await db.collection('users').findOne({
-                email: { $regex: new RegExp(`^${escaped}$`, 'i') }
-            });
+            let user = await db.collection('users').findOne({ email: normalizedEmail });
+            if (!user) {
+                const escaped = normalizedEmail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                user = await db.collection('users').findOne({
+                    email: { $regex: new RegExp(`^${escaped}$`, 'i') }
+                });
+            }
 
             if (!user) return null;
             const { _id, id: _legacyId, ...rest } = user;
@@ -141,10 +147,13 @@ function CustomMongoDBAdapter(clientPromise) {
 
             // Guard against duplicate user creation if race condition occurs
             if (normalizedEmail) {
-                const escaped = normalizedEmail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                const existing = await db.collection('users').findOne({
-                    email: { $regex: new RegExp(`^${escaped}$`, 'i') }
-                });
+                let existing = await db.collection('users').findOne({ email: normalizedEmail });
+                if (!existing) {
+                    const escaped = normalizedEmail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    existing = await db.collection('users').findOne({
+                        email: { $regex: new RegExp(`^${escaped}$`, 'i') }
+                    });
+                }
                 if (existing) {
                     const { _id, id: _legacyId, ...rest } = existing;
                     return { ...rest, id: _id.toString() };
@@ -430,9 +439,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                         ]
                     }, { sort: { createdAt: -1 } });
 
-                    const existingUser = await db.collection('users').findOne({
-                        email: { $regex: new RegExp(`^${escaped}$`, 'i') }
-                    });
+                    let existingUser = await db.collection('users').findOne({ email: normalizedEmail });
+                    if (!existingUser) {
+                        existingUser = await db.collection('users').findOne({
+                            email: { $regex: new RegExp(`^${escaped}$`, 'i') }
+                        });
+                    }
 
                     if (existingUser?.accountStatus === 'SUSPENDED') {
                         await logSecurityEvent({

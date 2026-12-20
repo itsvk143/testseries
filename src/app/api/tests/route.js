@@ -3,6 +3,7 @@ import path from 'path';
 import crypto from 'crypto';
 import { auth } from '@/lib/auth';
 import clientPromise from '@/lib/mongodb';
+import { normalizeCanonicalDifficulty } from '@/lib/difficulty';
 
 // Path to custom tests JSON
 const dataFilePath = path.join(process.cwd(), 'src/data/tests', 'custom_tests.json');
@@ -94,7 +95,7 @@ async function getDynamicSubtopicTests(exam) {
                 duration: p.duration || 60,
                 totalMarks: p.totalMarks || (p.questionsCount * 4),
                 questionsCount: p.questionsCount || (isNeet ? 45 : 25),
-                difficulty: p.difficulty || 'Moderate',
+                difficulty: normalizeCanonicalDifficulty(p.difficulty, { fallback: null }),
                 description: `Subtopic Practice Test for ${subtopicName} (${chapterName})`
             });
         }
@@ -169,7 +170,7 @@ async function getDynamicJeeSubjectTests() {
                 duration: p.duration || 60,
                 totalMarks: p.totalMarks || (p.questionsCount * 4),
                 questionsCount: p.questionsCount,
-                difficulty: p.difficulty || 'Mixed',
+                difficulty: p.difficulty ? (String(p.difficulty).trim().toLowerCase() === 'mixed' ? 'Mixed' : normalizeCanonicalDifficulty(p.difficulty, { fallback: null })) : 'Mixed',
                 description: p.description || (chapters.length > 0 ? `Chapters: ${chapters.join(', ')}` : 'Subjectwise Practice Test')
             };
         });
@@ -218,7 +219,7 @@ async function getNeetChapterTest3Overrides() {
             questionsCount: p.questionsCount,
             totalMarks: p.questionsCount * 4,
             duration: p.duration || 60,
-            difficulty: 'MODERATE',
+            difficulty: 'Moderate',
             isRegularChapterCard: true,
             description: `Chapter-wise test on ${chapterName}${subjectName ? ` (${subjectName})` : ''}. Comprehensive test with ${p.questionsCount} questions.`
         };

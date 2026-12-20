@@ -6,6 +6,7 @@ import {
     validateCategories
 } from '@/lib/questionReportModel';
 import { checkRateLimit, getClientIp } from '@/lib/security';
+import { normalizeCanonicalDifficulty } from '@/lib/difficulty';
 
 export async function POST(request) {
     try {
@@ -79,7 +80,7 @@ export async function POST(request) {
                         correctOption: qDoc.correctOption || cleanSnapshot.correctOption || '',
                         correctAnswer: qDoc.correctAnswer !== undefined ? qDoc.correctAnswer : cleanSnapshot.correctAnswer,
                         explanation: qDoc.explanation || cleanSnapshot.explanation || '',
-                        difficulty: qDoc.difficulty || cleanSnapshot.difficulty || 'Medium',
+                        difficulty: normalizeCanonicalDifficulty(qDoc.difficulty ?? cleanSnapshot.difficulty, { fallback: null }),
                         type: qDoc.type || qDoc.questionType || cleanSnapshot.type || 'MCQ'
                     };
                 }
@@ -96,7 +97,7 @@ export async function POST(request) {
                 question: cleanSnapshot.question || '',
                 image: cleanSnapshot.image || '',
                 options: cleanSnapshot.options || [],
-                difficulty: cleanSnapshot.difficulty || 'Medium',
+                difficulty: normalizeCanonicalDifficulty(cleanSnapshot.difficulty, { fallback: null }),
                 type: cleanSnapshot.type || 'MCQ'
             };
         }

@@ -93,8 +93,8 @@ export async function requireAdminSession(authFn) {
 }
 
 /**
- * Strips answer keys and explanations from a question object
- * before returning it to a student prior to test submission.
+ * Strips answer keys, explanations, and internal difficulty-scoring metadata
+ * from a question object before returning it to a student.
  */
 export function stripQuestionAnswerKeys(q) {
     if (!q || typeof q !== 'object') return q;
@@ -105,6 +105,12 @@ export function stripQuestionAnswerKeys(q) {
         explanation: _exp,
         solution: _sol,
         solutionText: _solText,
+        difficultyScore: _ds,
+        difficultyLevel: _dl,
+        reasoningComplexity: _rc,
+        pollSortRank: _psr,
+        difficultyAuditUpdatedAt: _dau,
+        difficultyAuditedAt: _da,
         ...safeQuestion
     } = q;
     return safeQuestion;

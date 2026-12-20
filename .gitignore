@@ -47,5 +47,6 @@ next-env.d.ts
 scratch/
 migration_backups/
 mongodb-backup/
+mongodb-local-backups/
 __pycache__/
 *.pyc

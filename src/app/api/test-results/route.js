@@ -43,9 +43,16 @@ export async function POST(request) {
         adminEmails.includes(userEmail);
 
     if (!isUserAdmin) {
-        const user = await db.collection('users').findOne({
-            email: buildExactEmailRegex(userEmail)
-        });
+        let user = await db.collection('users').findOne(
+            { email: userEmail },
+            { projection: { _id: 1, email: 1, paymentStatus: 1, accountStatus: 1, exam: 1, paidExam: 1, approvals: 1, authorizationExpiryDate: 1, freeAccess: 1, isApproved: 1, hasPaidAccess: 1 } }
+        );
+        if (!user) {
+            user = await db.collection('users').findOne(
+                { email: buildExactEmailRegex(userEmail) },
+                { projection: { _id: 1, email: 1, paymentStatus: 1, accountStatus: 1, exam: 1, paidExam: 1, approvals: 1, authorizationExpiryDate: 1, freeAccess: 1, isApproved: 1, hasPaidAccess: 1 } }
+            );
+        }
 
         const access = checkTestAccess(user, testId, examType);
         if (!access.allowed && !access.authorized) {
@@ -225,6 +232,16 @@ export async function GET(request) {
     const testId = searchParams.get('testId');
     // Fix #4 — lean=1 strips heavy questions[] snapshot, used by dashboard
     const lean = searchParams.get('lean') === '1';
+    const rawPage = searchParams.get('page');
+    const rawLimit = searchParams.get('limit');
+    const hasPaginationParam = rawPage !== null || rawLimit !== null;
+    const page = rawPage !== null ? Number(rawPage) : 1;
+    const limit = rawLimit !== null ? Number(rawLimit) : 100;
+
+    if ((rawPage !== null && (!Number.isInteger(page) || page < 1)) ||
+        (rawLimit !== null && (!Number.isInteger(limit) || limit < 1 || limit > 100))) {
+        return Response.json({ error: 'Invalid pagination parameters. page >= 1 and 1 <= limit <= 100 required.' }, { status: 400 });
+    }
 
     const client = await clientPromise;
     const db = client.db('testseries');
@@ -242,9 +259,16 @@ export async function GET(request) {
             adminEmails.includes(userEmail);
 
         if (!isUserAdmin) {
-            const user = await db.collection('users').findOne({
-                email: buildExactEmailRegex(userEmail)
-            });
+            let user = await db.collection('users').findOne(
+                { email: userEmail },
+                { projection: { _id: 1, email: 1, paymentStatus: 1, accountStatus: 1, exam: 1, paidExam: 1, approvals: 1, authorizationExpiryDate: 1, freeAccess: 1, isApproved: 1, hasPaidAccess: 1 } }
+            );
+            if (!user) {
+                user = await db.collection('users').findOne(
+                    { email: buildExactEmailRegex(userEmail) },
+                    { projection: { _id: 1, email: 1, paymentStatus: 1, accountStatus: 1, exam: 1, paidExam: 1, approvals: 1, authorizationExpiryDate: 1, freeAccess: 1, isApproved: 1, hasPaidAccess: 1 } }
+                );
+            }
             const access = checkTestAccess(user, testId);
             if (!access.allowed && !access.authorized) {
                 return Response.json({ error: 'ACCESS_DENIED', message: access.message || 'Access denied to this test.' }, { status: 403 });
@@ -255,13 +279,22 @@ export async function GET(request) {
 
     // Build projection — always exclude questions[] in lean mode
     const projection = lean ? { questions: 0 } : {};
+    const skip = (page - 1) * limit;
 
+    const total = rawPage !== null ? await db.collection('testResults').countDocuments(query) : null;
     const results = await db.collection('testResults')
         .find(query, { projection })
-        .sort({ attemptedAt: -1 })
+        .sort({ attemptedAt: -1, _id: -1 })
+        .skip(skip)
+        .limit(limit)
         .toArray();
 
-    if (results.length === 0) return Response.json([]);
+    if (results.length === 0) {
+        if (rawPage !== null) {
+            return Response.json({ items: [], page, limit, total, totalPages: Math.ceil(total / limit), hasNextPage: false, hasPreviousPage: page > 1 });
+        }
+        return Response.json([]);
+    }
 
     const activeRankFilter = {
         status: { $nin: ['RESET', 'DELETED'] },
@@ -312,6 +345,19 @@ export async function GET(request) {
             totalLiveStudents: boards.liveBoard.totalStudents,
         };
     });
+
+    if (rawPage !== null) {
+        const totalPages = Math.ceil(total / limit);
+        return Response.json({
+            items: resultsWithRank,
+            page,
+            limit,
+            total,
+            totalPages,
+            hasNextPage: page < totalPages,
+            hasPreviousPage: page > 1,
+        });
+    }
 
     return Response.json(resultsWithRank);
 }

@@ -14,7 +14,16 @@ function buildPrompt({ exam, subject, chapter, subtopic, classGrade, count, test
     const topicLabel = subtopic || chapter || subject || `${examLabel} syllabus`;
     const difficultyLabel = difficulty && difficulty !== 'Mixed'
         ? `${difficulty} difficulty`
-        : 'Hard difficulty (JEE/NEET advanced level)';
+        : 'Difficult to Very Difficult (JEE/NEET advanced level)';
+
+    const difficultyRubric = `
+CANONICAL 5-LEVEL DIFFICULTY DEFINITIONS (use ONLY these exact labels when specifying difficulty):
+- "Easy": Direct recall, single definition/formula, or one-step application.
+- "Moderate": Standard 2-step conceptual reasoning or routine textbook application.
+- "Difficult": Multi-step problem solving, non-trivial concept linkage, or tricky edge-case analysis.
+- "Very Difficult": Deep conceptual synthesis across multiple chapters/mechanisms with demanding analytical reasoning.
+- "Extremely Difficult": Olympiad/toughest JEE Advanced level requiring novel insight and multi-concept derivation.
+Keep "Difficult", "Very Difficult", and "Extremely Difficult" distinct. Never emit legacy labels such as "Medium" or "Hard".`;
 
     const subjectLower = (subject || '').toLowerCase();
 
@@ -125,6 +134,7 @@ GENERAL REQUIREMENTS:
   * Units and chemical reactions: use standard KaTeX notations like $\\text{m/s}^2$ or $\\ce{H2SO4}$.
 - HIGH ENTROPY SEED [${Math.random().toString(36).substr(2, 9)}]: Every question must be on a DIFFERENT sub-concept. No two questions should test the same idea.
 - CRITICAL: Ensure JSON array is completely and perfectly closed.
+${difficultyRubric}
 
 Respond ONLY with a valid JSON array. No extra text, no markdown, no code fences.
 Format:

@@ -45,7 +45,7 @@ export const generateTests = (category, countOrChapters, type, subjectName = nul
             questionsCount: (type === 'SUBJECT' || type === 'CHAPTER' || type === 'SUBTOPIC')
                 ? (category === 'neet' ? 45 : (category === 'bitsat' ? (type === 'SUBTOPIC' ? 20 : (type === 'CHAPTER' ? 20 : 30)) : 25))
                 : (category === 'neet' ? 180 : (category === 'jee-mains' ? 75 : (category === 'bitsat' ? 130 : 90))),
-            difficulty: ['Easy', 'Medium', 'Hard'][Math.floor(Math.random() * 3)],
+            difficulty: ['Easy', 'Moderate', 'Difficult'][Math.floor(Math.random() * 3)],
             description: description,
         };
     });
@@ -87,7 +87,7 @@ export const generateChapterTests = (category, chaptersList, subjectName, classG
             duration: category === 'bitsat' ? 45 : 60,
             totalMarks: category === 'neet' ? 180 : (category === 'bitsat' ? 60 : 100),
             questionsCount: category === 'neet' ? 45 : (category === 'bitsat' ? 20 : 25),
-            difficulty: 'Medium',
+            difficulty: 'Moderate',
             description: `Additional chapterwise practice test on ${itemName} (${subjectName}).`
         });
 
@@ -136,7 +136,7 @@ export const generateChapterTests = (category, chaptersList, subjectName, classG
                     totalMarks: qCount * 4,
                     questionsCount: qCount,
                     targetQuestionsCount: qCount,
-                    difficulty: isBFC ? 'Medium' : 'Hard',
+                    difficulty: isBFC ? 'Moderate' : 'Difficult',
                     difficultyTier: isBFC ? 'Practice Test 3' : 'AR Special',
                     isSpecial: false,
                     description: isBFC ? `Chapterwise Practice Test 3 on ${itemName} (${subjectName}).` : `Dedicated Assertion–Reasoning Special Test on ${itemName} (${subjectName}).`
@@ -160,7 +160,7 @@ export const generateChapterTests = (category, chaptersList, subjectName, classG
                     totalMarks: 180,
                     questionsCount: 45,
                     targetQuestionsCount: isCoord ? undefined : 45,
-                    difficulty: isCoord ? 'MODERATE' : (isBC ? 'Medium' : 'Hard'),
+                    difficulty: isCoord ? 'Moderate' : (isBC ? 'Moderate' : 'Difficult'),
                     difficultyTier: isCoord ? undefined : (isBC ? 'Practice Test 4' : 'AR Special'),
                     isRegularChapterCard: isCoord,
                     isSpecial: !isBC && !isCoord,
@@ -195,7 +195,7 @@ export const generateSubjectTests = (category, subjectName, classGrade, testConf
             duration: 60,
             totalMarks: category === 'neet' ? 180 : 100,
             questionsCount: category === 'neet' ? 45 : 25,
-            difficulty: ['Easy', 'Medium', 'Hard'][i % 3],
+            difficulty: ['Easy', 'Moderate', 'Difficult'][i % 3],
             description,
             syllabus: {
                 [subjectName]: chapters
@@ -266,7 +266,7 @@ export const generatePartTests = (category, syllabusOrCount, subjectChaptersMap 
             duration: 180,
             totalMarks: category === 'neet' ? 720 : (category === 'bitsat' ? 390 : 300),
             questionsCount: category === 'neet' ? 180 : (category === 'jee-mains' ? 75 : (category === 'bitsat' ? 130 : 90)),
-            difficulty: ['Easy', 'Medium', 'Hard'][i % 3],
+            difficulty: ['Easy', 'Moderate', 'Difficult'][i % 3],
             description: `Part Syllabus Test covering targeted chapters across all subjects.`,
             syllabus: syllabusObj
         });
@@ -297,7 +297,7 @@ export const generatePartTests = (category, syllabusOrCount, subjectChaptersMap 
             duration: 180,
             totalMarks: category === 'neet' ? 720 : (category === 'bitsat' ? 390 : 300),
             questionsCount: category === 'neet' ? 180 : (category === 'jee-mains' ? 75 : (category === 'bitsat' ? 130 : 90)),
-            difficulty: ['Easy', 'Medium', 'Hard'][(i + 1) % 3],
+            difficulty: ['Easy', 'Moderate', 'Difficult'][(i + 1) % 3],
             description: `Part Syllabus Test covering targeted chapters across all subjects.`,
             syllabus: syllabusObj
         });
@@ -457,7 +457,7 @@ export const generateSundayTests = (category, ...args) => {
             duration: 180,
             totalMarks: category === 'neet' ? 720 : 300,
             questionsCount: category === 'neet' ? 180 : (category === 'jee-mains' ? 75 : 90),
-            difficulty: ['Easy', 'Medium', 'Hard'][i % 3],
+            difficulty: ['Easy', 'Moderate', 'Difficult'][i % 3],
             description: `Weekly ${titlePrefix} available for 48 hours. \n${syllabusDescription}`,
             liveStart: liveStart.toISOString(),
             liveEnd: liveEnd.toISOString(),

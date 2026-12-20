@@ -3,14 +3,13 @@ import { useState, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 
 const LatexRenderer = dynamic(() => import('../../components/LatexRenderer'), { ssr: false });
+import {
+    EXPLORER_DIFFICULTY_GROUPS,
+    getFiveLevelDifficultyKey,
+    getDifficultyBadgeMeta,
+} from '../../lib/difficulty';
 
-export const normalizeDifficulty = (diff) => {
-    if (!diff) return 'MODERATE';
-    const s = String(diff).trim().toUpperCase();
-    if (s.includes('EASY')) return 'EASY';
-    if (s.includes('HARD') || s.includes('DIFF')) return 'DIFFICULT';
-    return 'MODERATE';
-};
+export const normalizeDifficulty = (diff) => getFiveLevelDifficultyKey(diff);
 
 export default function QuestionMappingModal({
     question,
@@ -175,25 +174,30 @@ export default function QuestionMappingModal({
                             <span style={{ fontSize: '0.72rem', background: 'rgba(168, 85, 247, 0.15)', color: '#c084fc', padding: '2px 8px', borderRadius: '4px', fontWeight: '600' }}>
                                 {question.type || 'MCQ'}
                             </span>
-                            <span style={{
-                                fontSize: '0.72rem',
-                                fontWeight: 'bold',
-                                padding: '2px 8px',
-                                borderRadius: '4px',
-                                background: normalizeDifficulty(question.difficulty) === 'EASY' ? 'rgba(16,185,129,0.2)' : normalizeDifficulty(question.difficulty) === 'DIFFICULT' ? 'rgba(239,68,68,0.2)' : 'rgba(245,158,11,0.2)',
-                                color: normalizeDifficulty(question.difficulty) === 'EASY' ? '#34d399' : normalizeDifficulty(question.difficulty) === 'DIFFICULT' ? '#f87171' : '#fbbf24',
-                                border: `1px solid ${normalizeDifficulty(question.difficulty) === 'EASY' ? '#10b981' : normalizeDifficulty(question.difficulty) === 'DIFFICULT' ? '#ef4444' : '#f59e0b'}55`
-                            }}>
-                                {normalizeDifficulty(question.difficulty) === 'EASY' ? '🟢 EASY' : normalizeDifficulty(question.difficulty) === 'DIFFICULT' ? '🔴 DIFFICULT' : '🟡 MODERATE'}
-                            </span>
+                            {(() => {
+                                const meta = getDifficultyBadgeMeta(question.difficulty);
+                                return (
+                                    <span style={{
+                                        fontSize: '0.72rem',
+                                        fontWeight: 'bold',
+                                        padding: '2px 8px',
+                                        borderRadius: '4px',
+                                        background: meta.bg,
+                                        color: meta.color,
+                                        border: `1px solid ${meta.border}55`
+                                    }}>
+                                        {meta.emoji} {meta.shortLabel}
+                                    </span>
+                                );
+                            })()}
                         </div>
 
                         {onUpdateDifficulty && (
                             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                                 <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Set Level:</span>
                                 <select
-                                    value={normalizeDifficulty(question.difficulty)}
-                                    onChange={(e) => onUpdateDifficulty(question._id, e.target.value)}
+                                    value={normalizeDifficulty(question.difficulty) === 'UNSPECIFIED' ? '' : normalizeDifficulty(question.difficulty)}
+                                    onChange={(e) => { if (e.target.value) onUpdateDifficulty(question._id, e.target.value); }}
                                     style={{
                                         background: 'rgba(15, 23, 42, 0.9)',
                                         border: '1px solid rgba(255, 255, 255, 0.2)',
@@ -204,9 +208,12 @@ export default function QuestionMappingModal({
                                         cursor: 'pointer'
                                     }}
                                 >
-                                    <option value="EASY">🟢 EASY</option>
-                                    <option value="MODERATE">🟡 MODERATE</option>
-                                    <option value="DIFFICULT">🔴 DIFFICULT</option>
+                                    {normalizeDifficulty(question.difficulty) === 'UNSPECIFIED' && (
+                                        <option value="">⚪ UNSPECIFIED</option>
+                                    )}
+                                    {EXPLORER_DIFFICULTY_GROUPS.map(g => (
+                                        <option key={g.key} value={g.key}>{g.emoji} {g.shortLabel}</option>
+                                    ))}
                                 </select>
                             </div>
                         )}

@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { MANDATORY_CHECK_KEYS, MANDATORY_CHECK_LABELS } from './testAuditConstants.js';
+import { normalizeCanonicalDifficulty } from './difficulty.js';
 export { MANDATORY_CHECK_KEYS, MANDATORY_CHECK_LABELS };
 
 /**
@@ -144,7 +145,7 @@ export async function validateImportedAuditReport(report, db) {
                 storedAnswer: rawQ.storedAnswer ?? rawQ.correctAnswer ?? rawQ.correctOption ?? '',
                 derivedAnswer: rawQ.derivedAnswer || normalizedChecks.answerCorrect?.derivedAnswer || '',
                 storedExplanation: rawQ.storedExplanation || rawQ.explanation || '',
-                difficulty: rawQ.difficulty || 'Medium',
+                difficulty: normalizeCanonicalDifficulty(rawQ.difficulty, { fallback: null }),
                 aiResult,
                 checks: normalizedChecks,
                 optionChecks: normalizedOptionChecks,
