@@ -11,11 +11,8 @@ import {
 } from './difficulty.js';
 
 export const SCORE_BANDS = Object.freeze([
-    Object.freeze({ key: '1.00-1.09', label: '1.00–1.09', min: 1.0, max: 1.1, maxInclusive: false, group: 'EASY' }),
-    Object.freeze({ key: '1.10-1.19', label: '1.10–1.19', min: 1.1, max: 1.2, maxInclusive: false, group: 'EASY' }),
-    Object.freeze({ key: '1.20-1.29', label: '1.20–1.29', min: 1.2, max: 1.3, maxInclusive: false, group: 'EASY' }),
-    Object.freeze({ key: '1.30-1.39', label: '1.30–1.39', min: 1.3, max: 1.4, maxInclusive: false, group: 'EASY' }),
-    Object.freeze({ key: '1.40-1.49', label: '1.40–1.49', min: 1.4, max: 1.5, maxInclusive: false, group: 'EASY' }),
+    Object.freeze({ key: '1.00-1.24', label: '1.00–1.24', min: 1.0, max: 1.25, maxInclusive: false, group: 'EASY' }),
+    Object.freeze({ key: '1.25-1.49', label: '1.25–1.49', min: 1.25, max: 1.5, maxInclusive: false, group: 'EASY' }),
     Object.freeze({ key: '1.50-1.59', label: '1.50–1.59', min: 1.5, max: 1.6, maxInclusive: false, group: 'EASY' }),
     Object.freeze({ key: '1.60-1.69', label: '1.60–1.69', min: 1.6, max: 1.7, maxInclusive: false, group: 'EASY' }),
     Object.freeze({ key: '1.70-1.79', label: '1.70–1.79', min: 1.7, max: 1.8, maxInclusive: false, group: 'EASY' }),
@@ -37,8 +34,11 @@ export const SCORE_SORT_OPTIONS = Object.freeze([
     Object.freeze({ key: 'score_desc', label: 'Difficulty Score: High to Low' }),
     Object.freeze({ key: 'difficulty_asc', label: 'Difficulty: Easy to Extremely Difficult' }),
     Object.freeze({ key: 'difficulty_desc', label: 'Difficulty: Extremely Difficult to Easy' }),
-    Object.freeze({ key: 'unscored_first', label: 'Unscored Questions First' }),
-    Object.freeze({ key: 'unscored_last', label: 'Unscored Questions Last' }),
+    Object.freeze({ key: 'question_id', label: 'Question ID' }),
+    Object.freeze({ key: 'recently_added', label: 'Recently Added' }),
+    Object.freeze({ key: 'unscored_first', label: 'Unscored First' }),
+    Object.freeze({ key: 'unscored_last', label: 'Unscored Last' }),
+    Object.freeze({ key: 'mismatches_first', label: 'Mismatches First' }),
 ]);
 
 const BAND_BY_KEY = Object.freeze(Object.fromEntries(SCORE_BANDS.map((b) => [b.key, b])));
@@ -181,6 +181,80 @@ export function validateCustomScoreRange(minRaw, maxRaw) {
     return { ok: true, active: true, min, max, error: null };
 }
 
+const EDITABLE_SCORE_FORMAT_RE = /^\d+(?:\.\d{1,2})?$/;
+
+/**
+ * Strictly validates an admin-edited numerical difficulty score:
+ * - Required, non-empty numeric value (no signs, whitespace, scientific notation, or coercion)
+ * - Range: 1.00 to 5.00 inclusive
+ * - Maximum precision: 2 decimal places
+ * Reuses expectedDifficultyFromScore() — zero duplicate classification logic.
+ */
+export function validateEditableDifficultyScore(rawValue) {
+    if (rawValue === undefined || rawValue === null) {
+        return { ok: false, value: null, classification: null, bandKey: null, error: 'New difficulty score is required.' };
+    }
+    if (typeof rawValue !== 'string' && typeof rawValue !== 'number') {
+        return { ok: false, value: null, classification: null, bandKey: null, error: 'Difficulty score must be a valid decimal number.' };
+    }
+    if (typeof rawValue === 'number' && !Number.isFinite(rawValue)) {
+        return { ok: false, value: null, classification: null, bandKey: null, error: 'Difficulty score must be a finite number.' };
+    }
+
+    const str = String(rawValue).trim();
+    if (str === '') {
+        return { ok: false, value: null, classification: null, bandKey: null, error: 'New difficulty score is required.' };
+    }
+    if (!EDITABLE_SCORE_FORMAT_RE.test(str)) {
+        return {
+            ok: false,
+            value: null,
+            classification: null,
+            bandKey: null,
+            error: 'Enter a valid score between 1.00 and 5.00 with at most 2 decimal places.',
+        };
+    }
+
+    const numeric = Number(str);
+    if (!Number.isFinite(numeric) || numeric < 1.0 || numeric > 5.0) {
+        return {
+            ok: false,
+            value: null,
+            classification: null,
+            bandKey: null,
+            error: 'Difficulty score must be between 1.00 and 5.00.',
+        };
+    }
+
+    const parsed = parseScoreStatus(numeric);
+    const classification = expectedDifficultyFromScore(numeric);
+    return {
+        ok: true,
+        value: numeric,
+        displayValue: numeric.toFixed(2),
+        classification,
+        bandKey: parsed.bandKey,
+        error: null,
+    };
+}
+
+/**
+ * Validates the mandatory reason for an admin difficulty score modification.
+ */
+export function validateScoreEditReason(rawReason) {
+    if (typeof rawReason !== 'string') {
+        return { ok: false, reason: '', error: 'Reason for modification is required.' };
+    }
+    const trimmed = rawReason.trim();
+    if (trimmed.length < 3) {
+        return { ok: false, reason: '', error: 'Please provide a clear reason (at least 3 characters).' };
+    }
+    if (trimmed.length > 500) {
+        return { ok: false, reason: '', error: 'Reason must be 500 characters or fewer.' };
+    }
+    return { ok: true, reason: trimmed, error: null };
+}
+
 /**
  * Exact unrounded numeric membership check for any of the 15 score filter keys.
  */
@@ -257,7 +331,8 @@ export function buildMongoCustomScoreFilter(min, max) {
 }
 
 /**
- * Stable comparator supporting all 6 required admin sort options.
+ * Stable comparator supporting all admin sort options (including Question ID,
+ * Recently Added, Unscored First/Last, and Mismatches First).
  */
 export function compareForAdminScoreView(a, b, sortKey = 'score_asc') {
     const pa = parseScoreStatus(a?.difficultyScore);
@@ -266,7 +341,9 @@ export function compareForAdminScoreView(a, b, sortKey = 'score_asc') {
     const bValid = pb.status === 'SCORED';
     const aUnscored = pa.status === 'NOT_SCORED';
     const bUnscored = pb.status === 'NOT_SCORED';
-    const tie = () => String(a?._id ?? a?.id ?? '').localeCompare(String(b?._id ?? b?.id ?? ''));
+    const idA = String(a?._id ?? a?.id ?? '');
+    const idB = String(b?._id ?? b?.id ?? '');
+    const tie = () => idA.localeCompare(idB);
 
     switch (sortKey) {
         case 'score_desc': {
@@ -290,6 +367,22 @@ export function compareForAdminScoreView(a, b, sortKey = 'score_asc') {
             if (ra === 0) return 1;
             if (rb === 0) return -1;
             return ra !== rb ? rb - ra : tie();
+        }
+        case 'question_id': {
+            return tie();
+        }
+        case 'recently_added': {
+            const da = a?.createdAt ? new Date(a.createdAt).getTime() : 0;
+            const db = b?.createdAt ? new Date(b.createdAt).getTime() : 0;
+            if (da !== db) return db - da;
+            return idB.localeCompare(idA);
+        }
+        case 'mismatches_first': {
+            const ma = evaluateScoreLabelMatch(a?.difficultyScore, a?.difficulty).isMismatch;
+            const mb = evaluateScoreLabelMatch(b?.difficultyScore, b?.difficulty).isMismatch;
+            if (ma !== mb) return ma ? -1 : 1;
+            if (aValid && bValid) return pa.numericValue !== pb.numericValue ? pa.numericValue - pb.numericValue : tie();
+            return tie();
         }
         case 'unscored_first': {
             if (aUnscored !== bUnscored) return aUnscored ? -1 : 1;

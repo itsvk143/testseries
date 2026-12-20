@@ -159,7 +159,9 @@ test('Admin explorer, QuestionMappingModal, and TestMappingPanel support 5 level
     assert.equal(adminPage.includes('VERY_DIFFICULT'), true);
     assert.equal(adminPage.includes('EXTREMELY_DIFFICULT'), true);
     assert.equal(adminPage.includes('validateDifficultyForPersistence'), true);
-    assert.equal(adminPage.includes("setExplorerDifficultyFilter('ALL')"), true);
+    const explorerPage = fs.readFileSync(path.join(REPO_ROOT, 'src/app/admin/UnifiedQuestionExplorer.js'), 'utf8');
+    assert.equal(explorerPage.includes("setDifficultyFilter('ALL')"), true);
+    assert.equal(explorerPage.includes('CANONICAL_DIFFICULTY_LABELS'), true);
 
     const qModal = fs.readFileSync(path.join(REPO_ROOT, 'src/app/admin/QuestionMappingModal.js'), 'utf8');
     assert.equal(qModal.includes('getFiveLevelDifficultyKey'), true);

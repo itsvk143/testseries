@@ -1,25 +1,31 @@
 import { ObjectId } from 'mongodb';
 import clientPromise from '@/lib/mongodb';
 import { auth } from '@/lib/auth';
+import { formatQuestionToLegacy } from '@/lib/questionFormatter';
 import {
     SCORE_BANDS,
     SCORE_FILTER_KEYS,
-    parseScoreStatus,
     evaluateScoreLabelMatch,
     validateCustomScoreRange,
     buildMongoScoreBandFilter,
     buildMongoCustomScoreFilter,
     resolveScoreSubjectProfile,
 } from '@/lib/difficultyScore';
+import { getDifficultyScoreCacheVersion } from '@/lib/difficultyScoreCache';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 const NO_STORE_HEADERS = { 'Cache-Control': 'no-store, private' };
+const CACHE_TTL_MS = 60_000;
 
 const CHEMISTRY_ORGANIC_RE = /organic|hydrocarbon|haloalkane|haloarene|alcohol|phenol|ether|aldehyde|ketone|carboxylic|amine|biomolecule|polymer|reactive intermediate|name reaction|isomer|goc|basic principles of organic|purification/i;
 const CHEMISTRY_INORGANIC_RE = /periodic|chemical bonding|s-block|p-block|d- and f-block|d-block|f-block|coordination|hydrogen|metallurgy|isolation|qualitative|inorganic|salt analysis/i;
 const CHEMISTRY_PHYSICAL_RE = /kinetics|thermodynamic|equilibrium|electrochem|redox|atomic|solution|solid state|surface chemistry|mole|basic concepts|gaseous|states of matter/i;
+
+// Short-lived in-memory caches to keep unified Explorer fast with zero DB writes
+let _wholeBankCache = { ts: 0, version: 0, agg: null, facets: null, explorerCounts: null };
+let _testMappingCache = { ts: 0, data: null };
 
 function escapeRegex(str) {
     return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -70,6 +76,74 @@ function buildSubjectFilter(subject) {
     return { subject };
 }
 
+function buildChapterFilter(chapter, subject) {
+    if (!chapter || chapter === 'ALL') return null;
+    if (chapter === '__empty__' || chapter === '__uncategorized__') {
+        return { chapter: { $in: ['', null] } };
+    }
+    if (subject === 'Chemistry' && /^redox reactions\s*(?:&|and)\s*electrochemistry$/i.test(chapter.trim())) {
+        return { chapter: { $regex: /^(redox reactions(\s*(?:&|and)\s*electrochemistry)?|electrochemistry)$/i } };
+    }
+    const escaped = escapeRegex(chapter)
+        .replace(/\b(in|of)\b/gi, '(in|of)')
+        .replace(/(&|\band\b)/gi, '(&|and)');
+    return { chapter: { $regex: new RegExp(`^${escaped}$`, 'i') } };
+}
+
+function buildSubtopicFilter(subtopic) {
+    if (!subtopic || subtopic === 'ALL') return null;
+    if (subtopic === '__empty__' || subtopic === '__uncategorized__') {
+        return {
+            $or: [
+                { subTopic: { $in: ['', null] } },
+                { subtopic: { $in: ['', null] } },
+            ],
+        };
+    }
+    return { $or: [{ subTopic: subtopic }, { subtopic }, { topic: subtopic }] };
+}
+
+function buildQuestionTypeFilter(type) {
+    if (!type || type === 'ALL') return null;
+    const upper = type.toUpperCase();
+    if (upper === 'ASSERTION_REASON' || upper.includes('ASSERTION')) {
+        return { $or: [{ questionType: { $regex: /assertion/i } }, { type: { $regex: /assertion/i } }] };
+    }
+    if (upper === 'NUMERICAL') {
+        return { $or: [{ questionType: { $regex: /numeric/i } }, { type: { $regex: /numeric/i } }] };
+    }
+    if (upper === 'MCQ') {
+        return {
+            questionType: { $not: { $regex: /assertion|numeric/i } },
+            type: { $not: { $regex: /assertion|numeric/i } },
+        };
+    }
+    const safeT = escapeRegex(type);
+    return { $or: [{ type: { $regex: safeT, $options: 'i' } }, { questionType: { $regex: safeT, $options: 'i' } }] };
+}
+
+function buildDifficultyLabelFilter(difficulty) {
+    if (!difficulty || difficulty === 'ALL') return null;
+    const key = difficulty.trim();
+    const upper = key.toUpperCase();
+    if (key === 'Easy' || upper === 'EASY') return { difficulty: { $in: ['Easy', 'easy'] } };
+    if (key === 'Moderate' || upper === 'MODERATE') return { difficulty: { $in: ['Moderate', 'moderate', 'Medium', 'medium'] } };
+    if (key === 'Difficult' || upper === 'DIFFICULT') return { difficulty: { $in: ['Difficult', 'difficult', 'Hard', 'hard'] } };
+    if (key === 'Very Difficult' || upper === 'VERY_DIFFICULT') return { difficulty: { $in: ['Very Difficult', 'very difficult', 'Very Hard'] } };
+    if (key === 'Extremely Difficult' || upper === 'EXTREMELY_DIFFICULT') return { difficulty: { $in: ['Extremely Difficult', 'extremely difficult', 'Extremely Hard'] } };
+    if (upper === 'UNSPECIFIED') {
+        return {
+            $or: [
+                { difficulty: { $exists: false } },
+                { difficulty: null },
+                { difficulty: '' },
+                { difficulty: { $nin: ['Easy', 'easy', 'Moderate', 'moderate', 'Medium', 'medium', 'Difficult', 'difficult', 'Hard', 'hard', 'Very Difficult', 'very difficult', 'Very Hard', 'Extremely Difficult', 'extremely difficult', 'Extremely Hard'] } },
+            ],
+        };
+    }
+    return { difficulty: key };
+}
+
 function buildMismatchMongoCondition() {
     // Score is valid number in [1, 5] AND stored difficulty label disagrees with canonical expected band
     return {
@@ -84,14 +158,28 @@ function buildMismatchMongoCondition() {
     };
 }
 
-function buildDifficultyLabelFilter(difficulty) {
-    if (!difficulty || difficulty === 'ALL') return null;
-    if (difficulty === 'Easy') return { difficulty: { $in: ['Easy', 'easy'] } };
-    if (difficulty === 'Moderate') return { difficulty: 'Moderate' };
-    if (difficulty === 'Difficult') return { difficulty: 'Difficult' };
-    if (difficulty === 'Very Difficult') return { difficulty: 'Very Difficult' };
-    if (difficulty === 'Extremely Difficult') return { difficulty: 'Extremely Difficult' };
-    return { difficulty };
+function buildMismatchExpr() {
+    const scoreValid = {
+        $and: [
+            { $in: [{ $type: '$difficultyScore' }, ['int', 'long', 'double', 'decimal']] },
+            { $gte: ['$difficultyScore', 1.0] },
+            { $lte: ['$difficultyScore', 5.0] },
+        ],
+    };
+    return {
+        $and: [
+            scoreValid,
+            {
+                $or: [
+                    { $and: [{ $lt: ['$difficultyScore', 1.8] }, { $not: [{ $in: ['$difficulty', ['Easy', 'easy']] }] }] },
+                    { $and: [{ $gte: ['$difficultyScore', 1.8] }, { $lt: ['$difficultyScore', 2.6] }, { $not: [{ $in: ['$difficulty', ['Moderate', 'moderate', 'Medium', 'medium']] }] }] },
+                    { $and: [{ $gte: ['$difficultyScore', 2.6] }, { $lt: ['$difficultyScore', 3.4] }, { $not: [{ $in: ['$difficulty', ['Difficult', 'difficult', 'Hard', 'hard']] }] }] },
+                    { $and: [{ $gte: ['$difficultyScore', 3.4] }, { $lt: ['$difficultyScore', 4.2] }, { $not: [{ $in: ['$difficulty', ['Very Difficult', 'very difficult', 'Very Hard']] }] }] },
+                    { $and: [{ $gte: ['$difficultyScore', 4.2] }, { $lte: ['$difficultyScore', 5.0] }, { $not: [{ $in: ['$difficulty', ['Extremely Difficult', 'extremely difficult', 'Extremely Hard']] }] }] },
+                ],
+            },
+        ],
+    };
 }
 
 function buildScoreStatusSummaryFromGroup(rows) {
@@ -151,20 +239,35 @@ function buildScoreStatusSummaryFromGroup(rows) {
     };
 }
 
-function serializeQuestionItem(doc) {
+function classifyQuestionTypeBucket(typeVal, qTypeVal) {
+    const t = String(qTypeVal || typeVal || 'MCQ').toUpperCase();
+    if (t.includes('ASSERTION')) return 'ar';
+    if (t.includes('NUMERIC')) return 'num';
+    return 'mcq';
+}
+
+function serializeQuestionItem(doc, idx, testMappingData) {
     const evalRes = evaluateScoreLabelMatch(doc.difficultyScore, doc.difficulty);
+    const legacy = formatQuestionToLegacy(doc, idx + 1);
+    const idStr = String(doc._id);
+    const assignedTests = testMappingData?.qToTests?.get(idStr) || [];
+
     // Only include scoring metadata fields actually present on the document (zero fabrication)
     const scoringMetadata = {};
     for (const k of ['difficultyLevel', 'reasoningComplexity', 'pollSortRank', 'difficultyAuditedAt', 'difficultyAuditUpdatedAt', 'difficultyVerificationStatus']) {
         if (doc[k] !== undefined && doc[k] !== null) scoringMetadata[k] = doc[k];
     }
+
     return {
-        id: String(doc._id),
-        subject: doc.subject || 'Unknown',
+        ...legacy,
+        _id: idStr,
+        id: idStr,
+        subject: doc.subject || legacy.subject || 'Unknown',
         subjectProfile: resolveScoreSubjectProfile(doc),
-        chapter: doc.chapter || 'Unspecified',
+        chapter: doc.chapter || legacy.chapter || 'Unspecified',
         subtopic: doc.subTopic || doc.subtopic || doc.topic || 'Unspecified',
-        question: doc.question || doc.text || '',
+        subTopic: doc.subTopic || doc.subtopic || doc.topic || '',
+        question: doc.question || doc.text || legacy.text || '',
         questionType: doc.questionType || doc.type || 'MCQ',
         status: doc.status || (doc.isActive === false ? 'inactive' : 'Active'),
         difficulty: doc.difficulty ?? null,
@@ -177,7 +280,10 @@ function serializeQuestionItem(doc) {
         classificationMatch: evalRes.classificationMatch,
         isMismatch: evalRes.isMismatch,
         updatedAt: doc.updatedAt || null,
-        hasDiagram: Boolean(doc.hasDiagram || doc.image || doc.img),
+        createdAt: doc.createdAt || null,
+        hasDiagram: Boolean(doc.hasDiagram || doc.image || doc.img || doc.diagram),
+        assignedTests,
+        isAssigned: assignedTests.length > 0,
         scoringMetadata: Object.keys(scoringMetadata).length ? scoringMetadata : null,
     };
 }
@@ -225,6 +331,24 @@ function buildSortPipelineStages(sortKey) {
                 { $addFields: { _diffRank: diffRank, _diffMissing: { $cond: [{ $eq: [diffRank, 0] }, 1, 0] } } },
                 { $sort: { _diffMissing: 1, _diffRank: -1, _id: 1 } },
             ];
+        case 'question_id':
+            return [
+                { $sort: { _id: 1 } },
+            ];
+        case 'recently_added':
+            return [
+                { $sort: { _id: -1 } },
+            ];
+        case 'mismatches_first':
+            return [
+                {
+                    $addFields: {
+                        _mismatchTier: { $cond: [buildMismatchExpr(), 0, 1] },
+                        _sortScore: { $cond: [scoreExists, '$difficultyScore', 999] },
+                    },
+                },
+                { $sort: { _mismatchTier: 1, _sortScore: 1, _id: 1 } },
+            ];
         case 'unscored_first':
             return [
                 { $addFields: { _unscoredTier: { $cond: [isUnscored, 0, { $cond: [scoreExists, 1, 2] }] }, _sortScore: { $cond: [scoreExists, '$difficultyScore', 999] } } },
@@ -244,6 +368,105 @@ function buildSortPipelineStages(sortKey) {
     }
 }
 
+async function getTestMappingData(db, forceRefresh = false) {
+    const now = Date.now();
+    if (!forceRefresh && _testMappingCache.data && now - _testMappingCache.ts < CACHE_TTL_MS) {
+        return _testMappingCache.data;
+    }
+
+    const matchedTests = await db.collection('testPapers').find(
+        {},
+        { projection: { testId: 1, title: 1, exam: 1, subject: 1, type: 1, questions: 1 } }
+    ).toArray();
+
+    const qToTests = new Map();
+    const mappedIdStrings = new Set();
+    const mappedIdValues = [];
+    const seenRawKeys = new Set();
+    const testIdToQIds = new Map();
+    const allTestsMeta = [];
+
+    for (const tp of matchedTests) {
+        if (!tp.testId) continue;
+        const testType = tp.type || (
+            tp.testId.includes('PART') ? 'Part Test' :
+            (tp.testId.includes('FULL') || tp.testId.includes('MOCK')) ? 'Full Test' :
+            tp.testId.includes('CHAPTER') ? 'Chapter Test' :
+            tp.testId.includes('SUBTOPIC') ? 'Subtopic Test' :
+            tp.testId.includes('PYQ') ? 'PYQ Test' : 'Test Paper'
+        );
+        const testMeta = {
+            testId: tp.testId,
+            title: tp.title || tp.testId,
+            exam: tp.exam || (tp.testId.startsWith('neet') ? 'NEET' : tp.testId.startsWith('jee') ? 'JEE Main' : 'BITSAT'),
+            subject: tp.subject || '',
+            type: testType,
+        };
+        allTestsMeta.push(testMeta);
+
+        if (!Array.isArray(tp.questions) || tp.questions.length === 0) continue;
+        const perTestIds = [];
+        for (let i = 0; i < tp.questions.length; i++) {
+            const qId = tp.questions[i];
+            if (qId == null) continue;
+            const qStr = String(qId);
+            mappedIdStrings.add(qStr);
+            perTestIds.push(qId);
+            if (typeof qId === 'string' && ObjectId.isValid(qId) && /^[a-f\d]{24}$/i.test(qId)) {
+                const objKey = `obj:${qStr}`;
+                if (!seenRawKeys.has(objKey)) {
+                    seenRawKeys.add(objKey);
+                    mappedIdValues.push(new ObjectId(qId));
+                }
+                const strKey = `str:${qStr}`;
+                if (!seenRawKeys.has(strKey)) {
+                    seenRawKeys.add(strKey);
+                    mappedIdValues.push(qStr);
+                }
+                perTestIds.push(new ObjectId(qId));
+            } else {
+                const rawKey = `${typeof qId}:${qStr}`;
+                if (!seenRawKeys.has(rawKey)) {
+                    seenRawKeys.add(rawKey);
+                    mappedIdValues.push(qId);
+                }
+            }
+
+            if (!qToTests.has(qStr)) qToTests.set(qStr, []);
+            qToTests.get(qStr).push({ ...testMeta, position: i + 1 });
+        }
+        testIdToQIds.set(tp.testId, perTestIds);
+    }
+
+    allTestsMeta.sort((a, b) => String(a.title).localeCompare(String(b.title)));
+    const data = { qToTests, mappedIdStrings, mappedIdValues, testIdToQIds, allTestsMeta };
+    _testMappingCache = { ts: now, data };
+    return data;
+}
+
+async function getWholeBankCached(col, forceRefresh = false) {
+    const now = Date.now();
+    const currentVersion = getDifficultyScoreCacheVersion();
+    if (!forceRefresh && _wholeBankCache.version === currentVersion && _wholeBankCache.agg && _wholeBankCache.facets && now - _wholeBankCache.ts < CACHE_TTL_MS) {
+        return _wholeBankCache;
+    }
+    const [agg, types, statuses] = await Promise.all([
+        col.aggregate([
+            { $group: { _id: { score: '$difficultyScore', difficulty: '$difficulty' }, count: { $sum: 1 } } },
+        ]).toArray(),
+        col.distinct('type'),
+        col.distinct('status'),
+    ]);
+    _wholeBankCache = {
+        ts: now,
+        version: currentVersion,
+        agg,
+        facets: { types, statuses },
+        explorerCounts: (forceRefresh || _wholeBankCache.version !== currentVersion) ? null : _wholeBankCache.explorerCounts,
+    };
+    return _wholeBankCache;
+}
+
 export async function GET(request) {
     const t0 = Date.now();
     try {
@@ -256,35 +479,27 @@ export async function GET(request) {
         }
 
         const { searchParams } = new URL(request.url);
+        const forceRefresh = searchParams.get('refreshCache') === '1';
         const client = await clientPromise;
         const db = client.db();
         const col = db.collection('questionBank');
 
-        // Single-question detail view for DIFFICULTY ANALYSIS panel
+        // Single-question detail view for DIFFICULTY ANALYSIS modal
         const detailId = searchParams.get('id');
         if (detailId) {
             const candidates = [detailId];
             if (ObjectId.isValid(detailId) && /^[a-f\d]{24}$/i.test(detailId)) {
                 candidates.push(new ObjectId(detailId));
             }
-            const doc = await col.findOne(
-                { _id: { $in: candidates } },
-                {
-                    projection: {
-                        _id: 1, subject: 1, chapter: 1, subtopic: 1, subTopic: 1, topic: 1,
-                        question: 1, text: 1, type: 1, questionType: 1, status: 1, isActive: 1,
-                        difficulty: 1, difficultyScore: 1, difficultyLevel: 1, reasoningComplexity: 1,
-                        pollSortRank: 1, difficultyAuditedAt: 1, difficultyAuditUpdatedAt: 1,
-                        difficultyVerificationStatus: 1, updatedAt: 1, hasDiagram: 1, image: 1, img: 1,
-                        exam: 1, targetExams: 1,
-                    },
-                }
-            );
+            const [doc, testMappingData] = await Promise.all([
+                col.findOne({ _id: { $in: candidates } }),
+                getTestMappingData(db, forceRefresh),
+            ]);
             if (!doc) {
                 return Response.json({ error: 'Question not found' }, { status: 404, headers: NO_STORE_HEADERS });
             }
             return Response.json(
-                { item: serializeQuestionItem(doc), timingsMs: { total: Date.now() - t0 } },
+                { item: serializeQuestionItem(doc, 0, testMappingData), timingsMs: { total: Date.now() - t0 } },
                 { headers: NO_STORE_HEADERS }
             );
         }
@@ -299,12 +514,15 @@ export async function GET(request) {
         const status = (searchParams.get('status') || 'ALL').trim();
         const type = (searchParams.get('type') || 'ALL').trim();
         const scoreBand = (searchParams.get('scoreBand') || 'ALL').trim();
+        const mappingStatus = (searchParams.get('mappingStatus') || 'ALL').trim().toUpperCase();
+        const filterTestId = (searchParams.get('filterTestId') || 'ALL').trim();
         const minScoreRaw = searchParams.get('minScore');
         const maxScoreRaw = searchParams.get('maxScore');
         const mismatchOnly = searchParams.get('mismatchOnly') === 'true';
         const search = (searchParams.get('search') || '').trim();
         const sort = (searchParams.get('sort') || 'score_asc').trim();
         const includeAnalytics = searchParams.get('includeAnalytics') !== 'false';
+        const includeExplorerFacets = searchParams.get('includeExplorerFacets') === 'true';
 
         if (!SCORE_FILTER_KEYS.includes(scoreBand)) {
             return Response.json(
@@ -318,33 +536,23 @@ export async function GET(request) {
             return Response.json({ error: customRange.error }, { status: 400, headers: NO_STORE_HEADERS });
         }
 
-        // Build server-side MongoDB filter clauses
-        const andClauses = [];
+        const testMappingData = await getTestMappingData(db, forceRefresh);
+
+        // Build base academic/status/search/mapping clauses (used for explorer type/mapping/subtopic context)
+        const baseClauses = [];
         const subjFilter = buildSubjectFilter(subject);
-        if (subjFilter) andClauses.push(subjFilter);
-        if (chapter && chapter !== 'ALL') andClauses.push({ chapter });
-        if (subtopic && subtopic !== 'ALL') {
-            andClauses.push({ $or: [{ subTopic: subtopic }, { subtopic }, { topic: subtopic }] });
-        }
-        const diffFilter = buildDifficultyLabelFilter(difficulty);
-        if (diffFilter) andClauses.push(diffFilter);
+        if (subjFilter) baseClauses.push(subjFilter);
+        const chFilter = buildChapterFilter(chapter, subject);
+        if (chFilter) baseClauses.push(chFilter);
+        const stFilter = buildSubtopicFilter(subtopic);
+        if (stFilter) baseClauses.push(stFilter);
         if (status && status !== 'ALL') {
             if (status === 'inactive') {
-                andClauses.push({ $or: [{ isActive: false }, { status: { $in: ['inactive', 'Archived-Replaced'] } }] });
+                baseClauses.push({ $or: [{ isActive: false }, { status: { $in: ['inactive', 'Archived-Replaced'] } }] });
             } else {
-                andClauses.push({ status });
+                baseClauses.push({ status });
             }
         }
-        if (type && type !== 'ALL') {
-            const safeT = escapeRegex(type);
-            andClauses.push({ $or: [{ type: { $regex: safeT, $options: 'i' } }, { questionType: { $regex: safeT, $options: 'i' } }] });
-        }
-        const bandFilter = buildMongoScoreBandFilter(scoreBand);
-        if (bandFilter) andClauses.push(bandFilter);
-        if (customRange.active) {
-            andClauses.push(buildMongoCustomScoreFilter(customRange.min, customRange.max));
-        }
-        if (mismatchOnly) andClauses.push(buildMismatchMongoCondition());
         if (search) {
             const rx = new RegExp(escapeRegex(search), 'i');
             const searchOr = [{ question: rx }, { text: rx }, { chapter: rx }, { subtopic: rx }, { subTopic: rx }];
@@ -352,58 +560,158 @@ export async function GET(request) {
                 searchOr.push({ _id: new ObjectId(search) });
             }
             searchOr.push({ _id: search });
-            andClauses.push({ $or: searchOr });
+            baseClauses.push({ $or: searchOr });
+        }
+
+        // Full filter clauses (adds type, difficulty, scoreBand, customRange, mismatchOnly, mappingStatus, filterTestId)
+        const andClauses = [...baseClauses];
+        const typeFilter = buildQuestionTypeFilter(type);
+        if (typeFilter) andClauses.push(typeFilter);
+        const diffFilter = buildDifficultyLabelFilter(difficulty);
+        if (diffFilter) andClauses.push(diffFilter);
+        const bandFilter = buildMongoScoreBandFilter(scoreBand);
+        if (bandFilter) andClauses.push(bandFilter);
+        if (customRange.active) {
+            andClauses.push(buildMongoCustomScoreFilter(customRange.min, customRange.max));
+        }
+        if (mismatchOnly) andClauses.push(buildMismatchMongoCondition());
+
+        if (mappingStatus === 'ASSIGNED') {
+            andClauses.push({ _id: { $in: testMappingData.mappedIdValues } });
+        } else if (mappingStatus === 'UNASSIGNED') {
+            andClauses.push({ _id: { $nin: testMappingData.mappedIdValues } });
+        }
+        if (filterTestId && filterTestId !== 'ALL') {
+            const testQIds = testMappingData.testIdToQIds.get(filterTestId) || [];
+            andClauses.push({ _id: { $in: testQIds } });
         }
 
         const mongoFilter = andClauses.length ? { $and: andClauses } : {};
         const skip = (page - 1) * limit;
 
         const tQuery = Date.now();
-        const [pageDocs, filteredAgg, wholeBankAgg, facetsRaw] = await Promise.all([
+        const promises = [
             col.aggregate([
                 { $match: mongoFilter },
                 ...buildSortPipelineStages(sort),
                 { $skip: skip },
                 { $limit: limit },
-                {
-                    $project: {
-                        _id: 1, subject: 1, chapter: 1, subtopic: 1, subTopic: 1, topic: 1,
-                        question: 1, text: 1, type: 1, questionType: 1, status: 1, isActive: 1,
-                        difficulty: 1, difficultyScore: 1, difficultyLevel: 1, reasoningComplexity: 1,
-                        pollSortRank: 1, difficultyAuditedAt: 1, difficultyAuditUpdatedAt: 1,
-                        difficultyVerificationStatus: 1, updatedAt: 1, hasDiagram: 1, image: 1, img: 1,
-                    },
-                },
             ]).toArray(),
             col.aggregate([
                 { $match: mongoFilter },
                 { $group: { _id: { score: '$difficultyScore', difficulty: '$difficulty' }, count: { $sum: 1 } } },
             ]).toArray(),
-            includeAnalytics
-                ? col.aggregate([
-                    { $group: { _id: { score: '$difficultyScore', difficulty: '$difficulty' }, count: { $sum: 1 } } },
-                ]).toArray()
-                : Promise.resolve(null),
+            includeAnalytics ? getWholeBankCached(col, forceRefresh) : Promise.resolve(null),
             includeAnalytics
                 ? Promise.all([
                     col.distinct('chapter', subjFilter || {}),
-                    col.distinct('subTopic', { ...(subjFilter || {}), ...(chapter && chapter !== 'ALL' ? { chapter } : {}) }),
-                    col.distinct('subtopic', { ...(subjFilter || {}), ...(chapter && chapter !== 'ALL' ? { chapter } : {}) }),
-                    col.distinct('type'),
-                    col.distinct('status'),
+                    col.distinct('subTopic', { ...(subjFilter || {}), ...(chFilter || {}) }),
+                    col.distinct('subtopic', { ...(subjFilter || {}), ...(chFilter || {}) }),
                 ])
                 : Promise.resolve(null),
-        ]);
+        ];
+
+        const isUnfiltered = andClauses.length === 0;
+        const canUseCachedExplorerCounts = includeExplorerFacets && isUnfiltered && !forceRefresh && _wholeBankCache.version === getDifficultyScoreCacheVersion() && _wholeBankCache.explorerCounts && Date.now() - _wholeBankCache.ts < CACHE_TTL_MS;
+
+        // Compute dynamic type / mapping / subtopic / availableTests counts for unified Explorer
+        if (includeExplorerFacets) {
+            if (canUseCachedExplorerCounts) {
+                promises.push(Promise.resolve(null));
+                promises.push(Promise.resolve(null));
+            } else {
+                // Fast projection across currently matched documents for accurate assigned/unassigned/type/subtopic counts
+                promises.push(
+                    col.find(mongoFilter, { projection: { _id: 1, type: 1, questionType: 1 } }).toArray()
+                );
+                // Also fetch subtopics for selected subject+chapter without subtopic filter so sidebar stays populated
+                const chapterScopeClauses = [];
+                if (subjFilter) chapterScopeClauses.push(subjFilter);
+                if (chFilter) chapterScopeClauses.push(chFilter);
+                if (chapterScopeClauses.length > 0 && chapter !== 'ALL') {
+                    promises.push(
+                        col.find({ $and: chapterScopeClauses }, { projection: { _id: 1, subTopic: 1, subtopic: 1, topic: 1 } }).toArray()
+                    );
+                } else {
+                    promises.push(Promise.resolve(null));
+                }
+            }
+        }
+
+        const results = await Promise.all(promises);
+        const pageDocs = results[0];
+        const filteredAgg = results[1];
+        const wholeBankCached = results[2];
+        const facetsRaw = results[3];
+        const explorerMatchedRows = includeExplorerFacets ? results[4] : null;
+        const chapterScopeRows = includeExplorerFacets ? results[5] : null;
 
         const filteredStats = buildScoreStatusSummaryFromGroup(filteredAgg);
-        const wholeBankStats = wholeBankAgg ? buildScoreStatusSummaryFromGroup(wholeBankAgg) : null;
+        const wholeBankStats = wholeBankCached ? buildScoreStatusSummaryFromGroup(wholeBankCached.agg) : null;
         const totalItems = filteredStats.summary.total;
         const totalPages = Math.max(1, Math.ceil(totalItems / limit));
 
-        const facets = facetsRaw
+        let filteredCounts = null;
+        if (canUseCachedExplorerCounts) {
+            filteredCounts = _wholeBankCache.explorerCounts;
+        } else if (includeExplorerFacets && Array.isArray(explorerMatchedRows)) {
+            const typeCounts = { total: explorerMatchedRows.length, mcq: 0, num: 0, ar: 0 };
+            let assigned = 0;
+            let unassigned = 0;
+            const testMap = new Map();
+
+            for (const row of explorerMatchedRows) {
+                const bucket = classifyQuestionTypeBucket(row.type, row.questionType);
+                typeCounts[bucket] += 1;
+                const qStr = String(row._id);
+                const tests = testMappingData.qToTests.get(qStr);
+                if (tests && tests.length > 0) {
+                    assigned += 1;
+                    if (chapter !== 'ALL' || explorerMatchedRows.length <= 5000) {
+                        for (const t of tests) {
+                            if (!testMap.has(t.testId)) testMap.set(t.testId, t);
+                        }
+                    }
+                } else {
+                    unassigned += 1;
+                }
+            }
+
+            let subtopics = [];
+            if (Array.isArray(chapterScopeRows)) {
+                const stCounts = {};
+                for (const row of chapterScopeRows) {
+                    const st = row.subTopic || row.subtopic || row.topic;
+                    if (st && String(st).trim()) {
+                        const key = String(st).trim();
+                        stCounts[key] = (stCounts[key] || 0) + 1;
+                    }
+                }
+                subtopics = Object.entries(stCounts).sort((a, b) => b[1] - a[1]);
+            }
+
+            const availableTests = (chapter !== 'ALL' || explorerMatchedRows.length <= 5000)
+                ? [...testMap.values()].sort((a, b) => String(a.title).localeCompare(String(b.title)))
+                : testMappingData.allTestsMeta;
+
+            filteredCounts = {
+                typeCounts,
+                mappingCounts: { assigned, unassigned },
+                subtopics,
+                availableTests,
+                chapterTotal: Array.isArray(chapterScopeRows) ? chapterScopeRows.length : totalItems,
+            };
+
+            if (isUnfiltered) {
+                _wholeBankCache.explorerCounts = filteredCounts;
+            }
+        }
+
+        const facets = facetsRaw && wholeBankCached
             ? {
                 subjects: [
                     'Physics',
+                    'Chemistry',
                     'Physical Chemistry',
                     'Organic Chemistry',
                     'Inorganic Chemistry',
@@ -415,17 +723,18 @@ export async function GET(request) {
                 ],
                 chapters: (facetsRaw[0] || []).filter(Boolean).sort((a, b) => String(a).localeCompare(String(b))),
                 subtopics: [...new Set([...(facetsRaw[1] || []), ...(facetsRaw[2] || [])].filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b))),
-                questionTypes: (facetsRaw[3] || []).filter(Boolean).sort((a, b) => String(a).localeCompare(String(b))),
-                statuses: (facetsRaw[4] || []).filter(Boolean).sort((a, b) => String(a).localeCompare(String(b))),
+                questionTypes: (wholeBankCached.facets.types || []).filter(Boolean).sort((a, b) => String(a).localeCompare(String(b))),
+                statuses: (wholeBankCached.facets.statuses || []).filter(Boolean).sort((a, b) => String(a).localeCompare(String(b))),
             }
             : null;
 
         return Response.json(
             {
-                items: pageDocs.map(serializeQuestionItem),
+                items: pageDocs.map((doc, idx) => serializeQuestionItem(doc, skip + idx, testMappingData)),
                 pagination: { page, limit, totalItems, totalPages },
                 filteredSummary: filteredStats.summary,
                 filteredDistribution: filteredStats.scoreDistribution,
+                ...(filteredCounts ? { filteredCounts } : {}),
                 ...(wholeBankStats ? { wholeBankSummary: wholeBankStats.summary, wholeBankDistribution: wholeBankStats.scoreDistribution } : {}),
                 ...(facets ? { facets } : {}),
                 timingsMs: {

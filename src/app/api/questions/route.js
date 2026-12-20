@@ -899,6 +899,10 @@ export async function GET(request) {
             const tests = (qStr && qToTests.get(qStr)) || [];
             leg.assignedTests = tests;
             leg.isAssigned = tests.length > 0;
+            // Admin-only global explorer endpoint: attach exact stored difficultyScore without modifying formatQuestionToLegacy
+            if (Object.prototype.hasOwnProperty.call(q, 'difficultyScore')) {
+                leg.difficultyScore = q.difficultyScore;
+            }
             return leg;
         });
 

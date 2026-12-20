@@ -18,7 +18,7 @@ import TestMappingPanel from './TestMappingPanel';
 import BitsatBlueprintPanel from './BitsatBlueprintPanel';
 import BitsatSubtopicManager from './BitsatSubtopicManager';
 import QuestionMappingModal, { normalizeDifficulty } from './QuestionMappingModal';
-import DifficultyScorePanel from './DifficultyScorePanel';
+import UnifiedQuestionExplorer from './UnifiedQuestionExplorer';
 import { normalizeQuestion } from '../../lib/questionFormatter';
 import {
     EXPLORER_DIFFICULTY_GROUPS,
@@ -26,6 +26,11 @@ import {
     normalizeCanonicalDifficulty,
     validateDifficultyForPersistence,
 } from '../../lib/difficulty';
+import {
+    SCORE_BANDS,
+    parseScoreStatus,
+    matchesScoreBand,
+} from '../../lib/difficultyScore';
 import AdminReportedQuestions from '../../components/AdminReportedQuestions';
 import AdminTestAudit from '../../components/AdminTestAudit';
 import AdminPollPerformance from '../../components/AdminPollPerformance';
@@ -657,8 +662,27 @@ export const CHAPTER_SUBTOPICS = {
 export default function AdminPanel() {
     const { data: session, status } = useSession();
     const router = useRouter();
-    const [activeTab, setActiveTab] = useState('questions'); // 'questions' | 'tests'
+    const [activeTab, setActiveTab] = useState('questions'); // 'questions' | 'tests' | 'explorer'
+    const [explorerRefreshToken, setExplorerRefreshToken] = useState(0);
+    const [explorerInitialFilters, setExplorerInitialFilters] = useState({});
     const [unresolvedReportsCount, setUnresolvedReportsCount] = useState(0);
+
+    // Redirect legacy ?tab=difficulty-scores links cleanly into the unified Question Bank Explorer
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+        const params = new URLSearchParams(window.location.search);
+        const tabParam = params.get('tab');
+        if (tabParam === 'difficulty-scores' || tabParam === 'explorer') {
+            setExplorerInitialFilters({
+                subject: params.get('subject') || 'ALL',
+                chapter: params.get('chapter') || 'ALL',
+                subtopic: params.get('subtopic') || 'ALL',
+                scoreBand: params.get('scoreBand') || 'ALL',
+                mismatchOnly: params.get('mismatchOnly') === 'true',
+            });
+            setActiveTab('explorer');
+        }
+    }, []);
 
     const refreshReportBadge = async () => {
         try {
@@ -725,6 +749,7 @@ export default function AdminPanel() {
     const [explorerSubtopic, setExplorerSubtopic] = useState('ALL');
     const [explorerTypeFilter, setExplorerTypeFilter] = useState('ALL'); // 'ALL' | 'MCQ' | 'NUMERICAL' | 'ASSERTION_REASON'
     const [explorerDifficultyFilter, setExplorerDifficultyFilter] = useState('ALL'); // 'ALL' | 'EASY' | 'MODERATE' | 'DIFFICULT' | 'VERY_DIFFICULT' | 'EXTREMELY_DIFFICULT' | 'UNSPECIFIED'
+    const [explorerScoreBandFilter, setExplorerScoreBandFilter] = useState('ALL'); // 'ALL' | 9 numeric bands | 'NOT_SCORED' | 'INVALID_SCORE'
     const [explorerSearchText, setExplorerSearchText] = useState('');
     const [explorerQuestions, setExplorerQuestions] = useState([]);
     const [loadingExplorerQs, setLoadingExplorerQs] = useState(false);
@@ -925,8 +950,6 @@ export default function AdminPanel() {
     useEffect(() => {
         if (activeTab === 'explorer') {
             fetchStats();
-            setExplorerSubject('Physics');
-            setExplorerChapter('');
         }
     }, [activeTab]);
 
@@ -935,20 +958,6 @@ export default function AdminPanel() {
             fetchQuestions();
         }
     }, [filterSubject, filterChapter, selectedTestId]);
-
-    useEffect(() => {
-        if (activeTab === 'explorer' && explorerSubject && explorerChapter) {
-            setExplorerSubtopic('ALL');
-            setExplorerTypeFilter('ALL');
-            setExplorerDifficultyFilter('ALL');
-            setExplorerMappingFilter('ALL');
-            setExplorerTestFilter('ALL');
-            setExplorerSearchText('');
-            fetchExplorerQuestions(explorerSubject, explorerChapter);
-        } else {
-            setExplorerQuestions([]);
-        }
-    }, [explorerSubject, explorerChapter, activeTab]);
 
     useEffect(() => {
         if (activeTab === 'explorer') {
@@ -999,6 +1008,7 @@ export default function AdminPanel() {
                     const updated = (prev.assignedTests || []).filter(t => t.testId !== testId);
                     return { ...prev, assignedTests: updated, isAssigned: updated.length > 0 };
                 });
+                setExplorerRefreshToken(t => t + 1);
             } else {
                 alert('Failed to unlink: ' + (data.error || 'Unknown error'));
             }
@@ -1050,6 +1060,7 @@ export default function AdminPanel() {
                 }
                 return prev;
             });
+            setExplorerRefreshToken(t => t + 1);
         } else {
             throw new Error(data.error || 'Failed to map question');
         }
@@ -1166,6 +1177,38 @@ export default function AdminPanel() {
         return counts;
     }, [explorerQuestions, explorerSubtopic]);
 
+    // Exact 11-band granular difficultyScore distribution (respecting active subtopic, type, mapping, test, and difficulty filters)
+    const explorerScoreBandCounts = useMemo(() => {
+        const counts = Object.fromEntries([
+            ...SCORE_BANDS.map(b => [b.key, 0]),
+            ['NOT_SCORED', 0],
+            ['INVALID_SCORE', 0],
+        ]);
+        for (const q of explorerQuestions) {
+            if (explorerSubtopic !== 'ALL') {
+                const s = (q.subTopic || q.subtopic || '').trim() || 'General / Uncategorized';
+                if (s !== explorerSubtopic) continue;
+            }
+            if (explorerTypeFilter !== 'ALL') {
+                const t = (q.type || 'MCQ').toUpperCase();
+                if (explorerTypeFilter === 'NUMERICAL' && t !== 'NUMERICAL') continue;
+                if (explorerTypeFilter === 'ASSERTION_REASON' && !t.includes('ASSERTION')) continue;
+                if (explorerTypeFilter === 'MCQ' && (t === 'NUMERICAL' || t.includes('ASSERTION'))) continue;
+            }
+            if (explorerDifficultyFilter !== 'ALL') {
+                if (normalizeDifficulty(q.difficulty) !== explorerDifficultyFilter) continue;
+            }
+            if (explorerMappingFilter === 'ASSIGNED' && (!q.assignedTests || q.assignedTests.length === 0)) continue;
+            if (explorerMappingFilter === 'UNASSIGNED' && q.assignedTests && q.assignedTests.length > 0) continue;
+            if (explorerTestFilter && explorerTestFilter !== 'ALL') {
+                if (!q.assignedTests || !q.assignedTests.some(t => t.testId === explorerTestFilter)) continue;
+            }
+            const parsed = parseScoreStatus(q.difficultyScore);
+            counts[parsed.bandKey] = (counts[parsed.bandKey] || 0) + 1;
+        }
+        return counts;
+    }, [explorerQuestions, explorerSubtopic, explorerTypeFilter, explorerDifficultyFilter, explorerMappingFilter, explorerTestFilter]);
+
     const handleUpdateDifficulty = async (qId, newDiff) => {
         try {
             const res = await fetch('/api/questions', {
@@ -1197,8 +1240,9 @@ export default function AdminPanel() {
                     setFormData(prev => ({ ...prev, difficulty: newDiff }));
                 }
                 if (mappingModalQuestion?._id === qId) {
-                    setMappingModalQuestion(prev => ({ ...prev, difficulty: newDiff }));
+                    setMappingModalQuestion(prev => ({ ...prev, difficulty: persistedDiff }));
                 }
+                setExplorerRefreshToken(t => t + 1);
             } else {
                 alert('Failed to update difficulty: ' + (data.error || 'Unknown error'));
             }
@@ -1243,6 +1287,10 @@ export default function AdminPanel() {
                 const d = normalizeDifficulty(q.difficulty);
                 if (d !== explorerDifficultyFilter) return false;
             }
+            // Granular numerical score band filter
+            if (explorerScoreBandFilter !== 'ALL') {
+                if (!matchesScoreBand(q.difficultyScore, explorerScoreBandFilter)) return false;
+            }
             // Mapping status filter
             if (explorerMappingFilter === 'ASSIGNED') {
                 if (!q.assignedTests || q.assignedTests.length === 0) return false;
@@ -1266,7 +1314,7 @@ export default function AdminPanel() {
             }
             return true;
         });
-    }, [explorerQuestions, explorerSubtopic, explorerTypeFilter, explorerDifficultyFilter, explorerMappingFilter, explorerTestFilter, explorerSearchText]);
+    }, [explorerQuestions, explorerSubtopic, explorerTypeFilter, explorerDifficultyFilter, explorerScoreBandFilter, explorerMappingFilter, explorerTestFilter, explorerSearchText]);
 
     useEffect(() => {
         if (uploadMode === 'link') {
@@ -1919,13 +1967,6 @@ export default function AdminPanel() {
                     >
                         <span>🗳️</span> Poll Performance
                     </button>
-                    <button
-                        className={`${styles.tab} ${activeTab === 'difficulty-scores' ? styles.activeTab : ''}`}
-                        onClick={() => setActiveTab('difficulty-scores')}
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-                    >
-                        <span>📊</span> Difficulty Scores
-                    </button>
                     <Link
                         href="/admin/security"
                         className={styles.tab}
@@ -1960,10 +2001,6 @@ export default function AdminPanel() {
 
                 {activeTab === 'audit' ? (
                     <AdminTestAudit />
-                ) : activeTab === 'difficulty-scores' ? (
-                    <div style={{ marginTop: '20px' }}>
-                        <DifficultyScorePanel />
-                    </div>
                 ) : activeTab === 'poll-performance' ? (
                     <div style={{ marginTop: '20px' }}>
                         <AdminPollPerformance />
@@ -1998,1009 +2035,28 @@ export default function AdminPanel() {
                         onAutoCreateHandled={() => setShouldAutoCreate(false)}
                     />
                 ) : activeTab === 'explorer' ? (
-                    <div style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: '24px', marginTop: '20px' }}>
-                        {/* Left Side: Subject list, Chapter list, and Subtopics list */}
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                            {/* Subject selector tabs */}
-                            <div style={{ background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)', padding: '16px' }}>
-                                <h3 style={{ margin: '0 0 12px 0', fontSize: '1rem', color: '#818cf8', fontWeight: 'bold' }}>Subjects</h3>
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                                    {globalSubjects.map(sub => {
-                                        const subData = stats[sub] || {};
-                                        const totalCount = subData._total || 0;
-                                        const isSelected = explorerSubject === sub;
-
-                                        return (
-                                            <div key={sub}>
-                                                <button
-                                                    onClick={() => { setExplorerSubject(sub); setExplorerChapter(''); setExplorerSubtopic('ALL'); }}
-                                                    style={{
-                                                        width: '100%',
-                                                        display: 'flex',
-                                                        justifyContent: 'space-between',
-                                                        alignItems: 'center',
-                                                        background: isSelected ? 'rgba(99,102,241,0.15)' : 'transparent',
-                                                        border: `1px solid ${isSelected ? 'rgba(99,102,241,0.4)' : 'transparent'}`,
-                                                        color: isSelected ? 'white' : '#94a3b8',
-                                                        padding: '10px 14px',
-                                                        borderRadius: '8px',
-                                                        cursor: 'pointer',
-                                                        textAlign: 'left',
-                                                        fontSize: '0.9rem',
-                                                        fontWeight: isSelected ? 'bold' : 'normal',
-                                                        transition: 'all 0.2s'
-                                                    }}
-                                                >
-                                                    <span>{sub}</span>
-                                                    <span style={{ fontSize: '0.75rem', background: 'rgba(255,255,255,0.08)', padding: '2px 8px', borderRadius: '12px', color: '#cbd5e1' }}>
-                                                        {totalCount}
-                                                    </span>
-                                                </button>
-
-                                                {/* Subject-level type breakdown pills when selected */}
-                                                {isSelected && subData._types && (
-                                                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '4px', marginTop: '6px', padding: '0 4px' }}>
-                                                        <span style={{ fontSize: '0.68rem', background: 'rgba(16,185,129,0.1)', color: '#10b981', padding: '2px 4px', borderRadius: '4px', textAlign: 'center', border: '1px solid rgba(16,185,129,0.2)' }}>
-                                                            MCQ {subData._types.MCQ || 0}
-                                                        </span>
-                                                        <span style={{ fontSize: '0.68rem', background: 'rgba(59,130,246,0.1)', color: '#60a5fa', padding: '2px 4px', borderRadius: '4px', textAlign: 'center', border: '1px solid rgba(59,130,246,0.2)' }}>
-                                                            Num {subData._types.NUMERICAL || 0}
-                                                        </span>
-                                                        <span style={{ fontSize: '0.68rem', background: 'rgba(245,158,11,0.1)', color: '#fbbf24', padding: '2px 4px', borderRadius: '4px', textAlign: 'center', border: '1px solid rgba(245,158,11,0.2)' }}>
-                                                            AR {subData._types.ASSERTION_REASON || 0}
-                                                        </span>
-                                                    </div>
-                                                )}
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                            </div>
-
-                            {/* Chapter list */}
-                            {explorerSubject && (
-                                <div style={{ background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)', padding: '16px' }}>
-                                    <h3 style={{ margin: '0 0 12px 0', fontSize: '1rem', color: '#14b8a6', fontWeight: 'bold' }}>Chapters in {explorerSubject}</h3>
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '350px', overflowY: 'auto' }}>
-                                        {(() => {
-                                            const subData = stats[explorerSubject] || {};
-                                            const uncategorizedCount = subData._uncategorized || 0;
-                                            
-                                            // Determine canonical chapter list in configured order, plus ALL live DB chapters
-                                            const configuredOrder = subData._order || STATIC_CHAPTER_MAP[explorerSubject] || [];
-                                            const seenKeys = new Set();
-                                            let chapterEntries = [];
-
-                                            if (subData._order && subData._order.length > 0) {
-                                                // Explicit server-driven canonical order (e.g., Botany / Zoology)
-                                                for (const ch of subData._order) {
-                                                    if (LEGACY_UMBRELLAS.has(ch.toLowerCase()) || EXCLUDED_NEET_CHAPTERS.has(ch.toLowerCase())) continue;
-                                                    seenKeys.add(ch);
-                                                    chapterEntries.push([ch, subData._chapters?.[ch]?.total ?? subData[ch] ?? 0]);
-                                                }
-                                            } else {
-                                                // Follow configured order ONLY for chapters with live docs, hiding stale 0-count aliases
-                                                for (const ch of configuredOrder) {
-                                                    if (LEGACY_UMBRELLAS.has(ch.toLowerCase()) || EXCLUDED_NEET_CHAPTERS.has(ch.toLowerCase())) continue;
-                                                    const cnt = subData._chapters?.[ch]?.total ?? subData[ch] ?? 0;
-                                                    if (cnt > 0) {
-                                                        seenKeys.add(ch);
-                                                        chapterEntries.push([ch, cnt]);
-                                                    }
-                                                }
-                                            }
-
-                                            // Append any live DB chapters missing from configured order (e.g., Coordination Compounds, d- and f-Block Elements, Electrochemistry, Redox Reactions, Organic Name Reactions)
-                                            const liveChapterKeys = Object.keys(subData._chapters || subData)
-                                                .filter(k => !k.startsWith('_') && !seenKeys.has(k) && !LEGACY_UMBRELLAS.has(k.toLowerCase()) && !EXCLUDED_NEET_CHAPTERS.has(k.toLowerCase()));
-                                            const extraEntries = liveChapterKeys
-                                                .map(k => [k, subData._chapters?.[k]?.total ?? subData[k] ?? 0])
-                                                .filter(([, cnt]) => cnt > 0)
-                                                .sort((a, b) => b[1] - a[1]);
-                                            chapterEntries = [...chapterEntries, ...extraEntries];
-
-                                            if (chapterEntries.length === 0 && uncategorizedCount === 0) {
-                                                return <p style={{ color: '#64748b', fontSize: '0.85rem' }}>No questions found for this subject.</p>;
-                                            }
-
-                                            const chapterButtons = chapterEntries.map(([ch, count]) => (
-                                                <button
-                                                    key={ch}
-                                                    onClick={() => setExplorerChapter(ch)}
-                                                    style={{
-                                                        display: 'flex',
-                                                        justifyContent: 'space-between',
-                                                        alignItems: 'center',
-                                                        background: explorerChapter === ch ? 'rgba(20,184,166,0.15)' : 'transparent',
-                                                        border: `1px solid ${explorerChapter === ch ? 'rgba(20,184,166,0.4)' : 'transparent'}`,
-                                                        color: explorerChapter === ch ? 'white' : '#cbd5e1',
-                                                        padding: '8px 12px',
-                                                        borderRadius: '8px',
-                                                        cursor: 'pointer',
-                                                        textAlign: 'left',
-                                                        fontSize: '0.8rem',
-                                                        fontWeight: explorerChapter === ch ? 'bold' : 'normal',
-                                                        transition: 'all 0.2s'
-                                                    }}
-                                                >
-                                                    <span style={{ flex: 1, marginRight: '10px', whiteSpace: 'normal', lineHeight: '1.3' }}>{ch}</span>
-                                                    <span style={{ fontSize: '0.7rem', background: 'rgba(20,184,166,0.2)', border: '1px solid #14b8a644', padding: '1px 6px', borderRadius: '10px', color: '#14b8a6', fontWeight: 'bold' }}>
-                                                        {count}
-                                                    </span>
-                                                </button>
-                                            ));
-
-                                            if (uncategorizedCount > 0) {
-                                                chapterButtons.push(
-                                                    <button
-                                                        key="__uncategorized__"
-                                                        onClick={() => setExplorerChapter('__uncategorized__')}
-                                                        style={{
-                                                            display: 'flex',
-                                                            justifyContent: 'space-between',
-                                                            alignItems: 'center',
-                                                            background: explorerChapter === '__uncategorized__' ? 'rgba(100,116,139,0.15)' : 'transparent',
-                                                            border: `1px solid ${explorerChapter === '__uncategorized__' ? 'rgba(100,116,139,0.4)' : 'transparent'}`,
-                                                            color: '#64748b',
-                                                            padding: '8px 12px',
-                                                            borderRadius: '8px',
-                                                            cursor: 'pointer',
-                                                            textAlign: 'left',
-                                                            fontSize: '0.8rem',
-                                                            transition: 'all 0.2s',
-                                                            marginTop: '4px',
-                                                            borderTop: '1px solid rgba(255,255,255,0.06)'
-                                                        }}
-                                                    >
-                                                        <span style={{ flex: 1, marginRight: '10px', fontStyle: 'italic' }}>Uncategorized</span>
-                                                        <span style={{ fontSize: '0.7rem', background: 'rgba(100,116,139,0.2)', padding: '1px 6px', borderRadius: '10px', color: '#94a3b8', fontWeight: 'bold' }}>
-                                                            {uncategorizedCount}
-                                                        </span>
-                                                    </button>
-                                                );
-                                            }
-
-                                            return chapterButtons;
-                                        })()}
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* Subtopics filter list in sidebar */}
-                            {explorerChapter && explorerSubtopicsList.length > 0 && (
-                                <div style={{ background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)', padding: '16px' }}>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                                        <h3 style={{ margin: 0, fontSize: '0.95rem', color: '#38bdf8', fontWeight: 'bold' }}>Subtopics</h3>
-                                        <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>{explorerSubtopicsList.length} total</span>
-                                    </div>
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '350px', overflowY: 'auto' }}>
-                                        <button
-                                            onClick={() => setExplorerSubtopic('ALL')}
-                                            style={{
-                                                display: 'flex',
-                                                justifyContent: 'space-between',
-                                                alignItems: 'center',
-                                                background: explorerSubtopic === 'ALL' ? 'rgba(56,189,248,0.2)' : 'transparent',
-                                                border: `1px solid ${explorerSubtopic === 'ALL' ? 'rgba(56,189,248,0.5)' : 'transparent'}`,
-                                                color: explorerSubtopic === 'ALL' ? '#38bdf8' : '#cbd5e1',
-                                                padding: '7px 10px',
-                                                borderRadius: '8px',
-                                                cursor: 'pointer',
-                                                textAlign: 'left',
-                                                fontSize: '0.78rem',
-                                                fontWeight: explorerSubtopic === 'ALL' ? 'bold' : 'normal',
-                                                transition: 'all 0.2s'
-                                            }}
-                                        >
-                                            <span>All Subtopics</span>
-                                            <span style={{ fontSize: '0.7rem', background: 'rgba(56,189,248,0.15)', padding: '1px 6px', borderRadius: '10px', color: '#38bdf8' }}>
-                                                {explorerQuestions.length}
-                                            </span>
-                                        </button>
-                                        {explorerSubtopicsList.map(([subName, subCount]) => (
-                                            <button
-                                                key={subName}
-                                                onClick={() => setExplorerSubtopic(subName)}
-                                                style={{
-                                                    display: 'flex',
-                                                    justifyContent: 'space-between',
-                                                    alignItems: 'center',
-                                                    background: explorerSubtopic === subName ? 'rgba(56,189,248,0.2)' : 'transparent',
-                                                    border: `1px solid ${explorerSubtopic === subName ? 'rgba(56,189,248,0.5)' : 'transparent'}`,
-                                                    color: explorerSubtopic === subName ? '#38bdf8' : '#94a3b8',
-                                                    padding: '7px 10px',
-                                                    borderRadius: '8px',
-                                                    cursor: 'pointer',
-                                                    textAlign: 'left',
-                                                    fontSize: '0.78rem',
-                                                    fontWeight: explorerSubtopic === subName ? 'bold' : 'normal',
-                                                    transition: 'all 0.2s'
-                                                }}
-                                            >
-                                                <span style={{ flex: 1, marginRight: '8px', whiteSpace: 'normal', lineHeight: '1.2' }}>{subName}</span>
-                                                <span style={{ fontSize: '0.7rem', background: 'rgba(255,255,255,0.06)', padding: '1px 6px', borderRadius: '10px', color: '#cbd5e1' }}>
-                                                    {subCount}
-                                                </span>
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-
-                        {/* Right Side: Header, Segregation Cards, Subtopic Pills, and Questions List */}
-                        <div style={{ flex: 1, minWidth: 0 }}>
-                            {explorerChapter ? (
-                                <div style={{ background: 'rgba(255,255,255,0.01)', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.08)', padding: '24px' }}>
-                                    {/* Header & Search */}
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '20px', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '16px' }}>
-                                        <div>
-                                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '4px' }}>
-                                                <span>{explorerSubject}</span>
-                                                <span>›</span>
-                                                <span style={{ color: '#14b8a6' }}>{explorerChapter === '__uncategorized__' ? 'Uncategorized' : explorerChapter}</span>
-                                                {explorerSubtopic !== 'ALL' && (
-                                                    <>
-                                                        <span>›</span>
-                                                        <span style={{ color: '#38bdf8', fontWeight: 'bold' }}>{explorerSubtopic}</span>
-                                                    </>
-                                                )}
-                                            </div>
-                                            <h2 style={{ margin: 0, fontSize: '1.35rem', color: '#f8fafc', fontWeight: 'bold' }}>
-                                                {explorerChapter === '__uncategorized__' ? 'Uncategorized Questions' : explorerChapter}
-                                                <span style={{ color: '#94a3b8', fontSize: '0.9rem', fontWeight: 'normal', marginLeft: '8px' }}>
-                                                    ({filteredExplorerQuestions.length} of {explorerQuestions.length} Questions)
-                                                </span>
-                                            </h2>
-                                        </div>
-
-                                        {/* Search Filter */}
-                                        <div style={{ position: 'relative', width: '260px' }}>
-                                            <input
-                                                type="text"
-                                                placeholder="Search in questions..."
-                                                value={explorerSearchText}
-                                                onChange={(e) => setExplorerSearchText(e.target.value)}
-                                                style={{
-                                                    width: '100%',
-                                                    padding: '8px 12px',
-                                                    background: 'rgba(255,255,255,0.05)',
-                                                    border: '1px solid rgba(255,255,255,0.12)',
-                                                    borderRadius: '8px',
-                                                    color: 'white',
-                                                    fontSize: '0.85rem'
-                                                }}
-                                            />
-                                            {explorerSearchText && (
-                                                <button
-                                                    onClick={() => setExplorerSearchText('')}
-                                                    style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer', fontSize: '0.8rem' }}
-                                                >✕</button>
-                                            )}
-                                        </div>
-                                    </div>
-
-                                    {/* Question Type & Mapping Segregation Cards (Interactive Filter Bar) */}
-                                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px', marginBottom: '14px' }}>
-                                        {/* ALL */}
-                                        <div
-                                            onClick={() => setExplorerTypeFilter('ALL')}
-                                            style={{
-                                                background: explorerTypeFilter === 'ALL' ? 'linear-gradient(135deg, rgba(99,102,241,0.22), rgba(79,70,229,0.12))' : 'rgba(255,255,255,0.02)',
-                                                border: `1.5px solid ${explorerTypeFilter === 'ALL' ? '#818cf8' : 'rgba(255,255,255,0.08)'}`,
-                                                boxShadow: explorerTypeFilter === 'ALL' ? '0 0 16px rgba(99,102,241,0.25)' : 'none',
-                                                borderRadius: '12px',
-                                                padding: '12px 14px',
-                                                cursor: 'pointer',
-                                                transition: 'all 0.2s',
-                                                position: 'relative'
-                                            }}
-                                        >
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                                                <span style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px' }}>All Questions</span>
-                                                <span style={{ fontSize: '1.1rem' }}>📚</span>
-                                            </div>
-                                            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#f8fafc' }}>
-                                                {explorerTypeCounts.total}
-                                            </div>
-                                            {explorerTypeFilter === 'ALL' && (
-                                                <span style={{ fontSize: '0.62rem', background: '#4f46e5', color: 'white', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold', position: 'absolute', bottom: '8px', right: '8px' }}>
-                                                    ACTIVE
-                                                </span>
-                                            )}
-                                        </div>
-
-                                        {/* MCQ */}
-                                        <div
-                                            onClick={() => setExplorerTypeFilter(explorerTypeFilter === 'MCQ' ? 'ALL' : 'MCQ')}
-                                            style={{
-                                                background: explorerTypeFilter === 'MCQ' ? 'linear-gradient(135deg, rgba(16,185,129,0.22), rgba(5,150,105,0.12))' : 'rgba(255,255,255,0.02)',
-                                                border: `1.5px solid ${explorerTypeFilter === 'MCQ' ? '#34d399' : 'rgba(255,255,255,0.08)'}`,
-                                                boxShadow: explorerTypeFilter === 'MCQ' ? '0 0 16px rgba(16,185,129,0.25)' : 'none',
-                                                borderRadius: '12px',
-                                                padding: '12px 14px',
-                                                cursor: 'pointer',
-                                                transition: 'all 0.2s',
-                                                position: 'relative'
-                                            }}
-                                        >
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                                                <span style={{ fontSize: '0.75rem', color: '#34d399', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px' }}>MCQ</span>
-                                                <span style={{ fontSize: '1.1rem' }}>📝</span>
-                                            </div>
-                                            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#10b981' }}>
-                                                {explorerTypeCounts.mcq}
-                                            </div>
-                                            {explorerTypeFilter === 'MCQ' && (
-                                                <span style={{ fontSize: '0.62rem', background: '#059669', color: 'white', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold', position: 'absolute', bottom: '8px', right: '8px' }}>
-                                                    FILTERED
-                                                </span>
-                                            )}
-                                        </div>
-
-                                        {/* Numerical */}
-                                        <div
-                                            onClick={() => setExplorerTypeFilter(explorerTypeFilter === 'NUMERICAL' ? 'ALL' : 'NUMERICAL')}
-                                            style={{
-                                                background: explorerTypeFilter === 'NUMERICAL' ? 'linear-gradient(135deg, rgba(59,130,246,0.22), rgba(37,99,235,0.12))' : 'rgba(255,255,255,0.02)',
-                                                border: `1.5px solid ${explorerTypeFilter === 'NUMERICAL' ? '#60a5fa' : 'rgba(255,255,255,0.08)'}`,
-                                                boxShadow: explorerTypeFilter === 'NUMERICAL' ? '0 0 16px rgba(59,130,246,0.25)' : 'none',
-                                                borderRadius: '12px',
-                                                padding: '12px 14px',
-                                                cursor: 'pointer',
-                                                transition: 'all 0.2s',
-                                                position: 'relative'
-                                            }}
-                                        >
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                                                <span style={{ fontSize: '0.75rem', color: '#60a5fa', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Numerical</span>
-                                                <span style={{ fontSize: '1.1rem' }}>🔢</span>
-                                            </div>
-                                            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#3b82f6' }}>
-                                                {explorerTypeCounts.num}
-                                            </div>
-                                            {explorerTypeFilter === 'NUMERICAL' && (
-                                                <span style={{ fontSize: '0.62rem', background: '#2563eb', color: 'white', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold', position: 'absolute', bottom: '8px', right: '8px' }}>
-                                                    FILTERED
-                                                </span>
-                                            )}
-                                        </div>
-
-                                        {/* Assertion-Reasoning */}
-                                        <div
-                                            onClick={() => setExplorerTypeFilter(explorerTypeFilter === 'ASSERTION_REASON' ? 'ALL' : 'ASSERTION_REASON')}
-                                            style={{
-                                                background: explorerTypeFilter === 'ASSERTION_REASON' ? 'linear-gradient(135deg, rgba(245,158,11,0.22), rgba(217,119,6,0.12))' : 'rgba(255,255,255,0.02)',
-                                                border: `1.5px solid ${explorerTypeFilter === 'ASSERTION_REASON' ? '#fbbf24' : 'rgba(255,255,255,0.08)'}`,
-                                                boxShadow: explorerTypeFilter === 'ASSERTION_REASON' ? '0 0 16px rgba(245,158,11,0.25)' : 'none',
-                                                borderRadius: '12px',
-                                                padding: '12px 14px',
-                                                cursor: 'pointer',
-                                                transition: 'all 0.2s',
-                                                position: 'relative'
-                                            }}
-                                        >
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                                                <span style={{ fontSize: '0.72rem', color: '#fbbf24', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.3px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title="Assertion–Reason">Assertion–Reason</span>
-                                                <span style={{ fontSize: '1.1rem', flexShrink: 0, marginLeft: '4px' }}>⚖️</span>
-                                            </div>
-                                            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#f59e0b' }}>
-                                                {explorerTypeCounts.ar}
-                                            </div>
-                                            {explorerTypeFilter === 'ASSERTION_REASON' && (
-                                                <span style={{ fontSize: '0.62rem', background: '#d97706', color: 'white', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold', position: 'absolute', bottom: '8px', right: '8px' }}>
-                                                    FILTERED
-                                                </span>
-                                            )}
-                                        </div>
-
-                                        {/* Mapped in Tests */}
-                                        <div
-                                            onClick={() => {
-                                                setExplorerMappingFilter(explorerMappingFilter === 'ASSIGNED' ? 'ALL' : 'ASSIGNED');
-                                            }}
-                                            style={{
-                                                background: explorerMappingFilter === 'ASSIGNED' ? 'linear-gradient(135deg, rgba(16,185,129,0.28), rgba(5,150,105,0.16))' : 'rgba(255,255,255,0.02)',
-                                                border: `1.5px solid ${explorerMappingFilter === 'ASSIGNED' ? '#34d399' : 'rgba(255,255,255,0.08)'}`,
-                                                boxShadow: explorerMappingFilter === 'ASSIGNED' ? '0 0 16px rgba(16,185,129,0.3)' : 'none',
-                                                borderRadius: '12px',
-                                                padding: '12px 14px',
-                                                cursor: 'pointer',
-                                                transition: 'all 0.2s',
-                                                position: 'relative'
-                                            }}
-                                        >
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                                                <span style={{ fontSize: '0.72rem', color: '#34d399', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.3px', whiteSpace: 'nowrap' }}>
-                                                    Mapped in Tests
-                                                </span>
-                                                <span style={{ fontSize: '1.1rem' }}>🗺️</span>
-                                            </div>
-                                            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#10b981' }}>
-                                                {explorerMappingCounts.assigned}
-                                            </div>
-                                            {explorerMappingFilter === 'ASSIGNED' && (
-                                                <span style={{ fontSize: '0.62rem', background: '#059669', color: 'white', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold', position: 'absolute', bottom: '8px', right: '8px' }}>
-                                                    FILTERED
-                                                </span>
-                                            )}
-                                        </div>
-
-                                        {/* Unassigned */}
-                                        <div
-                                            onClick={() => {
-                                                setExplorerMappingFilter(explorerMappingFilter === 'UNASSIGNED' ? 'ALL' : 'UNASSIGNED');
-                                            }}
-                                            style={{
-                                                background: explorerMappingFilter === 'UNASSIGNED' ? 'linear-gradient(135deg, rgba(244,63,94,0.28), rgba(225,29,72,0.16))' : 'rgba(255,255,255,0.02)',
-                                                border: `1.5px solid ${explorerMappingFilter === 'UNASSIGNED' ? '#fb7185' : 'rgba(255,255,255,0.08)'}`,
-                                                boxShadow: explorerMappingFilter === 'UNASSIGNED' ? '0 0 16px rgba(244,63,94,0.3)' : 'none',
-                                                borderRadius: '12px',
-                                                padding: '12px 14px',
-                                                cursor: 'pointer',
-                                                transition: 'all 0.2s',
-                                                position: 'relative'
-                                            }}
-                                        >
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                                                <span style={{ fontSize: '0.72rem', color: '#fb7185', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.3px', whiteSpace: 'nowrap' }}>
-                                                    Unassigned
-                                                </span>
-                                                <span style={{ fontSize: '1.1rem' }}>⚪</span>
-                                            </div>
-                                            <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#f43f5e' }}>
-                                                {explorerMappingCounts.unassigned}
-                                            </div>
-                                            {explorerMappingFilter === 'UNASSIGNED' && (
-                                                <span style={{ fontSize: '0.62rem', background: '#e11d48', color: 'white', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold', position: 'absolute', bottom: '8px', right: '8px' }}>
-                                                    FILTERED
-                                                </span>
-                                            )}
-                                        </div>
-
-                                        {EXPLORER_DIFFICULTY_GROUPS.map(g => {
-                                            const countMap = {
-                                                EASY: explorerDifficultyCounts.easy,
-                                                MODERATE: explorerDifficultyCounts.moderate,
-                                                DIFFICULT: explorerDifficultyCounts.difficult,
-                                                VERY_DIFFICULT: explorerDifficultyCounts.veryDifficult,
-                                                EXTREMELY_DIFFICULT: explorerDifficultyCounts.extremelyDifficult,
-                                            };
-                                            const active = explorerDifficultyFilter === g.key;
-                                            return (
-                                                <div
-                                                    key={g.key}
-                                                    onClick={() => setExplorerDifficultyFilter(active ? 'ALL' : g.key)}
-                                                    style={{
-                                                        background: active ? g.activeBg : 'rgba(255,255,255,0.02)',
-                                                        border: `1.5px solid ${active ? g.color : 'rgba(255,255,255,0.08)'}`,
-                                                        boxShadow: active ? g.activeShadow : 'none',
-                                                        borderRadius: '12px',
-                                                        padding: '12px 14px',
-                                                        cursor: 'pointer',
-                                                        transition: 'all 0.2s',
-                                                        position: 'relative'
-                                                    }}
-                                                >
-                                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                                                        <span style={{ fontSize: '0.72rem', color: g.color, fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.3px', whiteSpace: 'nowrap' }}>
-                                                            {g.label}
-                                                        </span>
-                                                        <span style={{ fontSize: '1.1rem' }}>{g.emoji}</span>
-                                                    </div>
-                                                    <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: g.strongColor }}>
-                                                        {countMap[g.key] ?? 0}
-                                                    </div>
-                                                    {active && (
-                                                        <span style={{ fontSize: '0.62rem', background: g.activeBadgeBg, color: 'white', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold', position: 'absolute', bottom: '8px', right: '8px' }}>
-                                                            FILTERED
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            );
-                                        })}
-                                    </div>
-
-                                    {/* Test Mapping Filter Toolbar */}
-                                    <div style={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'space-between',
-                                        flexWrap: 'wrap',
-                                        gap: '10px',
-                                        background: 'rgba(15,23,42,0.6)',
-                                        border: '1px solid rgba(255,255,255,0.08)',
-                                        borderRadius: '10px',
-                                        padding: '10px 14px',
-                                        marginBottom: '10px'
-                                    }}>
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                                            <span style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                                                🗺️ Test Mapping:
-                                            </span>
-                                            {[
-                                                { id: 'ALL', label: `All (${explorerQuestions.length})` },
-                                                { id: 'ASSIGNED', label: `Mapped (${explorerMappingCounts.assigned})` },
-                                                { id: 'UNASSIGNED', label: `Unassigned (${explorerMappingCounts.unassigned})` }
-                                            ].map(btn => (
-                                                <button
-                                                    key={btn.id}
-                                                    onClick={() => setExplorerMappingFilter(btn.id)}
-                                                    style={{
-                                                        padding: '4px 10px',
-                                                        borderRadius: '6px',
-                                                        border: `1px solid ${explorerMappingFilter === btn.id ? '#6366f1' : 'rgba(255,255,255,0.1)'}`,
-                                                        background: explorerMappingFilter === btn.id ? 'rgba(99,102,241,0.25)' : 'rgba(255,255,255,0.03)',
-                                                        color: explorerMappingFilter === btn.id ? '#a5b4fc' : '#cbd5e1',
-                                                        fontSize: '0.74rem',
-                                                        fontWeight: explorerMappingFilter === btn.id ? 'bold' : 'normal',
-                                                        cursor: 'pointer',
-                                                        transition: 'all 0.15s'
-                                                    }}
-                                                >
-                                                    {btn.label}
-                                                </button>
-                                            ))}
-                                        </div>
-
-                                        {/* Filter by Specific Assigned Test Dropdown */}
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: '220px' }}>
-                                            <span style={{ fontSize: '0.72rem', color: '#94a3b8', whiteSpace: 'nowrap' }}>
-                                                In Test:
-                                            </span>
-                                            <select
-                                                value={explorerTestFilter}
-                                                onChange={(e) => setExplorerTestFilter(e.target.value)}
-                                                style={{
-                                                    background: 'rgba(15,23,42,0.9)',
-                                                    border: `1px solid ${explorerTestFilter !== 'ALL' ? '#38bdf8' : 'rgba(255,255,255,0.15)'}`,
-                                                    color: explorerTestFilter !== 'ALL' ? '#38bdf8' : '#cbd5e1',
-                                                    padding: '5px 10px',
-                                                    borderRadius: '6px',
-                                                    fontSize: '0.75rem',
-                                                    outline: 'none',
-                                                    maxWidth: '260px'
-                                                }}
-                                            >
-                                                <option value="ALL">🎯 Any Test ({chapterAssignedTests.length} tests)</option>
-                                                {chapterAssignedTests.map(t => (
-                                                    <option key={t.testId} value={t.testId}>
-                                                        [{t.exam || 'TEST'}] {t.title}
-                                                    </option>
-                                                ))}
-                                            </select>
-                                            {explorerTestFilter !== 'ALL' && (
-                                                <button
-                                                    onClick={() => setExplorerTestFilter('ALL')}
-                                                    style={{ background: 'transparent', border: 'none', color: '#ef4444', fontSize: '0.75rem', cursor: 'pointer', padding: '0 4px' }}
-                                                    title="Clear test filter"
-                                                >
-                                                    ✕
-                                                </button>
-                                            )}
-                                        </div>
-                                    </div>
-
-                                    {/* Difficulty Level Filter Toolbar */}
-                                    <div style={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'space-between',
-                                        flexWrap: 'wrap',
-                                        gap: '10px',
-                                        background: 'rgba(15,23,42,0.6)',
-                                        border: '1px solid rgba(255,255,255,0.08)',
-                                        borderRadius: '10px',
-                                        padding: '10px 14px',
-                                        marginBottom: '18px'
-                                    }}>
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                                            <span style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                                                ⚡ Difficulty:
-                                            </span>
-                                            {[
-                                                { id: 'ALL', label: `All (${explorerQuestions.length})`, color: '#818cf8', bg: 'rgba(99,102,241,0.25)' },
-                                                { id: 'EASY', label: `🟢 Easy (${explorerDifficultyCounts.easy})`, color: '#34d399', bg: 'rgba(16,185,129,0.25)' },
-                                                { id: 'MODERATE', label: `🟡 Moderate (${explorerDifficultyCounts.moderate})`, color: '#fbbf24', bg: 'rgba(245,158,11,0.25)' },
-                                                { id: 'DIFFICULT', label: `🔴 Difficult (${explorerDifficultyCounts.difficult})`, color: '#f87171', bg: 'rgba(239,68,68,0.25)' },
-                                                { id: 'VERY_DIFFICULT', label: `🟠 Very Difficult (${explorerDifficultyCounts.veryDifficult})`, color: '#fb923c', bg: 'rgba(249,115,22,0.25)' },
-                                                { id: 'EXTREMELY_DIFFICULT', label: `🟣 Extremely Difficult (${explorerDifficultyCounts.extremelyDifficult})`, color: '#c084fc', bg: 'rgba(168,85,247,0.25)' },
-                                                ...(explorerDifficultyCounts.unspecified > 0 ? [{ id: 'UNSPECIFIED', label: `⚪ Unspecified (${explorerDifficultyCounts.unspecified})`, color: '#94a3b8', bg: 'rgba(148,163,184,0.2)' }] : [])
-                                            ].map(btn => (
-                                                <button
-                                                    key={btn.id}
-                                                    onClick={() => setExplorerDifficultyFilter(btn.id)}
-                                                    style={{
-                                                        padding: '4px 12px',
-                                                        borderRadius: '6px',
-                                                        border: `1px solid ${explorerDifficultyFilter === btn.id ? btn.color : 'rgba(255,255,255,0.1)'}`,
-                                                        background: explorerDifficultyFilter === btn.id ? btn.bg : 'rgba(255,255,255,0.03)',
-                                                        color: explorerDifficultyFilter === btn.id ? btn.color : '#cbd5e1',
-                                                        fontSize: '0.74rem',
-                                                        fontWeight: explorerDifficultyFilter === btn.id ? 'bold' : 'normal',
-                                                        cursor: 'pointer',
-                                                        transition: 'all 0.15s'
-                                                    }}
-                                                >
-                                                    {btn.label}
-                                                </button>
-                                            ))}
-                                        </div>
-
-                                        {explorerDifficultyFilter !== 'ALL' && (
-                                            <button
-                                                onClick={() => setExplorerDifficultyFilter('ALL')}
-                                                style={{ background: 'transparent', border: 'none', color: '#ef4444', fontSize: '0.75rem', cursor: 'pointer', textDecoration: 'underline' }}
-                                            >
-                                                Clear Difficulty Filter
-                                            </button>
-                                        )}
-                                    </div>
-
-                                    {/* Subtopics Pill Carousel Bar */}
-                                    {explorerSubtopicsList.length > 0 && (
-                                        <div style={{ marginBottom: '20px' }}>
-                                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                                                <span style={{ fontSize: '0.78rem', color: '#94a3b8', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                                                    🏷️ Filter by Subtopic:
-                                                </span>
-                                                {explorerSubtopic !== 'ALL' && (
-                                                    <button
-                                                        onClick={() => setExplorerSubtopic('ALL')}
-                                                        style={{ background: 'transparent', border: 'none', color: '#ef4444', fontSize: '0.75rem', cursor: 'pointer', textDecoration: 'underline' }}
-                                                    >
-                                                        Clear Subtopic Filter
-                                                    </button>
-                                                )}
-                                            </div>
-                                            <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '6px' }}>
-                                                <button
-                                                    onClick={() => setExplorerSubtopic('ALL')}
-                                                    style={{
-                                                        whiteSpace: 'nowrap',
-                                                        padding: '5px 12px',
-                                                        borderRadius: '20px',
-                                                        border: `1px solid ${explorerSubtopic === 'ALL' ? '#38bdf8' : 'rgba(255,255,255,0.1)'}`,
-                                                        background: explorerSubtopic === 'ALL' ? 'rgba(56,189,248,0.2)' : 'rgba(255,255,255,0.03)',
-                                                        color: explorerSubtopic === 'ALL' ? '#38bdf8' : '#cbd5e1',
-                                                        fontSize: '0.78rem',
-                                                        cursor: 'pointer',
-                                                        fontWeight: explorerSubtopic === 'ALL' ? 'bold' : 'normal',
-                                                        transition: 'all 0.2s'
-                                                    }}
-                                                >
-                                                    All Subtopics ({explorerQuestions.length})
-                                                </button>
-                                                {explorerSubtopicsList.map(([subName, count]) => (
-                                                    <button
-                                                        key={subName}
-                                                        onClick={() => setExplorerSubtopic(subName)}
-                                                        style={{
-                                                            whiteSpace: 'nowrap',
-                                                            padding: '5px 12px',
-                                                            borderRadius: '20px',
-                                                            border: `1px solid ${explorerSubtopic === subName ? '#38bdf8' : 'rgba(255,255,255,0.1)'}`,
-                                                            background: explorerSubtopic === subName ? 'rgba(56,189,248,0.2)' : 'rgba(255,255,255,0.03)',
-                                                            color: explorerSubtopic === subName ? '#38bdf8' : '#94a3b8',
-                                                            fontSize: '0.78rem',
-                                                            cursor: 'pointer',
-                                                            fontWeight: explorerSubtopic === subName ? 'bold' : 'normal',
-                                                            transition: 'all 0.2s'
-                                                        }}
-                                                    >
-                                                        {subName} ({count})
-                                                    </button>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    )}
-
-                                    {/* Questions List */}
-                                    {loadingExplorerQs ? (
-                                        <p style={{ color: '#94a3b8', textAlign: 'center', padding: '40px' }}>Loading questions...</p>
-                                    ) : filteredExplorerQuestions.length === 0 ? (
-                                        <div style={{ textAlign: 'center', padding: '40px', color: '#64748b' }}>
-                                            <p style={{ margin: 0, fontSize: '1rem' }}>No questions match the selected filters.</p>
-                                            {(explorerSubtopic !== 'ALL' || explorerTypeFilter !== 'ALL' || explorerMappingFilter !== 'ALL' || explorerTestFilter !== 'ALL' || explorerSearchText) && (
-                                                <button
-                                                    onClick={() => {
-                                                        setExplorerSubtopic('ALL');
-                                                        setExplorerTypeFilter('ALL');
-                                                        setExplorerMappingFilter('ALL');
-                                                        setExplorerTestFilter('ALL');
-                                                        setExplorerSearchText('');
-                                                    }}
-                                                    style={{ marginTop: '12px', background: 'transparent', border: '1px solid #6366f1', color: '#818cf8', padding: '6px 14px', borderRadius: '8px', cursor: 'pointer', fontSize: '0.8rem' }}
-                                                >
-                                                    Reset All Filters
-                                                </button>
-                                            )}
-                                        </div>
-                                    ) : (
-                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                                            {filteredExplorerQuestions.map((q, idx) => {
-                                                const qType = (q.type || 'MCQ').toUpperCase();
-                                                const isAR = qType.includes('ASSERTION');
-                                                const isNum = qType === 'NUMERICAL';
-                                                const typeBadgeColor = isAR ? '#f59e0b' : isNum ? '#3b82f6' : '#10b981';
-                                                const typeBadgeBg = isAR ? 'rgba(245,158,11,0.15)' : isNum ? 'rgba(59,130,246,0.15)' : 'rgba(16,185,129,0.15)';
-                                                const typeBadgeLabel = isAR ? 'Assertion–Reason' : isNum ? 'Numerical' : 'MCQ';
-                                                const dMeta = getDifficultyBadgeMeta(q.difficulty);
-                                                const dNorm = dMeta.key;
-                                                const dColor = dMeta.color;
-                                                const dBg = dMeta.bg;
-                                                const dBorder = dMeta.border;
-
-                                                return (
-                                                    <div key={q._id || q.id} style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '10px', padding: '16px 20px' }}>
-                                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
-                                                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                                                                <span style={{ fontSize: '0.82rem', color: '#818cf8', fontWeight: 'bold' }}>
-                                                                    Question #{idx + 1}
-                                                                </span>
-                                                                <span style={{ fontSize: '0.65rem', color: '#64748b' }}>
-                                                                    (ID: {q._id})
-                                                                </span>
-                                                                <span style={{ fontSize: '0.7rem', background: typeBadgeBg, color: typeBadgeColor, border: `1px solid ${typeBadgeColor}44`, padding: '2px 8px', borderRadius: '6px', fontWeight: 'bold' }}>
-                                                                    {typeBadgeLabel}
-                                                                </span>
-                                                                <span style={{
-                                                                    fontSize: '0.7rem',
-                                                                    background: dBg,
-                                                                    color: dColor,
-                                                                    border: `1.5px solid ${dBorder}`,
-                                                                    padding: '2px 8px',
-                                                                    borderRadius: '6px',
-                                                                    fontWeight: 'bold',
-                                                                    letterSpacing: '0.5px'
-                                                                }}>
-                                                                    {dMeta.emoji} {dMeta.shortLabel}
-                                                                </span>
-                                                                {q.subTopic && (
-                                                                    <span style={{ fontSize: '0.7rem', background: 'rgba(20,184,166,0.15)', color: '#2dd4bf', border: '1px solid rgba(20,184,166,0.3)', padding: '2px 8px', borderRadius: '6px' }}>
-                                                                        🏷️ {q.subTopic}
-                                                                    </span>
-                                                                )}
-                                                            </div>
-                                                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                                                                {/* Quick Inline Level Selector */}
-                                                                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', background: 'rgba(15,23,42,0.75)', padding: '3px 8px', borderRadius: '6px', border: `1px solid ${dBorder}55` }}>
-                                                                    <span style={{ fontSize: '0.7rem', color: '#94a3b8', fontWeight: 600 }}>Level:</span>
-                                                                    <select
-                                                                        value={dNorm === 'UNSPECIFIED' ? '' : dNorm}
-                                                                        onChange={(e) => { if (e.target.value) handleUpdateDifficulty(q._id, e.target.value); }}
-                                                                        style={{
-                                                                            background: 'transparent',
-                                                                            border: 'none',
-                                                                            color: dColor,
-                                                                            fontSize: '0.72rem',
-                                                                            fontWeight: 'bold',
-                                                                            cursor: 'pointer',
-                                                                            outline: 'none'
-                                                                        }}
-                                                                    >
-                                                                        {dNorm === 'UNSPECIFIED' && (
-                                                                            <option value="" style={{ background: '#0f172a', color: '#94a3b8' }}>⚪ Unspecified</option>
-                                                                        )}
-                                                                        {EXPLORER_DIFFICULTY_GROUPS.map(g => (
-                                                                            <option key={g.key} value={g.key} style={{ background: '#0f172a', color: g.color }}>{g.emoji} {g.label}</option>
-                                                                        ))}
-                                                                    </select>
-                                                                </div>
-                                                                <button 
-                                                                    onClick={() => {
-                                                                        handleEdit(q);
-                                                                        setActiveTab('questions');
-                                                                    }} 
-                                                                    style={{ background: 'transparent', border: '1px solid #475569', color: '#94a3b8', borderRadius: '6px', padding: '4px 10px', fontSize: '0.75rem', cursor: 'pointer' }}
-                                                                >
-                                                                    Edit
-                                                                </button>
-                                                                <button 
-                                                                    onClick={async () => {
-                                                                        if (confirm('Are you sure you want to delete this question?')) {
-                                                                            await fetch('/api/questions', {
-                                                                                method: 'POST',
-                                                                                headers: { 'Content-Type': 'application/json' },
-                                                                                body: JSON.stringify({
-                                                                                    testId: 'global',
-                                                                                    question: { id: q.id, _id: q._id },
-                                                                                    action: 'DELETE'
-                                                                                })
-                                                                            });
-                                                                            fetchExplorerQuestions(explorerSubject, explorerChapter);
-                                                                            fetchStats();
-                                                                        }
-                                                                    }} 
-                                                                    style={{ background: 'transparent', border: '1px solid #ef444466', color: '#ef4444', borderRadius: '6px', padding: '4px 10px', fontSize: '0.75rem', cursor: 'pointer' }}
-                                                                >
-                                                                    Delete
-                                                                </button>
-                                                            </div>
-                                                        </div>
-
-                                                        {/* Hierarchy Breadcrumb */}
-                                                        <div style={{ fontSize: '0.74rem', color: '#94a3b8', margin: '2px 0 10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                                            <span style={{ color: '#cbd5e1', fontWeight: '500' }}>{q.subject || explorerSubject}</span>
-                                                            <span style={{ color: '#64748b' }}>→</span>
-                                                            <span style={{ color: '#cbd5e1', fontWeight: '500' }}>{q.chapter || explorerChapter}</span>
-                                                            {q.subTopic && (
-                                                                <>
-                                                                    <span style={{ color: '#64748b' }}>→</span>
-                                                                    <span style={{ color: '#2dd4bf', fontWeight: '500' }}>{q.subTopic}</span>
-                                                                </>
-                                                            )}
-                                                        </div>
-
-                                                        {/* Test Mapping Strip */}
-                                                        <div style={{
-                                                            margin: '6px 0 12px 0',
-                                                            padding: '8px 12px',
-                                                            background: 'rgba(255,255,255,0.02)',
-                                                            border: '1px solid rgba(255,255,255,0.06)',
-                                                            borderRadius: '8px',
-                                                            display: 'flex',
-                                                            alignItems: 'center',
-                                                            justifyContent: 'space-between',
-                                                            flexWrap: 'wrap',
-                                                            gap: '8px'
-                                                        }}>
-                                                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                                                                <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                                                                    🗺️ Test Mapping:
-                                                                </span>
-                                                                {q.assignedTests && q.assignedTests.length > 0 ? (
-                                                                    <>
-                                                                        <button
-                                                                            type="button"
-                                                                            onClick={() => {
-                                                                                setMappingModalQuestion(q);
-                                                                                fetchAllTestsList();
-                                                                            }}
-                                                                            title="Click to view detailed test mapping table"
-                                                                            style={{
-                                                                                fontSize: '0.68rem',
-                                                                                background: 'rgba(16,185,129,0.15)',
-                                                                                color: '#34d399',
-                                                                                border: '1px solid rgba(16,185,129,0.35)',
-                                                                                padding: '2px 8px',
-                                                                                borderRadius: '12px',
-                                                                                fontWeight: 'bold',
-                                                                                cursor: 'pointer'
-                                                                            }}
-                                                                        >
-                                                                            {q.assignedTests.length} {q.assignedTests.length === 1 ? 'Test' : 'Tests'} ↗
-                                                                        </button>
-                                                                        {(expandedTestPills[q._id] ? q.assignedTests : q.assignedTests.slice(0, 3)).map(t => {
-                                                                            const examColor = t.exam?.includes('NEET') ? '#10b981' : t.exam?.includes('JEE') ? '#3b82f6' : '#8b5cf6';
-                                                                            return (
-                                                                                <span
-                                                                                    key={t.testId}
-                                                                                    title={`Test ID: ${t.testId}`}
-                                                                                    style={{
-                                                                                        display: 'inline-flex',
-                                                                                        alignItems: 'center',
-                                                                                        gap: '6px',
-                                                                                        fontSize: '0.72rem',
-                                                                                        background: 'rgba(30,41,59,0.7)',
-                                                                                        border: '1px solid rgba(255,255,255,0.12)',
-                                                                                        borderRadius: '6px',
-                                                                                        padding: '2px 7px',
-                                                                                        color: '#e2e8f0'
-                                                                                    }}
-                                                                                >
-                                                                                    <span style={{ fontSize: '0.62rem', fontWeight: 'bold', color: examColor, background: `${examColor}20`, padding: '1px 4px', borderRadius: '3px' }}>
-                                                                                        {t.exam || 'TEST'}
-                                                                                    </span>
-                                                                                    <span style={{ maxWidth: '220px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                                                                        {t.title}
-                                                                                    </span>
-                                                                                    <button
-                                                                                        onClick={() => handleUnlinkQuestion(q._id, t.testId, t.title)}
-                                                                                        title={`Unlink from ${t.title}`}
-                                                                                        style={{
-                                                                                            background: 'transparent',
-                                                                                            border: 'none',
-                                                                                            color: '#94a3b8',
-                                                                                            cursor: 'pointer',
-                                                                                            fontSize: '0.75rem',
-                                                                                            padding: '0 2px',
-                                                                                            lineHeight: 1,
-                                                                                            transition: 'color 0.15s'
-                                                                                        }}
-                                                                                        onMouseEnter={(e) => e.target.style.color = '#ef4444'}
-                                                                                        onMouseLeave={(e) => e.target.style.color = '#94a3b8'}
-                                                                                    >
-                                                                                        ✕
-                                                                                    </button>
-                                                                                </span>
-                                                                            );
-                                                                        })}
-                                                                        {q.assignedTests.length > 3 && (
-                                                                            <button
-                                                                                onClick={() => toggleTestPills(q._id)}
-                                                                                style={{ background: 'transparent', border: 'none', color: '#38bdf8', fontSize: '0.72rem', cursor: 'pointer', textDecoration: 'underline' }}
-                                                                            >
-                                                                                {expandedTestPills[q._id] ? 'Show less' : `+${q.assignedTests.length - 3} more`}
-                                                                            </button>
-                                                                        )}
-                                                                    </>
-                                                                ) : (
-                                                                    <span style={{ fontSize: '0.72rem', color: '#64748b', fontStyle: 'italic' }}>
-                                                                        ⚪ Not assigned to any test yet
-                                                                    </span>
-                                                                )}
-                                                            </div>
-
-                                                            <button
-                                                                onClick={() => {
-                                                                    setMappingModalQuestion(q);
-                                                                    fetchAllTestsList();
-                                                                }}
-                                                                style={{
-                                                                    background: 'linear-gradient(135deg, rgba(99,102,241,0.2), rgba(129,140,248,0.2))',
-                                                                    border: '1px solid rgba(99,102,241,0.4)',
-                                                                    color: '#a5b4fc',
-                                                                    borderRadius: '6px',
-                                                                    padding: '3px 10px',
-                                                                    fontSize: '0.72rem',
-                                                                    fontWeight: '600',
-                                                                    cursor: 'pointer',
-                                                                    display: 'inline-flex',
-                                                                    alignItems: 'center',
-                                                                    gap: '4px',
-                                                                    transition: 'all 0.2s'
-                                                                }}
-                                                            >
-                                                                <span>➕</span> Map to Test
-                                                            </button>
-                                                        </div>
-
-                                                        {/* Question text */}
-                                                        <div style={{ color: 'white', lineHeight: '1.5', fontSize: '0.9rem', marginBottom: '10px', whiteSpace: 'pre-line' }}>
-                                                            <LatexRenderer text={q.text} />
-                                                        </div>
-
-                                                        {/* Numerical correct value or MCQ options */}
-                                                        {isNum ? (
-                                                            <div style={{ marginTop: '10px', padding: '8px 12px', background: 'rgba(59,130,246,0.1)', border: '1px solid rgba(59,130,246,0.3)', borderRadius: '8px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                                                                <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Correct Numerical Value:</span>
-                                                                <span style={{ fontSize: '0.9rem', color: '#60a5fa', fontWeight: 'bold' }}>{q.correctOption}</span>
-                                                            </div>
-                                                        ) : (
-                                                            q.type !== 'SUBJECTIVE' && q.options && q.options.length > 0 && (
-                                                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '10px' }}>
-                                                                    {q.options.map(opt => (
-                                                                        <span key={opt.id} style={{ fontSize: '0.8rem', color: opt.id === q.correctOption ? '#10b981' : '#cbd5e1', fontWeight: opt.id === q.correctOption ? 'bold' : 'normal', background: opt.id === q.correctOption ? 'rgba(16,185,129,0.1)' : 'transparent', padding: '4px 8px', borderRadius: '6px' }}>
-                                                                            ({opt.id.toUpperCase()}) <LatexRenderer text={opt.text} />
-                                                                        </span>
-                                                                    ))}
-                                                                </div>
-                                                            )
-                                                        )}
-
-                                                        {/* Solution / Explanation */}
-                                                        {q.explanation && (
-                                                            <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px dashed rgba(255,255,255,0.06)', fontSize: '0.8rem', color: '#94a3b8', lineHeight: '1.4' }}>
-                                                                <span style={{ color: '#818cf8', fontWeight: '600' }}>Explanation: </span>
-                                                                <LatexRenderer text={q.explanation} />
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                );
-                                            })}
-                                        </div>
-                                    )}
-                                </div>
-                            ) : (
-                                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', minHeight: '350px', background: 'rgba(255,255,255,0.01)', borderRadius: '14px', border: '1px dashed rgba(255,255,255,0.1)', padding: '40px', color: '#64748b' }}>
-                                    <span style={{ fontSize: '2.5rem', marginBottom: '10px' }}>🔍</span>
-                                    <p style={{ margin: 0, fontSize: '1rem', color: '#cbd5e1', fontWeight: '500' }}>Select a subject and chapter/topic to explore questions.</p>
-                                    <p style={{ margin: '6px 0 0 0', fontSize: '0.85rem' }}>View question counts by type (MCQ, Numerical, Assertion–Reasoning) and filter by subtopic.</p>
-                                </div>
-                            )}
-                        </div>
-                    </div>
+                    <UnifiedQuestionExplorer
+                        globalSubjects={globalSubjects}
+                        stats={stats}
+                        staticChapterMap={STATIC_CHAPTER_MAP}
+                        legacyUmbrellas={LEGACY_UMBRELLAS}
+                        excludedNeetChapters={EXCLUDED_NEET_CHAPTERS}
+                        difficultyGroups={EXPLORER_DIFFICULTY_GROUPS}
+                        LatexRenderer={LatexRenderer}
+                        onEditQuestion={(q) => {
+                            handleEdit(q);
+                            setActiveTab('questions');
+                        }}
+                        onOpenMappingModal={(q) => {
+                            setMappingModalQuestion(q);
+                            fetchAllTestsList();
+                        }}
+                        onUnlinkQuestion={handleUnlinkQuestion}
+                        onUpdateDifficulty={handleUpdateDifficulty}
+                        onRefreshStats={fetchStats}
+                        refreshToken={explorerRefreshToken}
+                        initialFilters={explorerInitialFilters}
+                    />
                 ) : (
                   <>
                 <div className={styles.editor}>
