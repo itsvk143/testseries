@@ -176,4 +176,10 @@ test('Student poll endpoint does not expose difficultyScore in response payload'
     assert.equal(returnBlock.includes('difficultyLevel'), false);
 });
 
+test('Student /api/poll/meta strips avgDifficultyScore for non-admins', () => {
+    const src = fs.readFileSync(path.join(REPO_ROOT, 'src/app/api/poll/meta/route.js'), 'utf8');
+    assert.equal(src.includes('avgDifficultyScore: _avgScore'), true);
+    assert.equal(src.includes('isAdmin ? p : publicPoll'), true);
+});
+
 console.log(`ALL_ADMIN_SCORE_VISIBILITY_TESTS_PASSED (${passed}/${passed})`);

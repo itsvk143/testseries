@@ -2065,19 +2065,38 @@ export default function AdminPanel() {
                                             const subData = stats[explorerSubject] || {};
                                             const uncategorizedCount = subData._uncategorized || 0;
                                             
-                                            // Determine canonical chapter list in configured order
-                                            let canonicalList = subData._order || STATIC_CHAPTER_MAP[explorerSubject] || [];
-                                            
+                                            // Determine canonical chapter list in configured order, plus ALL live DB chapters
+                                            const configuredOrder = subData._order || STATIC_CHAPTER_MAP[explorerSubject] || [];
+                                            const seenKeys = new Set();
                                             let chapterEntries = [];
-                                            if (canonicalList.length > 0) {
-                                                chapterEntries = canonicalList
-                                                    .filter(ch => !LEGACY_UMBRELLAS.has(ch.toLowerCase()) && !EXCLUDED_NEET_CHAPTERS.has(ch.toLowerCase()))
-                                                    .map(ch => [ch, subData._chapters?.[ch]?.total ?? subData[ch] ?? 0]);
+
+                                            if (subData._order && subData._order.length > 0) {
+                                                // Explicit server-driven canonical order (e.g., Botany / Zoology)
+                                                for (const ch of subData._order) {
+                                                    if (LEGACY_UMBRELLAS.has(ch.toLowerCase()) || EXCLUDED_NEET_CHAPTERS.has(ch.toLowerCase())) continue;
+                                                    seenKeys.add(ch);
+                                                    chapterEntries.push([ch, subData._chapters?.[ch]?.total ?? subData[ch] ?? 0]);
+                                                }
                                             } else {
-                                                chapterEntries = Object.entries(subData)
-                                                    .filter(([k]) => !k.startsWith('_') && !LEGACY_UMBRELLAS.has(k.toLowerCase()) && !EXCLUDED_NEET_CHAPTERS.has(k.toLowerCase()))
-                                                    .sort((a, b) => b[1] - a[1]);
+                                                // Follow configured order ONLY for chapters with live docs, hiding stale 0-count aliases
+                                                for (const ch of configuredOrder) {
+                                                    if (LEGACY_UMBRELLAS.has(ch.toLowerCase()) || EXCLUDED_NEET_CHAPTERS.has(ch.toLowerCase())) continue;
+                                                    const cnt = subData._chapters?.[ch]?.total ?? subData[ch] ?? 0;
+                                                    if (cnt > 0) {
+                                                        seenKeys.add(ch);
+                                                        chapterEntries.push([ch, cnt]);
+                                                    }
+                                                }
                                             }
+
+                                            // Append any live DB chapters missing from configured order (e.g., Coordination Compounds, d- and f-Block Elements, Electrochemistry, Redox Reactions, Organic Name Reactions)
+                                            const liveChapterKeys = Object.keys(subData._chapters || subData)
+                                                .filter(k => !k.startsWith('_') && !seenKeys.has(k) && !LEGACY_UMBRELLAS.has(k.toLowerCase()) && !EXCLUDED_NEET_CHAPTERS.has(k.toLowerCase()));
+                                            const extraEntries = liveChapterKeys
+                                                .map(k => [k, subData._chapters?.[k]?.total ?? subData[k] ?? 0])
+                                                .filter(([, cnt]) => cnt > 0)
+                                                .sort((a, b) => b[1] - a[1]);
+                                            chapterEntries = [...chapterEntries, ...extraEntries];
 
                                             if (chapterEntries.length === 0 && uncategorizedCount === 0) {
                                                 return <p style={{ color: '#64748b', fontSize: '0.85rem' }}>No questions found for this subject.</p>;
